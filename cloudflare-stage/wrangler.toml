@@ -1,0 +1,7 @@
+name = "chundai-sync-test"
+main = "worker.mjs"
+compatibility_date = "2026-12-28"
+[[d1_databases]]
+binding = "DB"
+database_name = "chundai-sync-test"
+database_id = "44ea0b6c-8303-44f2-885b-e37aea023b92"
