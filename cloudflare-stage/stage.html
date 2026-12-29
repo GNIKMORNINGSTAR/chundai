@@ -696,6 +696,12 @@ body{background:var(--paper);background-image:none;font-size:14px;line-height:1.
 .inv-tab.on{background:#fff;box-shadow:0 1px 4px #0d28531c;color:#103f9d}
 .inventory-filter{display:grid;gap:10px;margin:0 0 12px}
 @media(max-width:650px){.inventory-head{display:block;padding:10px}.inventory-tabs{margin-top:9px;display:grid;grid-template-columns:repeat(3,1fr)}.inv-tab{padding:4px 6px;min-width:0;font-size:12px}.inventory-head span{font-size:11px}}
+
+.sku-filter-head{display:flex;align-items:center;gap:7px;margin-top:10px;flex-wrap:wrap}.sku-filter-head b{flex:1;color:#526580;font-size:12px}
+.sku-cat-select{width:100%;min-width:95px;padding:6px;border:1px solid var(--line);background:#fff;border-radius:7px;color:var(--ink)}
+.cat-setting-row{display:grid;grid-template-columns:minmax(80px,1fr) 39px 32px 32px 34px;gap:6px;align-items:center}.cat-setting-row input{min-width:0;padding:8px;border:1px solid var(--line)}.cat-setting-row button{padding:3px 5px}
+#view-price .tbl{min-width:600px!important}#view-sell .sku .n{white-space:normal;display:block;overflow:hidden;line-height:1.25}.custom-sku .p{font-weight:600!important;font-size:12px}
+
 </style>
 </head>
 <body><div id="stageBanner" style="position:sticky;top:0;z-index:6;background:#fff0c7;color:#654100;padding:8px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px"><b>隔离测试版 · 全部虚拟数据</b><span id="stageBadge">本机演示</span><button class="btn btn-sm" id="stageLogin">登录云端</button><button class="btn btn-sm" id="stageSync">同步</button></div><header class="topbar">
@@ -712,10 +718,7 @@ body{background:var(--paper);background-image:none;font-size:14px;line-height:1.
   <nav class="nav" id="nav">
     <button data-view="dash" class="">看板</button>
     <button data-view="sell" class="">开单</button>
-    <button data-view="recipe" class="">配方</button>
-    <button data-view="rev" class="">营收</button>
     <button data-view="inventory" class="">库存管理</button>
-    <button data-view="price" class="">价目</button>
     <button data-view="goods" class="">器具设备</button>
   <button type="button" data-nav-settings="1">⚙ 自定义</button></nav>
 </header>
@@ -723,7 +726,7 @@ body{background:var(--paper);background-image:none;font-size:14px;line-height:1.
 <main class="wrap">
 
 <!-- ===== 视图：看板 ===== -->
-<section class="view on" id="view-dash">
+<section class="view on" id="view-dash"><div class="inventory-head"><div><b>经营看板</b><span>每日经营指标与收款台账</span></div><div class="inventory-tabs"><button type="button" class="inv-tab on" data-goto="dash">经营概览</button><button type="button" class="inv-tab" data-goto="rev">营收台账</button></div></div>
   <div class="view-head">
     <div>
       <h2>今日经营</h2>
@@ -790,7 +793,7 @@ body{background:var(--paper);background-image:none;font-size:14px;line-height:1.
 </section>
 
 <!-- ===== 视图：开单 ===== -->
-<section class="view" id="view-sell">
+<section class="view" id="view-sell"><div class="inventory-head"><div><b>开单中心</b><span>销售、商品价目和制作配方</span></div><div class="inventory-tabs"><button class="inv-tab on" data-goto="sell">销售下单</button><button class="inv-tab" data-goto="price">商品价目</button><button class="inv-tab" data-goto="recipe">配方速查</button></div></div>
   <div class="view-head">
     <div>
       <h2>开单</h2>
@@ -802,7 +805,7 @@ body{background:var(--paper);background-image:none;font-size:14px;line-height:1.
     <div>
       <div class="panel">
         <input id="skuSearch" class="inline-in" style="max-width:none;min-height:42px" enterkeyhint="done" placeholder="搜索：瑰夏 / 小包 / 7号 / 美式" __gcruniqueid="1">
-        <div class="chips" id="formChips" style="margin-top:10px"><button class="chip" data-form="all">全部</button><button class="chip on" data-form="drink">饮品</button><button class="chip" data-form="pour">手冲 / 板前</button><button class="chip" data-form="pack">整包豆</button></div>
+        <div class="sku-filter-head"><b>商品品类</b><button type="button" class="btn btn-sm" id="categorySettings">设置品类</button><button class="btn btn-sm" data-goto="price">管理价目</button></div><div class="chips" id="formChips" style="margin-top:8px"><button class="chip" data-form="all">全部</button><button class="chip on" data-form="drink">饮品</button><button class="chip" data-form="pour">手冲 / 板前</button><button class="chip" data-form="pack">整包豆</button></div>
       </div>
       <div class="skubox"><div class="skus" id="skuGrid"></div></div>
     </div>
@@ -819,7 +822,7 @@ body{background:var(--paper);background-image:none;font-size:14px;line-height:1.
 </section>
 
 <!-- ===== 视图：配方 ===== -->
-<section class="view" id="view-recipe">
+<section class="view" id="view-recipe"><div class="inventory-head"><div><b>开单中心</b><span>销售、商品价目和制作配方</span></div><div class="inventory-tabs"><button class="inv-tab" data-goto="sell">销售下单</button><button class="inv-tab" data-goto="price">商品价目</button><button class="inv-tab on" data-goto="recipe">配方速查</button></div></div>
   <div class="view-head">
     <div>
       <h2>配方速查</h2>
@@ -838,7 +841,7 @@ body{background:var(--paper);background-image:none;font-size:14px;line-height:1.
 </section>
 
 <!-- ===== 视图：营收 ===== -->
-<section class="view" id="view-rev">
+<section class="view" id="view-rev"><div class="inventory-head"><div><b>经营看板</b><span>每日经营指标与收款台账</span></div><div class="inventory-tabs"><button type="button" class="inv-tab" data-goto="dash">经营概览</button><button type="button" class="inv-tab on" data-goto="rev">营收台账</button></div></div>
   <div class="view-head">
     <div>
       <h2>营收台账</h2>
@@ -934,12 +937,12 @@ body{background:var(--paper);background-image:none;font-size:14px;line-height:1.
 </section>
 
 <!-- ===== 视图：价目 ===== -->
-<section class="view" id="view-price">
+<section class="view" id="view-price"><div class="inventory-head"><div><b>开单中心</b><span>销售、商品价目和制作配方</span></div><div class="inventory-tabs"><button class="inv-tab" data-goto="sell">销售下单</button><button class="inv-tab on" data-goto="price">商品价目</button><button class="inv-tab" data-goto="recipe">配方速查</button></div></div>
   <div class="view-head">
     <div>
-      <h2>价目表</h2>
+      <h2>商品价目</h2><p class="sub">编辑售价及销售品类不会改变历史订单金额或整包豆库存单位。</p>
     </div>
-    <div class="head-actions"><button class="btn btn-sm btn-primary" id="newSku">新增商品</button><button class="btn btn-sm" id="priceCsv">导出</button></div>
+    <div class="head-actions"><button class="btn btn-sm" id="priceCategorySettings">设置品类</button><button class="btn btn-sm btn-primary" id="newSku">新增商品</button><button class="btn btn-sm" id="priceCsv">导出</button></div>
   </div>
 
   <input id="priceSearch" class="inline-in" style="max-width:none;min-height:42px;margin-bottom:12px" placeholder="搜索品名 / 编号 / 形态" __gcruniqueid="6">
@@ -949,7 +952,7 @@ body{background:var(--paper);background-image:none;font-size:14px;line-height:1.
     <div class="scrollx">
       <table class="tbl" style="min-width:0">
         <colgroup><col style="width:8%"><col style="width:38%"><col style="width:20%"><col style="width:24%"><col style="width:10%"></colgroup>
-        <thead><tr><th class="c">豆号</th><th>商品名称</th><th>形态</th><th class="num">单价</th><th class="c">操作</th></tr></thead>
+        <thead><tr><th class="c">豆号</th><th>商品名称</th><th>销售品类</th><th class="num">售价</th><th class="c">操作</th></tr></thead>
         <tbody id="priceRows"></tbody>
       </table>
     </div>
@@ -1661,56 +1664,43 @@ const FORMS=[
 ];
 const BASE_FORMS=['美式','特调','奶咖','手冲25g','板前三喝10g*3','小包100g','大包500g'];
 let formFilter='all';
-function extraCats(){
-  const set={};
-  (state.products||[]).forEach(p=>{ if(!p.bean&&p.form&&BASE_FORMS.indexOf(p.form)<0) set[p.form]=1; });
-  return Object.keys(set);
+const DEFAULT_SALE_CATS=[{id:'drink',label:'饮品'},{id:'pour',label:'手冲 / 板前'},{id:'pack',label:'整包豆'},{id:'recipe',label:'配方特调'},{id:'other',label:'其他商品'}];
+function fallbackSaleCat(p){const f=String(p.form||'');if(['美式','特调','奶咖'].includes(f))return 'drink';if(['手冲25g','板前三喝10g*3'].includes(f))return 'pour';if(['小包100g','大包500g'].includes(f))return 'pack';if(!f||f==='其他')return 'other';return 'legacy:'+encodeURIComponent(f)}
+function saleCats(){const raw=Array.isArray(state.settings?.saleCats)?state.settings.saleCats:[];const out=[];for(const row of raw){if(row&&typeof row.id==='string'&&row.id.length<=120&&typeof row.label==='string'&&row.label.trim()&&!out.some(x=>x.id===row.id))out.push({id:row.id,label:row.label.trim().slice(0,20)})}for(const row of DEFAULT_SALE_CATS)if(!out.some(x=>x.id===row.id))out.push({...row});for(const p of state.products){const id=p.saleCat||fallbackSaleCat(p);if(!out.some(x=>x.id===id))out.push({id,label:id.startsWith('legacy:')?String(p.form||'其他'):String(p.form||'未分类')})}return out}
+function saleCatId(p){const id=p.saleCat||fallbackSaleCat(p);return saleCats().some(c=>c.id===id)?id:'other'}
+function saleCatLabel(id){return (saleCats().find(x=>x.id===id)||{label:'其他商品'}).label}
+const priceValid=v=>/^\d+(\.\d{1,2})?$/.test(String(v).trim())&&+v>=0&&+v<=1000000;
+function saleCatOptions(id){return saleCats().map(c=>'<option value="'+esc(c.id)+'" '+(c.id===id?'selected':'')+'>'+esc(c.label)+'</option>').join('')}
+function addSaleCat(label){label=String(label||'').trim();if(!label||label.length>20)throw Error('品类名称需为1—20个字符');const cats=saleCats();const dup=cats.find(x=>x.label===label);if(dup)return dup.id;const id='c-'+crypto.randomUUID();state.settings.saleCats=cats.concat([{id,label}]);return id}
+function formChips(){return [{k:'all',label:'全部'}].concat(saleCats().map(c=>({k:c.id,label:c.label})))}
+function openCategorySettings(){
+ let cats=saleCats().map(x=>({...x}));const m=overlay('<div class="sheet-head"><h3>销售品类设置</h3><button class="linkbtn" id="catClose">关闭</button></div><p class="mini">销售标签不改变商品规格、整包豆库存联动或历史账务。可新增、改名、排序；有商品的分类不能直接删除。</p><div id="catEdit" class="nav-settings-list"></div><div class="field"><label>新增品类名称</label><input id="catNew" maxlength="20" placeholder="如 甜点 / 茶饮"></div><div class="chips" style="margin-top:10px"><button class="btn" id="catAdd">新增</button><button class="btn btn-primary" id="catSave">保存设置</button></div>');
+ const list=m.querySelector('#catEdit'),isDefault=id=>DEFAULT_SALE_CATS.some(c=>c.id===id),used=id=>state.products.filter(p=>(p.saleCat||fallbackSaleCat(p))===id).length+(id==='recipe'?(state.recipes||[]).filter(r=>r.p!=null).length:0);
+ const draw=()=>{list.innerHTML=cats.map((x,i)=>'<div class="cat-setting-row"><input aria-label="品类名称" maxlength="20" data-cat-label="'+i+'" value="'+esc(x.label)+'"><small>'+used(x.id)+' 项</small><button class="btn" data-cat-up="'+i+'" '+(i===0?'disabled':'')+'>↑</button><button class="btn" data-cat-down="'+i+'" '+(i===cats.length-1?'disabled':'')+'>↓</button><button class="btn" data-cat-remove="'+i+'" '+(isDefault(x.id)||used(x.id)?'disabled':'')+'>删</button></div>').join('')};
+ const read=()=>{list.querySelectorAll('[data-cat-label]').forEach(el=>{cats[+el.getAttribute('data-cat-label')].label=el.value.trim()})};
+ list.addEventListener('click',e=>{const up=e.target.closest('[data-cat-up]'),down=e.target.closest('[data-cat-down]'),del=e.target.closest('[data-cat-remove]');if(!up&&!down&&!del)return;read();const i=+(up||down||del).getAttribute(up?'data-cat-up':down?'data-cat-down':'data-cat-remove');if(del){if(!isDefault(cats[i].id)&&!used(cats[i].id))cats.splice(i,1)}else{const j=i+(up?-1:1);if(j>=0&&j<cats.length)[cats[i],cats[j]]=[cats[j],cats[i]]}draw()});
+ m.querySelector('#catClose').onclick=()=>m.remove();m.querySelector('#catAdd').onclick=()=>{read();const el=m.querySelector('#catNew'),label=el.value.trim();if(!label||label.length>20||cats.some(x=>x.label===label))return toast('品类名称为空、重复或过长',true);cats.push({id:'c-'+crypto.randomUUID(),label});el.value='';draw()};m.querySelector('#catSave').onclick=()=>{read();if(cats.some(x=>!x.label||x.label.length>20)||new Set(cats.map(x=>x.label)).size!==cats.length)return toast('品类名称必须有效且不重复',true);state.settings.saleCats=cats;if(formFilter!=='all'&&!cats.some(x=>x.id===formFilter))formFilter='all';persistRender();m.remove();toast('销售品类已保存')};draw()
 }
-function formChips(){ return FORMS.concat(extraCats().map(c=>({k:'cat:'+c,label:c})))
-  .concat([{k:'recipe',label:'配方特调'},{k:'custom',label:'＋自定义'}]); }
+
 function recipeSkuById(id){
   const r=(state.recipes||[]).find(x=>x.id===id);
   if(!r||r.p==null) return null;
   return {id:'rc:'+r.id,name:r.n,price:Number(r.p),form:(r.cat||'特调'),bean:null,recipe:true};
 }
-function inForm(p){
-  if(formFilter==='drink') return ['美式','特调','奶咖'].indexOf(p.form)>=0;
-  if(formFilter==='pour') return ['手冲25g','板前三喝10g*3'].indexOf(p.form)>=0;
-  if(formFilter==='pack') return ['小包100g','大包500g'].indexOf(p.form)>=0;
-  if(formFilter.indexOf('cat:')===0) return p.form===formFilter.slice(4);
-  if(formFilter==='recipe'||formFilter==='custom') return false;
-  return true;
-}
+function inForm(p){return formFilter==='all'||saleCatId(p)===formFilter}
 function renderSell(){
-  $('#formChips').innerHTML=formChips().map(f=>'<button class="chip'+(f.k===formFilter?' on':'')+'" data-form="'+f.k+'">'+f.label+'</button>').join('');
-  const q=($('#skuSearch').value||'').trim().toLowerCase();
-  const picked=id=>basket.filter(x=>x.p.id===id).reduce((n,x)=>n+x.qty,0);
-  let cards='';
-  if(formFilter==='recipe'){
-    const rs=(state.recipes||[]).filter(r=>r.p!=null&&(!q||((r.n+' '+(r.sub||'')).toLowerCase().indexOf(q)>=0)));
-    cards=rs.map(r=>'<button class="sku'+(picked('rc:'+r.id)?' on':'')+'" data-sku="rc:'+r.id+'">'
-      +'<span class="n">'+esc(r.n)+(picked('rc:'+r.id)?'<span class="cart-count">'+picked('rc:'+r.id)+'</span>':'')+'<span style="font-size:10px;color:#7A7E90;margin-left:5px">配方</span></span>'
-      +'<span class="p">¥'+fmt(r.p)+'</span></button>').join('');
-  }else if(formFilter!=='custom'){
-    const list=state.products.filter(p=>inForm(p)&&(!q||p.name.toLowerCase().indexOf(q)>=0||(p.bean&&/^[0-9]{1,2}号?$/.test(q)&&Number(q.replace('号',''))===Number(p.bean))));
-    cards=list.map(p=>{
-      const low=p.bean&&['小包100g','大包500g'].indexOf(p.form)>=0?bal(p.bean,p.form==='小包100g'?'100':'500'):null;
-      return '<button class="sku'+(picked(p.id)?' on':'')+'" data-sku="'+p.id+'">'
-        +'<span class="n">'+(p.bean?'<i class="sno">'+padBean(p.bean)+'</i>':'')+esc(skuCardName(p))+(picked(p.id)?'<span class="cart-count">'+picked(p.id)+'</span>':'')+(low!=null&&low<=0?'<i class="dot"></i>':'')+'</span>'
-        +'<span class="p">¥'+fmt(p.price)+'</span></button>';
-    }).join('');
-  }
-  const cuCard='<button class="sku'+(curSku&&curSku.custom?' on':'')+'" data-sku="custom" style="border-style:dashed">'
-      +'<span class="n">＋ 自定义商品</span><span class="p">名称与价格自填</span></button>';
-  $('#skuGrid').innerHTML=(cards||'<div class="empty" style="grid-column:1/-1">没有匹配的商品</div>')+cuCard;
-
-  renderBasket();
+ const cs=formChips();if(!cs.some(c=>c.k===formFilter))formFilter='all';$('#formChips').innerHTML=cs.map(f=>'<button class="chip'+(f.k===formFilter?' on':'')+'" data-form="'+esc(f.k)+'">'+esc(f.label)+'</button>').join('');
+ const q=($('#skuSearch').value||'').trim().toLowerCase(),picked=id=>basket.filter(x=>x.p.id===id).reduce((n,x)=>n+x.qty,0);
+ const list=state.products.filter(p=>inForm(p)&&(!q||p.name.toLowerCase().includes(q)||(p.bean&&/^[0-9]{1,2}号?$/.test(q)&&Number(q.replace('号',''))===Number(p.bean))));
+ let cards=list.map(p=>{const tier=packTier(p),low=tier!=null?bal(p.bean,tier):null;return '<button class="sku'+(picked(p.id)?' on':'')+'" data-sku="'+esc(p.id)+'"><span class="n">'+(p.bean?'<i class="sno">'+padBean(p.bean)+'</i>':'')+esc(skuCardName(p))+(picked(p.id)?'<span class="cart-count">'+picked(p.id)+'</span>':'')+'</span><span class="p">¥'+fmt(p.price)+(low!=null&&low<=0?' · 缺货':'')+'</span></button>'}).join('');
+ if(formFilter==='all'||formFilter==='recipe'){const rs=(state.recipes||[]).filter(r=>r.p!=null&&!state.products.some(p=>p.name===r.n)&&(!q||(r.n+' '+(r.sub||'')).toLowerCase().includes(q)));cards+=rs.map(r=>'<button class="sku'+(picked('rc:'+r.id)?' on':'')+'" data-sku="'+esc('rc:'+r.id)+'"><span class="n">'+esc(r.n)+(picked('rc:'+r.id)?'<span class="cart-count">'+picked('rc:'+r.id)+'</span>':'')+' · 配方</span><span class="p">¥'+fmt(r.p)+'</span></button>').join('')}
+ const custom='<button class="sku custom-sku" data-sku="custom" style="border-style:dashed"><span class="n">＋ 自定义商品</span><span class="p">设置品类、名称与售价</span></button>';$('#skuGrid').innerHTML=(cards||'<div class="empty" style="grid-column:1/-1">该品类暂无商品，可新增或进入商品价目</div>')+custom;renderBasket()
 }
 function basketAmount(x){return x.manual==null?Math.round(x.p.price*x.qty*x.disc*100)/100:x.manual}
 function basketTotal(){return Math.round(basket.reduce((n,x)=>n+basketAmount(x),0)*100)/100}
-function basketAdd(p){if(!p||!Number.isFinite(Number(p.price))||Number(p.price)<0)return toast('商品价格无效',true);if(basket.length>=100)return toast('该订单最多100行',true);
- const ex=basket.find(x=>x.p.id===p.id&&x.disc===1&&x.manual===null);if(ex)ex.qty=Math.min(999,ex.qty+1);else basket.push({key:uid(),p:{...p,price:Number(p.price)},qty:1,disc:1,manual:null});curSku=null;renderSell()}
+function basketAdd(p){if(!p||!Number.isFinite(Number(p.price))||Number(p.price)<0)return toast('商品价格无效',true);const ex=basket.find(x=>x.p.id===p.id&&x.disc===1&&x.manual===null);if(ex)ex.qty=Math.min(999,ex.qty+1);else{if(basket.length>=100)return toast('该订单最多100行',true);basket.push({key:uid(),p:{...p,price:Number(p.price)},qty:1,disc:1,manual:null})}curSku=null;renderSell()}
 function basketStockIssue(lines=basket){const need=new Map();for(const x of lines){const tier=packTier(x.p);if(tier){const k=x.p.bean+'|'+tier;const prev=need.get(k)||{qty:0,p:x.p,tier};prev.qty+=x.qty;need.set(k,prev)}}for(const u of need.values()){const qty=bal(u.p.bean,u.tier);if(u.qty>qty)return u.p.name+'：库存 '+qtyTxt(qty)+' 袋，订单需要 '+u.qty+' 袋'}return ''}
+
 function renderBasket(){const root=$('#cartList');const lines=basket;const issue=basketStockIssue();$('#cartCount').textContent=lines.length+' 项';$('#cartJump').textContent='订单 '+lines.length+' 项 · ¥'+fmt(basketTotal());$('#cartClear').disabled=!lines.length;
  root.innerHTML=lines.length?lines.map((x,i)=>'<div class="cart-row"><div class="cart-title"><b>'+esc(x.p.name)+'</b><small>¥'+fmt(x.p.price)+' / 件</small></div><div class="cart-controls"><button data-cart-act="minus" data-cart-i="'+i+'" aria-label="减少数量">−</button><input aria-label="数量" inputmode="numeric" data-cart-qty="'+i+'" value="'+x.qty+'"><button data-cart-act="plus" data-cart-i="'+i+'" aria-label="增加数量">+</button><select aria-label="折扣" data-cart-disc="'+i+'">'+[[1,'原价'],[0.9,'9折'],[0.8,'8折'],[0,'赠品'],['m','改价']].map(([v,l])=>'<option value="'+v+'" '+((x.manual!==null?v==='m':v===x.disc)?'selected':'')+'>'+l+'</option>').join('')+'</select><span class="cart-tot">¥'+fmt(basketAmount(x))+'</span><button data-cart-act="remove" data-cart-i="'+i+'" aria-label="移除商品">×</button></div>'+(x.manual!==null?'<label class="cart-manual">该行实收合计 <input aria-label="实收合计" inputmode="decimal" data-cart-manual="'+i+'" value="'+esc(x.manual)+'"></label>':'')+'</div>').join(''):'<div class="cart-empty">点击商品卡片加入订单，可跨品类选购</div>';
  $('#ordCalc').textContent='合计 · '+lines.reduce((n,x)=>n+x.qty,0)+' 件';$('#ordTotal').textContent='¥'+fmt(basketTotal());$('#submitOrder').disabled=!lines.length||!!issue;$('#ordHint').textContent=issue||'整包豆自动扣库存；饮品材料暂需手工记录。';$('#ordHint').style.color=issue?'#a32f32':'';
@@ -1876,7 +1866,7 @@ function openNewSku(){
   const forms=BASE_FORMS.slice();
   const cats=['茶饮','气泡水','甜点','周边'];
   let beanOpts='';
-  for(let b=1;b<=17;b++){ beanOpts+='<option value="'+b+'">'+b+' 号 · '+esc(varName(b))+'</option>'; }
+  for(const v of SEED.varieties){const b=v.bean;beanOpts+='<option value="'+b+'">'+b+' 号 · '+esc(varName(b))+'</option>'; }
   const m=overlay(
     '<div class="sheet-head"><h3>新增商品</h3><button class="linkbtn" id="nsClose">关闭</button></div>'
     +'<div class="chips" style="margin-bottom:12px">'
@@ -1895,6 +1885,7 @@ function openNewSku(){
     +'<div class="field" style="margin-top:8px"><label>品类</label><input id="nsCat" type="text" placeholder="茶饮 / 气泡水 / 甜点"></div>'
     +'<div class="chips" style="margin-top:6px">'+cats.map(c=>'<button class="chip" data-nscat="'+c+'" type="button">'+c+'</button>').join('')+'</div>'
     +'</div>'
+    +'<div class="field" style="margin-top:8px"><label>销售品类</label><select id="nsSaleCat"><option value="auto">按业务规格自动归类</option>'+saleCatOptions('other').replace(' selected','')+'</select></div>'
     +'<div class="field" style="margin-top:12px"><label>单价（元）</label><input id="nsPrice" type="text" inputmode="decimal" placeholder="如 26"></div>'
     +'<div class="mini" id="nsPrev" style="margin-top:12px;color:#7A7E90">—</div>'
     +'<div class="chips" style="margin-top:14px"><button class="btn btn-sm btn-primary" id="nsOk">加到价目</button></div>'
@@ -1926,9 +1917,7 @@ function openNewSku(){
   });
   m.querySelector('#nsClose').onclick=()=>m.remove();
   m.querySelector('#nsOk').onclick=()=>{
-    const pv=String(m.querySelector('#nsPrice').value||'').replace(/[^\d.]/g,'');
-    const price=pv===''?0:Number(pv);
-    if(!(price>0)){ toast('单价要大于 0',true); return; }
+    const pv=m.querySelector('#nsPrice').value.trim();if(!priceValid(pv))return toast('单价需为非负数字，最多两位小数',true);const price=Number(pv);
     let name='',bean=null,prefix='',form='';
     if(kind==='bean'){
       const b=Number(m.querySelector('#nsBean').value)||1;
@@ -1941,7 +1930,7 @@ function openNewSku(){
       if(!name){ toast('商品名称不能为空',true); return; }
     }
     if(state.products.some(p=>p.name===name)){ toast('价目里已经有「'+name+'」',true); return; }
-    state.products.push({id:uid(),name:name,bean:bean,prefix:prefix,form:form,price:price});
+    const p={id:uid(),name,bean,prefix,form,price};const cat=m.querySelector('#nsSaleCat').value;if(cat!=='auto')p.saleCat=cat;state.products.push(p);
     persistRender(); m.remove(); toast('已加入价目：'+name);
   };
   prev();
@@ -1961,7 +1950,7 @@ function renderPrice(){
   const rows=state.products.filter(p=>!q||p.name.toLowerCase().indexOf(q)>=0||(p.bean&&/^[0-9]{1,2}号?$/.test(q)&&Number(q.replace('号',''))===Number(p.bean)));
   $('#priceRows').innerHTML=rows.length?rows.map(p=>'<tr>'
     +'<td class="c">'+(p.bean?padBean(p.bean):'—')+'</td><td>'+esc(p.name)+'</td>'
-    +'<td><span class="tag">'+esc(p.form||'—')+'</span></td>'
+    +'<td><select class="sku-cat-select" aria-label="销售品类" data-sale-cat="'+esc(p.id)+'">'+saleCatOptions(saleCatId(p))+'</select><small class="mini" style="display:block">业务规格：'+esc(p.form||'—')+'</small></td>'
     +'<td class="num"><input class="inline-in" style="max-width:100%;text-align:right" inputmode="decimal" data-price="'+p.id+'" value="'+fmt(p.price)+'"></td>'
     +'<td class="c"><button class="linkbtn" data-pdel="'+p.id+'" style="color:#A6402C">删</button></td></tr>').join('')
     :'<tr><td colspan="5" class="c" style="color:#7A7E90;padding:16px 0">没有匹配项</td></tr>';
@@ -2397,9 +2386,9 @@ function renderPartsUse(){
   const noAmt=(state.parts||[]).filter(p=>(p.logs||[]).some(l=>l.dir==='in'&&!(Number(l.amount)>0))).length;
   const items=[];
   items.push(['warn','本月订单 '+revN+' 单，饮品明细 '+drinkN+' 行；物料耗用 '+outN+' 笔','未建立配方BOM联动，笔数不能判断耗用是否完整。请按原料和数量核对。']);
-  if(zero) items.push(['warn','有入库、零耗用的品种 '+zero+' 个',rows.filter(x=>x.outN===0).map(x=>esc(x.name)).join('、')]);
+  const unconsumed=rows.filter(x=>x.inQ>0&&x.outN===0);if(unconsumed.length)items.push(['warn','有入库、零耗用的品种 '+unconsumed.length+' 个',unconsumed.map(x=>esc(x.name)).join('、')]);
   if(noAmt) items.push(['warn',noAmt+' 种物料的进货金额没填（记作 0）','耗用金额、单杯成本现在算不出来，要补录采购价']);
-  const zeroBal=rows.filter(x=>x.st<=0).map(x=>esc(x.name));
+  const zeroBal=rows.filter(x=>x.inQ>0&&x.st<=0).map(x=>esc(x.name));
   if(zeroBal.length) items.push(['warn','结存归零：'+zeroBal.join('、'),'下一单就没料了，该补货']);
   const expi=rows.filter(x=>x.exp&&x.exp.days<0).map(x=>esc(x.name));
   if(expi.length) items.push(['warn','含过期批次：'+expi.join('、'),'清点实物走报损，别混在结存里']);
@@ -2734,9 +2723,9 @@ function renderAll(){
 }
 
 /* ================= 视图切换 ================= */
-const NAV_DEFAULT=[['dash','看板'],['sell','开单'],['recipe','配方'],['rev','营收'],['inventory','库存管理'],['price','价目'],['goods','器具设备']];
-const invViews=['bean','parts','use'];let inventoryView='bean';const navActive=()=>invViews.includes(view)?'inventory':view;
-function navPrefs(){let raw=stageJSON('chundai_stage_nav_v3',[]);if(!Array.isArray(raw))raw=[];const valid=new Map(NAV_DEFAULT);const rows=[];for(const x of raw){if(!x)continue;const id=invViews.includes(x.id)?'inventory':x.id;if(!valid.has(id))continue;const prev=rows.find(y=>y.id===id);if(prev){if(id==='inventory'&&x.visible!==false)prev.visible=true;continue}const label=invViews.includes(x.id)?'库存管理':id==='goods'&&x.label==='器物与盘点'?'器具设备':String(x.label||valid.get(id)).slice(0,12);rows.push({id,label,visible:x.visible!==false})}for(const [id,label] of NAV_DEFAULT)if(!rows.some(x=>x.id===id))rows.push({id,label,visible:true});return rows}
+const NAV_DEFAULT=[['dash','看板'],['sell','开单'],['inventory','库存管理'],['goods','器具设备']];
+const invViews=['bean','parts','use'],catViews=['price','recipe'];let inventoryView='bean';const navActive=()=>invViews.includes(view)?'inventory':catViews.includes(view)?'sell':view==='rev'?'dash':view;
+function navPrefs(){let raw=stageJSON('chundai_stage_nav_v3',[]);if(!Array.isArray(raw))raw=[];const valid=new Map(NAV_DEFAULT);const rows=[];for(const x of raw){if(!x)continue;const id=invViews.includes(x.id)?'inventory':catViews.includes(x.id)||x.id==='catalog'?'sell':x.id==='rev'?'dash':x.id;if(!valid.has(id))continue;const prev=rows.find(y=>y.id===id);if(prev){if(['inventory','sell','dash'].includes(id)&&x.visible!==false)prev.visible=true;continue}const label=invViews.includes(x.id)?'库存管理':catViews.includes(x.id)||x.id==='catalog'?'开单':x.id==='rev'?'看板':id==='goods'&&x.label==='器物与盘点'?'器具设备':String(x.label||valid.get(id)).slice(0,12);rows.push({id,label,visible:x.visible!==false})}for(const [id,label] of NAV_DEFAULT)if(!rows.some(x=>x.id===id))rows.push({id,label,visible:true});return rows}
 function renderNav(){const nav=$('#nav');nav.innerHTML=navPrefs().filter(x=>x.visible||x.id===navActive()).map(x=>'<button data-view="'+x.id+'" class="'+(x.id===navActive()?'on':'')+'" aria-current="'+(x.id===navActive()?'page':'false')+'">'+esc(x.label)+'</button>').join('')+'<button type="button" data-nav-settings="1">⚙ 自定义</button>'}
 function openNavSettings(){
  let prefs=navPrefs();const modal=overlay('<div class="sheet-head"><h3>自定义导航</h3><button class="linkbtn" id="navClose">关闭</button></div><p class="mini">调整名称、顺序和是否常驻；取消显示不会删除功能或账务。本设置仅保留在本设备。</p><div id="navEditRows" class="nav-settings-list"></div><div class="chips"><button class="btn btn-primary" id="navSave">保存设置</button><button class="btn" id="navReset">恢复默认</button></div>');
@@ -2746,7 +2735,7 @@ function openNavSettings(){
  modal.querySelector('#navClose').onclick=()=>modal.remove();modal.querySelector('#navReset').onclick=()=>{prefs=NAV_DEFAULT.map(([id,label])=>({id,label,visible:true}));draw()};modal.querySelector('#navSave').onclick=()=>{read();try{localStorage.setItem('chundai_stage_nav_v3',JSON.stringify(prefs));modal.remove();renderNav();toast('导航设置已保存')}catch{toast('本设备设置保存失败',true)}};draw()
 }
 function setView(v,fromHash){
-  if(v==='data'){dpOpen(true);return;}if(v==='inventory')v=inventoryView;if(!invViews.includes(v)&&!NAV_DEFAULT.some(x=>x[0]===v))return;
+  if(v==='data'){dpOpen(true);return;}if(v==='inventory')v=inventoryView;if(v==='catalog')v='price';if(v!=='rev'&&!invViews.includes(v)&&!catViews.includes(v)&&!NAV_DEFAULT.some(x=>x[0]===v))return;
   if(invViews.includes(v))inventoryView=v;view=v;
   $$('.view').forEach(s=>s.classList.toggle('on',s.id==='view-'+v));
   renderNav();
@@ -2767,44 +2756,12 @@ function selectSku(id){
   if(!p){toast('商品不可用或配方未标价',true);return}basketAdd(p)
 }
 function openCustomSku(){
-  const cats=['饮品','茶饮','甜点','周边','其他'];
-  let cat='饮品', saveIt=false;
-  const m=overlay(
-    '<div class="sheet-head"><h3>自定义开单</h3><button class="linkbtn" id="cuClose">关闭</button></div>'
-    +'<div class="field"><label>商品名称</label><input id="cuName" type="text" placeholder="如 手冲双人份 / 生日套餐"></div>'
-    +'<div class="chips" id="cuCats" style="margin:11px 0">'
-      +cats.map(c=>'<button class="chip'+(c===cat?' on':'')+'" data-cucat="'+c+'" type="button">'+c+'</button>').join('')+'</div>'
-    +'<div class="field"><label>单价（元）</label><input id="cuPrice" type="text" inputmode="decimal" placeholder="如 58"></div>'
-    +'<div class="chips" style="margin-top:10px"><button class="chip" id="cuSave" type="button">同时存进价目表</button></div>'
-    +'<div class="mini" style="margin-top:8px">不勾就是一次性商品，只进这一单营收；勾了以后开单直接能选到。</div>'
-    +'<div class="chips" style="margin-top:12px"><button class="btn btn-sm btn-primary" id="cuOk">加入这单</button></div>'
-  );
-  m.querySelectorAll('[data-cucat]').forEach(b=>{
-    b.onclick=()=>{ cat=b.getAttribute('data-cucat');
-      m.querySelectorAll('[data-cucat]').forEach(x=>x.classList.toggle('on',x===b)); };
-  });
-  m.querySelector('#cuSave').onclick=()=>{ saveIt=!saveIt; m.querySelector('#cuSave').classList.toggle('on',saveIt); };
-  m.querySelector('#cuClose').onclick=()=>m.remove();
-  m.querySelector('#cuOk').onclick=()=>{
-    const nm=m.querySelector('#cuName').value.trim();
-    const pv=Number(String(m.querySelector('#cuPrice').value||'').replace(/[^\d.]/g,''));
-    if(!nm){ toast('商品名称不能为空',true); return; }
-    if(!(pv>0)){ toast('单价要大于 0',true); return; }
-    if(saveIt){
-      const ex=state.products.find(p=>p.name===nm);
-      if(ex){ curSku=ex; }
-      else{
-        const np={id:uid(),name:nm,bean:null,prefix:'',form:cat,price:pv};
-        state.products.push(np); curSku=np;
-      }
-    }else{
-      curSku={id:'cu:'+uid(),name:nm,price:pv,form:cat,bean:null,custom:true};
-    }
-    const chosen=curSku;curSku=null;m.remove();if(saveIt)persistRender();basketAdd(chosen);
-    toast('已加入本次订单：'+nm);
-  };
-  setTimeout(function(){try{m.querySelector('#cuName').focus();}catch(e){}},60);
+ let saveIt=true;const m=overlay('<div class="sheet-head"><h3>自定义商品</h3><button class="linkbtn" id="cuClose">关闭</button></div><div class="field"><label>商品名称</label><input id="cuName" type="text" maxlength="80" placeholder="商品名称"></div><div class="field" style="margin-top:8px"><label>销售品类</label><select id="cuCat">'+saleCatOptions(formFilter==='all'?'other':formFilter)+'<option value="__new">＋ 新建品类</option></select></div><div id="cuNewBox" class="field" style="display:none;margin-top:8px"><label>新建品类名称</label><input id="cuNew" maxlength="20" placeholder="如 甜点"></div><div class="field" style="margin-top:8px"><label>售价（元/件）</label><input id="cuPrice" inputmode="decimal" placeholder="如 18.50"></div><div class="chips" style="margin-top:12px"><button class="chip on" id="cuSave">存入商品价目</button></div><p class="mini" style="margin-top:6px">关闭存入价目后为一次性商品。咖啡豆规格库存联动请使用商品价目的豆类SKU新增入口。</p><div class="chips" style="margin-top:12px"><button class="btn btn-primary" id="cuOk">加入本次订单</button></div>');
+ m.querySelector('#cuCat').onchange=()=>{m.querySelector('#cuNewBox').style.display=m.querySelector('#cuCat').value==='__new'?'':'none'};m.querySelector('#cuSave').onclick=()=>{saveIt=!saveIt;m.querySelector('#cuSave').classList.toggle('on',saveIt)};m.querySelector('#cuClose').onclick=()=>m.remove();
+ m.querySelector('#cuOk').onclick=()=>{const name=m.querySelector('#cuName').value.trim(),raw=m.querySelector('#cuPrice').value.trim(),sel=m.querySelector('#cuCat').value,newCat=m.querySelector('#cuNew').value.trim();if(!name||!priceValid(raw))return toast('填写商品名称和有效非负售价，最多两位小数',true);if(saveIt&&state.products.some(x=>x.name===name))return toast('该商品已在价目表中，请到商品价目修改分类/售价',true);let id=sel;if(sel==='__new'){try{id=addSaleCat(newCat)}catch(e){return toast(e.message,true)}}const label=saleCatLabel(id),p={id:saveIt?'sku-'+crypto.randomUUID():'cu:'+crypto.randomUUID(),name,bean:null,prefix:'',form:label,price:Number(raw),saleCat:id,custom:!saveIt};
+ if(saveIt){delete p.custom;state.products.push(p)}if(saveIt||sel==='__new')persistRender();m.remove();formFilter=id;basketAdd(p);toast('已加入：'+name+(saveIt?'，已保存到商品价目':''))};
 }
+
 function packTier(p){
   if(!p||!p.bean) return null;
   if(p.form==='小包100g') return '100';
@@ -2936,8 +2893,8 @@ function goodsRows(){
   }));
 }
 function priceRows(){
-  return [['豆号','商品名称','形态','单价']].concat(state.products.map(p=>
-    [p.bean||'',p.name,p.form,p.price]));
+  return [['豆号','商品名称','业务规格','销售品类','单价']].concat(state.products.map(p=>
+    [p.bean||'',p.name,p.form,saleCatLabel(saleCatId(p)),p.price]));
 }
 
 /* ================= 事件绑定 ================= */
@@ -3008,15 +2965,16 @@ function bind(){
   $('#beanCsv').onclick=()=>{dl('春岱-豆库结存.csv',toCsv(beanRows()),true);toast('已导出豆库结存');};
   $('#priceSearch').addEventListener('input',renderPrice);
   $('#priceRows').addEventListener('change',e=>{
+    const cat=e.target.closest('[data-sale-cat]');if(cat){const p=state.products.find(x=>x.id===cat.getAttribute('data-sale-cat'));if(p&&saleCats().some(x=>x.id===cat.value)){p.saleCat=cat.value;persistRender();toast('销售品类已更新')}return;}
     const t=e.target.closest('[data-price]');
     if(!t) return;
     const p=state.products.find(x=>x.id===t.getAttribute('data-price'));
-    const v=Number(String(t.value).replace(/[^\d.]/g,''));
-    if(p&&v>0){p.price=v;save();renderSell();toast('「'+p.name+'」已改为 ¥'+fmt(v));}
-    else{t.value=fmt(p?p.price:0);toast('价格要大于 0',true);}
+    const raw=t.value.trim(),v=Number(raw);
+    if(p&&priceValid(raw)){p.price=v;save();renderSell();toast('「'+p.name+'」已改为 ¥'+fmt(v));}
+    else{t.value=fmt(p?p.price:0);toast('价格必须为非负有效数字，最多两位小数',true);}
   });
   $('#priceCsv').onclick=()=>{dl('春岱-价目.csv',toCsv(priceRows()),true);toast('已导出价目');};
-  $('#newSku').onclick=openNewSku;
+  $('#newSku').onclick=openNewSku;$('#categorySettings').onclick=openCategorySettings;$('#priceCategorySettings').onclick=openCategorySettings;
   $('#priceRows').addEventListener('click',e=>{
     const d=e.target.closest('[data-pdel]');
     if(d){ delSku(d.getAttribute('data-pdel')); }
