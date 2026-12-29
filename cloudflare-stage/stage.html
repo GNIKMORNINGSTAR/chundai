@@ -3000,8 +3000,10 @@ function bind(){
     if(gs){ const c=state.consumables.find(x=>x.id===gs.getAttribute('data-gsheet')); if(c) openGearSheet(c); return; }
     if(es){ const c=state.consumables.find(x=>x.id===es.getAttribute('data-esheet')); if(c) openEquipSheet(c); return; }
   });
+  $('#useLog').addEventListener('click',e=>{const ub=e.target.closest('[data-use-edit]');if(!ub)return;const p=state.parts.find(x=>String(x.id)===ub.getAttribute('data-use-part'));const l=p?.logs?.find(x=>String(x.id)===ub.getAttribute('data-use-edit')&&x.dir==='out');if(l)openLogSheet(p,l,null,true)});
+  $('#useRows').addEventListener('click',e=>{const ps=e.target.closest('[data-psheet]');if(!ps)return;const p=state.parts.find(x=>String(x.id)===ps.getAttribute('data-psheet'));if(p)openPartSheet(p)});
   $('#partsList').addEventListener('click',e=>{
-    const ub=e.target.closest('[data-use-edit]');if(ub){const p=state.parts.find(x=>String(x.id)===ub.getAttribute('data-use-part'));const l=p?.logs?.find(x=>String(x.id)===ub.getAttribute('data-use-edit')&&x.dir==='out');if(l)openLogSheet(p,l,null,true);return}const bt=e.target.closest('[data-pbatch]');if(bt){const p=state.parts.find(x=>String(x.id)===bt.getAttribute('data-pbatch'));if(p)openPartBatches(p);return}const ps=e.target.closest('[data-psheet]'), pe=e.target.closest('[data-pedit]');
+    const bt=e.target.closest('[data-pbatch]');if(bt){const p=state.parts.find(x=>String(x.id)===bt.getAttribute('data-pbatch'));if(p)openPartBatches(p);return}const ps=e.target.closest('[data-psheet]'), pe=e.target.closest('[data-pedit]');
     if(ps){ const p=state.parts.find(x=>x.id===ps.getAttribute('data-psheet')); if(p) openPartSheet(p); return; }
     if(pe){ const p=state.parts.find(x=>x.id===pe.getAttribute('data-pedit')); if(p) openEditPart(p); }
   });
