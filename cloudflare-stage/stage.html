@@ -688,6 +688,14 @@ body{background:var(--paper);background-image:none;font-size:14px;line-height:1.
 .trend-key span{display:inline-flex;align-items:center;gap:5px}.trend-key i{display:inline-block;width:16px;height:2px;border-radius:2px;background:#2456ac}.trend-key i.avg{background:none;border-top:1px dashed #94a9c8}
 @media(max-width:520px){.trend svg.trend-svg{max-height:none}.trend-svg .axis-tick,.trend-svg .value-label{font-size:17px}.trend-key{justify-content:center;gap:9px;font-size:10px}.trend-key span:last-child{display:none}}
 
+
+.inventory-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 15px;background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:16px}
+.inventory-head>div:first-child{display:flex;flex-direction:column;gap:2px}.inventory-head b{font-size:15px;color:#103f9d}.inventory-head span{font-size:11px;color:var(--muted)}
+.inventory-tabs{display:flex;gap:5px;padding:4px;background:#f0f4fa;border-radius:8px;flex-wrap:wrap}
+.inv-tab{border:0;background:transparent;color:#526580;min-height:36px;padding:4px 13px;border-radius:7px;font-weight:600}
+.inv-tab.on{background:#fff;box-shadow:0 1px 4px #0d28531c;color:#103f9d}
+.inventory-filter{display:grid;gap:10px;margin:0 0 12px}
+@media(max-width:650px){.inventory-head{display:block;padding:10px}.inventory-tabs{margin-top:9px;display:grid;grid-template-columns:repeat(3,1fr)}.inv-tab{padding:4px 6px;min-width:0;font-size:12px}.inventory-head span{font-size:11px}}
 </style>
 </head>
 <body><div id="stageBanner" style="position:sticky;top:0;z-index:6;background:#fff0c7;color:#654100;padding:8px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px"><b>隔离测试版 · 全部虚拟数据</b><span id="stageBadge">本机演示</span><button class="btn btn-sm" id="stageLogin">登录云端</button><button class="btn btn-sm" id="stageSync">同步</button></div><header class="topbar">
@@ -706,11 +714,9 @@ body{background:var(--paper);background-image:none;font-size:14px;line-height:1.
     <button data-view="sell" class="">开单</button>
     <button data-view="recipe" class="">配方</button>
     <button data-view="rev" class="">营收</button>
-    <button data-view="bean" class="">豆库</button>
-    <button data-view="parts" class="">物料</button>
-    <button data-view="use" class="">耗用</button>
+    <button data-view="inventory" class="">库存管理</button>
     <button data-view="price" class="">价目</button>
-    <button data-view="goods" class="">器物</button>
+    <button data-view="goods" class="">器具设备</button>
   <button type="button" data-nav-settings="1">⚙ 自定义</button></nav>
 </header>
 
@@ -736,7 +742,7 @@ body{background:var(--paper);background-image:none;font-size:14px;line-height:1.
 
 
 
-  <div class="quick-actions"><button data-goto="sell">＋ 快速开单</button><button data-goto="rev">查看营收</button><button data-goto="bean">查看库存</button><button data-goto="goods">器物盘点</button></div><div class="dash">
+  <div class="quick-actions"><button data-goto="sell">＋ 快速开单</button><button data-goto="rev">查看营收</button><button data-goto="inventory">库存管理</button><button data-goto="goods">器具设备 / 盘点</button></div><div class="dash">
     <div class="dash-left">
       <div class="receipt">
         <div class="r-kicker"><span>今日营业额</span><span id="rDate"></span></div>
@@ -863,10 +869,10 @@ body{background:var(--paper);background-image:none;font-size:14px;line-height:1.
 </section>
 
 <!-- ===== 视图：豆库 ===== -->
-<section class="view" id="view-bean">
+<section class="view" id="view-bean"><div class="inventory-head"><div><b>库存管理</b><span>豆类 · 物料及一次性耗材 · 耗用</span></div><div class="inventory-tabs"><button type="button" class="inv-tab on" data-goto="bean">咖啡豆</button><button type="button" class="inv-tab" data-goto="parts">物料与耗材</button><button type="button" class="inv-tab" data-goto="use">耗用明细</button></div></div>
   <div class="view-head">
     <div>
-      <h2>豆库</h2>
+      <h2>咖啡豆库存</h2>
     </div>
     <div class="head-actions"><button class="btn btn-sm btn-primary" id="beanStock">豆库盘点</button><button class="btn btn-sm" id="beanCsv">导出</button></div>
   </div>
@@ -877,10 +883,10 @@ body{background:var(--paper);background-image:none;font-size:14px;line-height:1.
 </section>
 
 <!-- ===== 视图：耗用（物料耗用表） ===== -->
-<section class="view" id="view-use">
+<section class="view" id="view-use"><div class="inventory-head"><div><b>库存管理</b><span>豆类 · 物料及一次性耗材 · 耗用</span></div><div class="inventory-tabs"><button type="button" class="inv-tab" data-goto="bean">咖啡豆</button><button type="button" class="inv-tab" data-goto="parts">物料与耗材</button><button type="button" class="inv-tab on" data-goto="use">耗用明细</button></div></div>
   <div class="view-head">
     <div>
-      <h2>物料耗用</h2>
+      <h2>物料耗用明细</h2>
     </div>
     <div class="head-actions">
       <button class="btn btn-sm" id="useCsv">导出总览</button>
@@ -956,9 +962,9 @@ body{background:var(--paper);background-image:none;font-size:14px;line-height:1.
 <section class="view" id="view-goods">
   <div class="view-head">
     <div>
-      <h2>器物与盘点</h2><p class="sub">资产、器具、易损品按频率盘点；差异有记录。</p>
+      <h2>器具设备</h2><p class="sub">重复使用的器具与设备登记、维护、报损和盘点；滤纸等一次性用品归库存管理。</p>
     </div>
-    <div class="head-actions"><button class="btn btn-sm btn-primary" id="newGoods">新增器物</button><button class="btn btn-sm" id="goodsCsv">导出</button></div>
+    <div class="head-actions"><button class="btn btn-sm btn-primary" id="newGoods">＋ 新增器具</button><button class="btn btn-sm" id="goodsCsv">导出</button></div>
   </div>
 
   <div class="panel" style="padding:11px 14px">
@@ -980,12 +986,12 @@ body{background:var(--paper);background-image:none;font-size:14px;line-height:1.
 </section>
 
 <!-- ===== 视图：物料（日常耗用） ===== -->
-<section class="view" id="view-parts">
+<section class="view" id="view-parts"><div class="inventory-head"><div><b>库存管理</b><span>豆类 · 物料及一次性耗材 · 耗用</span></div><div class="inventory-tabs"><button type="button" class="inv-tab" data-goto="bean">咖啡豆</button><button type="button" class="inv-tab on" data-goto="parts">物料与耗材</button><button type="button" class="inv-tab" data-goto="use">耗用明细</button></div></div>
   <div class="view-head">
     <div>
-      <h2>物料消耗</h2>
+      <h2>物料与耗材</h2><p class="sub">牛奶等原辅料、滤纸纸杯等一次性用品，按实际单位收发。</p>
     </div>
-    <div class="head-actions"><button class="btn btn-sm btn-primary" id="newPart">加一种</button></div>
+    <div class="head-actions"><button class="btn btn-sm btn-primary" id="newPart">＋ 新增物料</button></div>
   </div>
 
   <div class="panel" style="padding:11px 14px">
@@ -999,7 +1005,7 @@ body{background:var(--paper);background-image:none;font-size:14px;line-height:1.
 
   <div class="mini" style="margin:10px 0 12px;line-height:1.7">当前为按现行单价估算的耗用金额，历史成本仍需独立核算。本页不是已结账成本报表。</div>
 
-  <div id="partsList"></div>
+  <div class="panel inventory-filter"><input id="partSearch" class="inline-in" placeholder="搜索物料，例如滤纸 / 牛奶 / 纸杯" aria-label="搜索物料" style="max-width:none"><div id="partCats" class="chips"></div><p class="mini">一次性滤纸、纸杯、杯盖按张/个记录入库与耗用；可重复使用的滤杯、奶缸等请到器具设备。暂未开启配方自动扣料。</p></div><div id="partsList"></div>
 </section>
 
 <!-- ===== 视图：数据 ===== -->
@@ -2005,7 +2011,7 @@ function gcat(c){
   if(GEAR_EQUIP.indexOf(c.name)>=0) return 'equip';
   return 'other';
 }
-const CAT_LABEL={break:'易碎易丢 · 月盘',tool:'器具工具 · 季盘',equip:'设备家具 · 半年检',other:'冻结 · 不再维护'};
+const CAT_LABEL={break:'易损器具 · 月盘',tool:'可重复工具 · 季盘',equip:'设备家具 · 半年检',other:'非日常 · 按需盘点'};
 let gearTab='break';
 function gRec(id){ state.gear=state.gear||{}; return state.gear[id]||(state.gear[id]={qty:null,unit:'个',price:null,logs:[]}); }
 function gQty(c){ const g=gRec(c.id); if(g.qty!=null) return Number(g.qty); if(c.qty!=null) return Number(c.qty); return null; }
@@ -2041,11 +2047,11 @@ function renderGoods(){
   const valued=all.filter(c=>gQty(c)!=null&&gRec(c.id).price!=null);$('#gdTotal').textContent=valued.length?money(valued.reduce((n,c)=>n+gQty(c)*Number(gRec(c.id).price),0))+'*':'—';
 
   $('#gearTabs').innerHTML=
-    '<button class="chip'+(gearTab==='break'?' on':'')+'" data-gtab="break">易损品 '+counts.break+'</button>'+
-    '<button class="chip'+(gearTab==='tool'?' on':'')+'" data-gtab="tool">器具 '+counts.tool+'</button>'+
+    '<button class="chip'+(gearTab==='break'?' on':'')+'" data-gtab="break">易损器具 '+counts.break+'</button>'+
+    '<button class="chip'+(gearTab==='tool'?' on':'')+'" data-gtab="tool">可重复工具 '+counts.tool+'</button>'+
     '<button class="chip'+(gearTab==='equip'?' on':'')+'" data-gtab="equip">设备 '+counts.equip+'</button>'+
     '<button class="chip'+(gearTab==='other'?' on':'')+'" data-gtab="other">非日常 '+counts.other+'</button>'+
-    '<button class="btn btn-sm btn-primary" data-stocktake="'+gearTab+'" style="margin-left:auto">盘点'+({break:'月盘',tool:'器具',equip:'设备',other:'冻结'}[gearTab])+'</button>'
+    '<button class="btn btn-sm btn-primary" data-stocktake="'+gearTab+'" style="margin-left:auto">盘点本类</button>'
     +'<button class="btn btn-sm" data-stocktake="all">四类全盘</button>';
 
   const list=all.filter(c=>gcat(c)===gearTab&&(!q||c.name.toLowerCase().indexOf(q)>=0));
@@ -2055,7 +2061,7 @@ function renderGoods(){
       ? '<div class="mini" style="padding:10px 0 6px">这些不进日常盘：装饰与一次性物件，开张时一次进费用即可。</div>'
       : '';
   const gline='<div class="gear-guide">*当前估值仅含已录单价和数量，非固定资产账面价值。<br>上次完整盘点：'
-    +['break','tool','equip','other'].map(k=>({break:'月盘',tool:'器具',equip:'设备',other:'冻结'}[k])+' '+(gearCheckMap()[k]?dLabel(gearCheckMap()[k]):'—')).join('　｜　')
+    +['break','tool','equip','other'].map(k=>(GEAR_CATS[k])+' '+(gearCheckMap()[k]?dLabel(gearCheckMap()[k]):'—')).join('　｜　')
     +'</div>';
   $('#goodsList').innerHTML=gline+head+(list.length?list.map(c=>{
     const qv=gQty(c);
@@ -2211,7 +2217,7 @@ function openGearSheet(c){
 }
 
 function gearCheckMap(){ state.settings=state.settings||{}; state.settings.gearCheck=state.settings.gearCheck||{}; return state.settings.gearCheck; }
-const GEAR_CATS={break:'月盘',tool:'器具',equip:'设备',other:'冻结'};
+const GEAR_CATS={break:'易损器具',tool:'可重复工具',equip:'设备',other:'非日常'};
 function openStocktake(cat){
  cat=cat||gearTab;const scope=cat==='all'?['break','tool','equip','other']:[cat],list=state.consumables.filter(c=>scope.includes(gcat(c)));const gc=gearCheckMap();
  const rows=list.map(c=>{const q=gQty(c);return '<div class="stock-row"><div><b>'+esc(c.name)+'</b><small class="mini"> '+esc(gRec(c.id).unit||c.unit||'个')+' · 账面 '+(q==null?'未确认':qtyTxt(q))+'</small></div><input class="inline-in" data-cnt="'+c.id+'" inputmode="decimal" placeholder="实存" aria-label="实存数量"><span class="stock-diff" data-diff="'+c.id+'">未填写</span></div>'}).join('');
@@ -2401,6 +2407,7 @@ function renderPartsUse(){
     '<div class="check"><span class="tag '+it[0]+' st">'+(it[0]==='warn'?'待补':'对账')+'</span><p><b>'+it[1]+'</b><br>'+it[2]+'</p></div>'
   ).join('');
 }
+let partCat='全部';
 function renderParts(){
   const parts=state.parts||[];
   let inAmt=0, outAmt=0, outCnt=0;
@@ -2414,7 +2421,9 @@ function renderParts(){
   $('#ptCnt').textContent=outCnt;
   const orders=groupOrders(revOf(TODAY.slice(0,7))).length;
   $('#ptPer').textContent=money(orders?outAmt/orders:0);
-  $('#partsList').innerHTML=parts.length?parts.map(p=>{
+  const search=String($('#partSearch').value||'').trim().toLowerCase();const cats=['全部','乳品','果汁','糖浆','包装耗材','一次性耗材','清洁','其他',...parts.map(p=>p.cat||'未分类')].filter((v,i,a)=>a.indexOf(v)===i);if(!cats.includes(partCat))partCat='全部';$('#partCats').innerHTML=cats.map(c=>'<button class="chip'+(partCat===c?' on':'')+'" data-partcat="'+esc(c)+'">'+esc(c)+'</button>').join('');
+  const shown=parts.filter(p=>(partCat==='全部'||(p.cat||'未分类')===partCat)&&(!search||String(p.name).toLowerCase().includes(search)));
+  $('#partsList').innerHTML=shown.length?shown.map(p=>{
     const st=pStock(p), avg=pAvg(p);
     const mo=pMonth(p,'out').reduce((a,l)=>a+Number(l.qty||0),0);
     const moAmt=mo*avg;
@@ -2442,7 +2451,7 @@ function renderParts(){
       +'<button class="btn btn-sm btn-primary" data-psheet="'+p.id+'">记一笔</button>'
       +'<button class="btn btn-sm btn-ghost" data-pedit="'+p.id+'">编辑</button>'
       +'</div></div></div>';
-  }).join(''):'<div class="panel"><div class="empty">还没有物料，点右上角「加一种」</div></div>';
+  }).join(''):'<div class="panel"><div class="empty">没有匹配的物料；可切换分类、搜索或新增</div></div>';
 }
 
 function openPartSheet(p){
@@ -2639,7 +2648,7 @@ function openEditPart(p){
       +'<div class="mini" style="margin-top:4px">改完立即重算耗用金额；进货时也会自动带出这个价。</div></div>'
     +'<div class="field span2"><label>分类（可空）</label><input id="epCat" type="text" value="'+esc(p.cat||'')+'" placeholder="乳品 / 果汁 / 糖浆 / 包装">'
       +'<div class="chips" style="margin-top:6px">'
-      +['乳品','果汁','糖浆','包装','清洁','其他'].map(c=>'<button class="chip" data-epcat="'+c+'" type="button">'+c+'</button>').join('')
+      +['乳品','果汁','糖浆','包装耗材','一次性耗材','清洁','其他'].map(c=>'<button class="chip" data-epcat="'+c+'" type="button">'+c+'</button>').join('')
       +'</div></div>'
     +'<div class="field span2"><label>备注（可空）</label><input id="epNote" type="text" value="'+esc(p.note||'')+'" placeholder="供应商、规格、谁负责补货"></div>'
     +'</div>'
@@ -2678,10 +2687,10 @@ function openNewPart(){
     +'<div class="field"><label>单位</label><input id="npUnit" type="text" placeholder="瓶 / 盒 / 袋 / kg"></div>'
     +'<div class="field span2"><label>分类（可空）</label><input id="npCat" type="text" placeholder="乳品 / 果汁 / 糖浆 / 包装">'
       +'<div class="chips" style="margin-top:6px">'
-      +['乳品','果汁','糖浆','包装','清洁','其他'].map(c=>'<button class="chip" data-npcat="'+c+'" type="button">'+c+'</button>').join('')
+      +['乳品','果汁','糖浆','包装耗材','一次性耗材','清洁','其他'].map(c=>'<button class="chip" data-npcat="'+c+'" type="button">'+c+'</button>').join('')
       +'</div></div>'
     +'</div>'
-    +'<div class="mini" style="margin-top:10px">先建名字就行，到期日和单价等真有进货了在「记一笔」里记。</div>'
+    +'<div class="mini" style="margin-top:10px">一次性滤纸、纸杯可选包装耗材，单位填张/个。到期日和单价在进货时登记；暂不自动转换整包与单张。</div>'
     +'<div class="chips" style="margin-top:12px"><button class="btn btn-sm btn-primary" id="npOk">添加</button></div>'
   );
   m.querySelector('#npClose').onclick=()=>m.remove();
@@ -2725,9 +2734,10 @@ function renderAll(){
 }
 
 /* ================= 视图切换 ================= */
-const NAV_DEFAULT=[['dash','看板'],['sell','开单'],['recipe','配方'],['rev','营收'],['bean','豆库'],['parts','物料'],['use','耗用'],['price','价目'],['goods','器物与盘点']];
-function navPrefs(){let raw=stageJSON('chundai_stage_nav_v3',[]);if(!Array.isArray(raw))raw=[];const valid=new Map(NAV_DEFAULT);const rows=[];for(const x of raw){if(x&&valid.has(x.id)&&!rows.some(y=>y.id===x.id))rows.push({id:x.id,label:String(x.label||valid.get(x.id)).slice(0,12),visible:x.visible!==false})}for(const [id,label] of NAV_DEFAULT)if(!rows.some(x=>x.id===id))rows.push({id,label,visible:true});return rows}
-function renderNav(){const nav=$('#nav');nav.innerHTML=navPrefs().filter(x=>x.visible||x.id===view).map(x=>'<button data-view="'+x.id+'" class="'+(x.id===view?'on':'')+'" aria-current="'+(x.id===view?'page':'false')+'">'+esc(x.label)+'</button>').join('')+'<button type="button" data-nav-settings="1">⚙ 自定义</button>'}
+const NAV_DEFAULT=[['dash','看板'],['sell','开单'],['recipe','配方'],['rev','营收'],['inventory','库存管理'],['price','价目'],['goods','器具设备']];
+const invViews=['bean','parts','use'];let inventoryView='bean';const navActive=()=>invViews.includes(view)?'inventory':view;
+function navPrefs(){let raw=stageJSON('chundai_stage_nav_v3',[]);if(!Array.isArray(raw))raw=[];const valid=new Map(NAV_DEFAULT);const rows=[];for(const x of raw){if(!x)continue;const id=invViews.includes(x.id)?'inventory':x.id;if(!valid.has(id))continue;const prev=rows.find(y=>y.id===id);if(prev){if(id==='inventory'&&x.visible!==false)prev.visible=true;continue}const label=invViews.includes(x.id)?'库存管理':id==='goods'&&x.label==='器物与盘点'?'器具设备':String(x.label||valid.get(id)).slice(0,12);rows.push({id,label,visible:x.visible!==false})}for(const [id,label] of NAV_DEFAULT)if(!rows.some(x=>x.id===id))rows.push({id,label,visible:true});return rows}
+function renderNav(){const nav=$('#nav');nav.innerHTML=navPrefs().filter(x=>x.visible||x.id===navActive()).map(x=>'<button data-view="'+x.id+'" class="'+(x.id===navActive()?'on':'')+'" aria-current="'+(x.id===navActive()?'page':'false')+'">'+esc(x.label)+'</button>').join('')+'<button type="button" data-nav-settings="1">⚙ 自定义</button>'}
 function openNavSettings(){
  let prefs=navPrefs();const modal=overlay('<div class="sheet-head"><h3>自定义导航</h3><button class="linkbtn" id="navClose">关闭</button></div><p class="mini">调整名称、顺序和是否常驻；取消显示不会删除功能或账务。本设置仅保留在本设备。</p><div id="navEditRows" class="nav-settings-list"></div><div class="chips"><button class="btn btn-primary" id="navSave">保存设置</button><button class="btn" id="navReset">恢复默认</button></div>');
  const list=modal.querySelector('#navEditRows');const draw=()=>{list.innerHTML=prefs.map((x,i)=>'<div class="nav-setting-row"><input type="checkbox" aria-label="常驻显示" data-nav-check="'+i+'" '+(x.visible?'checked':'')+'><input type="text" maxlength="12" aria-label="模块名称" data-nav-label="'+i+'" value="'+esc(x.label)+'"><button class="btn" data-nav-up="'+i+'" '+(i===0?'disabled':'')+'>↑</button><button class="btn" data-nav-down="'+i+'" '+(i===prefs.length-1?'disabled':'')+'>↓</button><button type="button" class="linkbtn" data-nav-open="'+x.id+'" style="grid-column:2/-1;text-align:left">打开 '+esc(NAV_DEFAULT.find(a=>a[0]===x.id)[1])+'</button></div>').join('')};
@@ -2736,8 +2746,8 @@ function openNavSettings(){
  modal.querySelector('#navClose').onclick=()=>modal.remove();modal.querySelector('#navReset').onclick=()=>{prefs=NAV_DEFAULT.map(([id,label])=>({id,label,visible:true}));draw()};modal.querySelector('#navSave').onclick=()=>{read();try{localStorage.setItem('chundai_stage_nav_v3',JSON.stringify(prefs));modal.remove();renderNav();toast('导航设置已保存')}catch{toast('本设备设置保存失败',true)}};draw()
 }
 function setView(v,fromHash){
-  if(v==='data'){dpOpen(true);return;}if(!NAV_DEFAULT.some(x=>x[0]===v))return;
-  view=v;
+  if(v==='data'){dpOpen(true);return;}if(v==='inventory')v=inventoryView;if(!invViews.includes(v)&&!NAV_DEFAULT.some(x=>x[0]===v))return;
+  if(invViews.includes(v))inventoryView=v;view=v;
   $$('.view').forEach(s=>s.classList.toggle('on',s.id==='view-'+v));
   renderNav();
   if(!fromHash&&location.hash!=='#'+v){ try{location.hash=v;}catch(e){} }
@@ -3059,6 +3069,7 @@ function bind(){
     if(pe){ const p=state.parts.find(x=>x.id===pe.getAttribute('data-pedit')); if(p) openEditPart(p); }
   });
   $('#newPart').onclick=openNewPart;
+  $('#partSearch').addEventListener('input',renderParts);$('#partCats').addEventListener('click',e=>{const c=e.target.closest('[data-partcat]');if(c){partCat=c.getAttribute('data-partcat');renderParts()}});
   $('#useCsv').onclick=()=>{
     const rows=[['序号','物料','单位','入库合计','耗用合计','结存','单价','耗用金额','状态']]
       .concat(partsUseRows().map((x,i)=>[i+1,x.name,x.unit,x.inQ,x.outQ,x.st,
