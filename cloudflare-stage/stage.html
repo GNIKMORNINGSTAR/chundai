@@ -703,7 +703,7 @@ body{background:var(--paper);background-image:none;font-size:14px;line-height:1.
 #view-price .tbl{min-width:600px!important}#view-sell .sku .n{white-space:normal;display:block;overflow:hidden;line-height:1.25}.custom-sku .p{font-weight:600!important;font-size:12px}
 
 </style>
-</head>
+<style>.sku-card-foot{display:flex;justify-content:space-between;align-items:center;gap:4px;width:100%;flex-wrap:wrap}.sku-cat-tag{font:11px/1.2 system-ui,sans-serif;color:#62738d;background:#f1f4f8;border-radius:5px;padding:3px 5px;max-width:100%;overflow-wrap:anywhere}.cat-count{font-size:10px;opacity:.7}</style></head>
 <body><div id="stageBanner" style="position:sticky;top:0;z-index:6;background:#fff0c7;color:#654100;padding:8px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px"><b id="stageTitle">隔离测试版 · 全部虚拟数据</b><span id="stageBadge">本机演示</span><button class="btn btn-sm" id="stageLogin">登录云端</button><button class="btn btn-sm" id="stageSync">同步</button></div><div id="previewPanel" style="display:none;padding:12px 16px;background:#eef4ff;border-bottom:1px solid #c4d2ec;color:#1e3b75"><b>本机数据预览（不联网、不入库）</b><div id="previewInfo" style="margin:6px 0;font-size:12px">请选择旧站导出的完整 JSON 备份。预览内的操作不保存，关闭或刷新即清除。</div><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><button type="button" class="btn btn-primary btn-sm" id="previewChoose">导入数据</button><input id="previewFile" type="file" accept=".json,application/json" hidden><span id="previewFileName" aria-live="polite" style="font-size:12px;overflow-wrap:anywhere">尚未选择文件</span></div></div><header class="topbar">
   <div class="bar-top">
     <div class="brand">
@@ -804,7 +804,7 @@ body{background:var(--paper);background-image:none;font-size:14px;line-height:1.
   <div class="sell-grid">
     <div>
       <div class="panel">
-        <input id="skuSearch" class="inline-in" style="max-width:none;min-height:42px" enterkeyhint="done" placeholder="搜索：瑰夏 / 小包 / 7号 / 美式" __gcruniqueid="1">
+        <input id="skuSearch" class="inline-in" style="max-width:none;min-height:42px" enterkeyhint="done" placeholder="搜索品名 / 商品编号 / 豆号7 / 品类" __gcruniqueid="1">
         <div class="sku-filter-head"><b>商品品类</b><button type="button" class="btn btn-sm" id="categorySettings">设置品类</button><button class="btn btn-sm" data-goto="price">管理价目</button></div><div class="chips" id="formChips" style="margin-top:8px"><button class="chip" data-form="all">全部</button><button class="chip on" data-form="drink">饮品</button><button class="chip" data-form="pour">手冲 / 板前</button><button class="chip" data-form="pack">整包豆</button></div>
       </div>
       <div class="skubox"><div class="skus" id="skuGrid"></div></div>
@@ -940,19 +940,19 @@ body{background:var(--paper);background-image:none;font-size:14px;line-height:1.
 <section class="view" id="view-price"><div class="inventory-head"><div><b>开单中心</b><span>销售、商品价目和制作配方</span></div><div class="inventory-tabs"><button class="inv-tab" data-goto="sell">销售下单</button><button class="inv-tab on" data-goto="price">商品价目</button><button class="inv-tab" data-goto="recipe">配方速查</button></div></div>
   <div class="view-head">
     <div>
-      <h2>商品价目</h2><p class="sub">编辑售价及销售品类不会改变历史订单金额或整包豆库存单位。</p>
+      <h2>商品价目</h2><p class="sub">编号为当前价目序号；咖啡豆商品仍保留关联豆号。售价、品类调整不会改变历史订单。</p>
     </div>
     <div class="head-actions"><button class="btn btn-sm" id="priceCategorySettings">设置品类</button><button class="btn btn-sm btn-primary" id="newSku">新增商品</button><button class="btn btn-sm" id="priceCsv">导出</button></div>
   </div>
 
-  <input id="priceSearch" class="inline-in" style="max-width:none;min-height:42px;margin-bottom:12px" placeholder="搜索品名 / 编号 / 形态" __gcruniqueid="6">
+  <input id="priceSearch" class="inline-in" style="max-width:none;min-height:42px;margin-bottom:12px" placeholder="搜索品名 / 商品编号 / 豆号7 / 品类" __gcruniqueid="6">
 
   <div class="panel">
     <div class="panel-head"><h3>SKU 单价</h3><span class="hint">点价格可改，改动即时生效</span></div>
     <div class="scrollx">
       <table class="tbl" style="min-width:0">
         <colgroup><col style="width:8%"><col style="width:38%"><col style="width:20%"><col style="width:24%"><col style="width:10%"></colgroup>
-        <thead><tr><th class="c">豆号</th><th>商品名称</th><th>销售品类</th><th class="num">售价</th><th class="c">操作</th></tr></thead>
+        <thead><tr><th class="c" title="当前价目顺序；不会修改内部商品ID">编号</th><th>商品名称</th><th>销售品类</th><th class="num">售价</th><th class="c">操作</th></tr></thead>
         <tbody id="priceRows"></tbody>
       </table>
     </div>
@@ -1695,17 +1695,25 @@ const FORMS=[
 const BASE_FORMS=['美式','特调','奶咖','手冲25g','板前三喝10g*3','小包100g','大包500g'];
 let formFilter='all';
 const DEFAULT_SALE_CATS=[{id:'drink',label:'饮品'},{id:'pour',label:'手冲 / 板前'},{id:'pack',label:'整包豆'},{id:'recipe',label:'配方特调'},{id:'other',label:'其他商品'}];
-function fallbackSaleCat(p){const f=String(p.form||'');if(['美式','特调','奶咖'].includes(f))return 'drink';if(['手冲25g','板前三喝10g*3'].includes(f))return 'pour';if(['小包100g','大包500g'].includes(f))return 'pack';if(!f||f==='其他')return 'other';return 'legacy:'+encodeURIComponent(f)}
-function saleCats(){const raw=Array.isArray(state.settings?.saleCats)?state.settings.saleCats:[];const out=[];for(const row of raw){if(row&&typeof row.id==='string'&&row.id.length<=120&&typeof row.label==='string'&&row.label.trim()&&!out.some(x=>x.id===row.id))out.push({id:row.id,label:row.label.trim().slice(0,20)})}for(const row of DEFAULT_SALE_CATS)if(!out.some(x=>x.id===row.id))out.push({...row});for(const p of state.products){const id=p.saleCat||fallbackSaleCat(p);if(!out.some(x=>x.id===id))out.push({id,label:id.startsWith('legacy:')?String(p.form||'其他'):String(p.form||'未分类')})}return out}
-function saleCatId(p){const id=p.saleCat||fallbackSaleCat(p);return saleCats().some(c=>c.id===id)?id:'other'}
+const LEGACY_DRINK='legacy:'+encodeURIComponent('饮品');
+function legacyDrinkIsRenamed(){return (Array.isArray(state.settings?.saleCats)?state.settings.saleCats:[]).some(c=>c?.id===LEGACY_DRINK&&typeof c.label==='string'&&c.label.trim()&&c.label.trim()!=='饮品')}
+function canonicalSaleCat(id){return id===LEGACY_DRINK&&!legacyDrinkIsRenamed()?'drink':id;}
+function fallbackSaleCat(p){const f=String(p.form||'').trim();if(f==='饮品')return legacyDrinkIsRenamed()?LEGACY_DRINK:'drink';if(['美式','特调','奶咖'].includes(f))return 'drink';if(['手冲25g','板前三喝10g*3'].includes(f))return 'pour';if(['小包100g','大包500g'].includes(f))return 'pack';if(!f||f==='其他')return 'other';return 'legacy:'+encodeURIComponent(f)}
+function productSaleCat(p){return canonicalSaleCat(p.saleCat||fallbackSaleCat(p));}
+function saleCats(){const raw=Array.isArray(state.settings?.saleCats)?state.settings.saleCats:[];const out=[];for(const row of raw){if(row&&typeof row.id==='string'&&row.id.length<=120&&typeof row.label==='string'&&row.label.trim()&&!out.some(x=>x.id===row.id)&&canonicalSaleCat(row.id)===row.id)out.push({id:row.id,label:row.label.trim().slice(0,20)})}for(const row of DEFAULT_SALE_CATS)if(!out.some(x=>x.id===row.id))out.push({...row});for(const p of state.products){const id=productSaleCat(p);if(!out.some(x=>x.id===id))out.push({id,label:id.startsWith('legacy:')?String(p.form||'其他'):String(p.form||'未分类')})}return out}
+function saleCatId(p){const id=productSaleCat(p);return saleCats().some(c=>c.id===id)?id:'other'}
+function productNo(p){const i=state.products.findIndex(x=>x.id===p.id);return i>=0?String(i+1).padStart(3,'0'):'—'}
+function productSearch(p,q){if(!q)return true;if(/^#?\d+$/.test(q))return Number(q.replace('#',''))===Number(productNo(p));if(/^(?:豆号\s*)?\d+\s*号?$/.test(q)&&p.bean)return Number(q.replace(/豆号|号|\s/g,''))===Number(p.bean);return [p.name,p.form,saleCatLabel(saleCatId(p))].some(x=>String(x||'').toLowerCase().includes(q))}
+function availableRecipeSkus(){return (state.recipes||[]).filter(r=>r.p!=null&&!state.products.some(p=>p.name===r.n))}
+function categoryCount(id){return (id==='all'?state.products.length:state.products.filter(p=>saleCatId(p)===id).length)+(['all','recipe'].includes(id)?availableRecipeSkus().length:0)}
 function saleCatLabel(id){return (saleCats().find(x=>x.id===id)||{label:'其他商品'}).label}
 const priceValid=v=>/^\d+(\.\d{1,2})?$/.test(String(v).trim())&&+v>=0&&+v<=1000000;
 function saleCatOptions(id){return saleCats().map(c=>'<option value="'+esc(c.id)+'" '+(c.id===id?'selected':'')+'>'+esc(c.label)+'</option>').join('')}
 function addSaleCat(label){label=String(label||'').trim();if(!label||label.length>20)throw Error('品类名称需为1—20个字符');const cats=saleCats();const dup=cats.find(x=>x.label===label);if(dup)return dup.id;const id='c-'+crypto.randomUUID();state.settings.saleCats=cats.concat([{id,label}]);return id}
-function formChips(){return [{k:'all',label:'全部'}].concat(saleCats().map(c=>({k:c.id,label:c.label})))}
+function formChips(){return [{k:'all',label:'全部'}].concat(saleCats().map(c=>({k:c.id,label:c.label}))).map(c=>({...c,count:categoryCount(c.k)}))}
 function openCategorySettings(){
  let cats=saleCats().map(x=>({...x}));const m=overlay('<div class="sheet-head"><h3>销售品类设置</h3><button class="linkbtn" id="catClose">关闭</button></div><p class="mini">销售标签不改变商品规格、整包豆库存联动或历史账务。可新增、改名、排序；有商品的分类不能直接删除。</p><div id="catEdit" class="nav-settings-list"></div><div class="field"><label>新增品类名称</label><input id="catNew" maxlength="20" placeholder="如 甜点 / 茶饮"></div><div class="chips" style="margin-top:10px"><button class="btn" id="catAdd">新增</button><button class="btn btn-primary" id="catSave">保存设置</button></div>');
- const list=m.querySelector('#catEdit'),isDefault=id=>DEFAULT_SALE_CATS.some(c=>c.id===id),used=id=>state.products.filter(p=>(p.saleCat||fallbackSaleCat(p))===id).length+(id==='recipe'?(state.recipes||[]).filter(r=>r.p!=null).length:0);
+ const list=m.querySelector('#catEdit'),isDefault=id=>DEFAULT_SALE_CATS.some(c=>c.id===id),used=id=>categoryCount(id);
  const draw=()=>{list.innerHTML=cats.map((x,i)=>'<div class="cat-setting-row"><input aria-label="品类名称" maxlength="20" data-cat-label="'+i+'" value="'+esc(x.label)+'"><small>'+used(x.id)+' 项</small><button class="btn" data-cat-up="'+i+'" '+(i===0?'disabled':'')+'>↑</button><button class="btn" data-cat-down="'+i+'" '+(i===cats.length-1?'disabled':'')+'>↓</button><button class="btn" data-cat-remove="'+i+'" '+(isDefault(x.id)||used(x.id)?'disabled':'')+'>删</button></div>').join('')};
  const read=()=>{list.querySelectorAll('[data-cat-label]').forEach(el=>{cats[+el.getAttribute('data-cat-label')].label=el.value.trim()})};
  list.addEventListener('click',e=>{const up=e.target.closest('[data-cat-up]'),down=e.target.closest('[data-cat-down]'),del=e.target.closest('[data-cat-remove]');if(!up&&!down&&!del)return;read();const i=+(up||down||del).getAttribute(up?'data-cat-up':down?'data-cat-down':'data-cat-remove');if(del){if(!isDefault(cats[i].id)&&!used(cats[i].id))cats.splice(i,1)}else{const j=i+(up?-1:1);if(j>=0&&j<cats.length)[cats[i],cats[j]]=[cats[j],cats[i]]}draw()});
@@ -1719,11 +1727,11 @@ function recipeSkuById(id){
 }
 function inForm(p){return formFilter==='all'||saleCatId(p)===formFilter}
 function renderSell(){
- const cs=formChips();if(!cs.some(c=>c.k===formFilter))formFilter='all';$('#formChips').innerHTML=cs.map(f=>'<button class="chip'+(f.k===formFilter?' on':'')+'" data-form="'+esc(f.k)+'">'+esc(f.label)+'</button>').join('');
+ formFilter=canonicalSaleCat(formFilter);const cs=formChips();if(!cs.some(c=>c.k===formFilter))formFilter='all';$('#formChips').innerHTML=cs.map(f=>'<button class="chip'+(f.k===formFilter?' on':'')+'" data-form="'+esc(f.k)+'">'+esc(f.label)+' <small class="cat-count">'+f.count+'</small></button>').join('');
  const q=($('#skuSearch').value||'').trim().toLowerCase(),picked=id=>basket.filter(x=>x.p.id===id).reduce((n,x)=>n+x.qty,0);
- const list=state.products.filter(p=>inForm(p)&&(!q||p.name.toLowerCase().includes(q)||(p.bean&&/^[0-9]{1,2}号?$/.test(q)&&Number(q.replace('号',''))===Number(p.bean))));
- let cards=list.map(p=>{const tier=packTier(p),low=tier!=null?bal(p.bean,tier):null;return '<button class="sku'+(picked(p.id)?' on':'')+'" data-sku="'+esc(p.id)+'"><span class="n">'+(p.bean?'<i class="sno">'+padBean(p.bean)+'</i>':'')+esc(skuCardName(p))+(picked(p.id)?'<span class="cart-count">'+picked(p.id)+'</span>':'')+'</span><span class="p">¥'+fmt(p.price)+(low!=null&&low<=0?' · 缺货':'')+'</span></button>'}).join('');
- if(formFilter==='all'||formFilter==='recipe'){const rs=(state.recipes||[]).filter(r=>r.p!=null&&!state.products.some(p=>p.name===r.n)&&(!q||(r.n+' '+(r.sub||'')).toLowerCase().includes(q)));cards+=rs.map(r=>'<button class="sku'+(picked('rc:'+r.id)?' on':'')+'" data-sku="'+esc('rc:'+r.id)+'"><span class="n">'+esc(r.n)+(picked('rc:'+r.id)?'<span class="cart-count">'+picked('rc:'+r.id)+'</span>':'')+' · 配方</span><span class="p">¥'+fmt(r.p)+'</span></button>').join('')}
+ const list=state.products.filter(p=>inForm(p)&&productSearch(p,q));
+ let cards=list.map(p=>{const tier=packTier(p),low=tier!=null?bal(p.bean,tier):null;return '<button class="sku'+(picked(p.id)?' on':'')+'" data-sku="'+esc(p.id)+'"><span class="n">'+(p.bean?'<i class="sno">'+padBean(p.bean)+'</i>':'')+esc(skuCardName(p))+(picked(p.id)?'<span class="cart-count">'+picked(p.id)+'</span>':'')+'</span><span class="sku-card-foot"><span class="p">¥'+fmt(p.price)+(low!=null&&low<=0?' · 缺货':'')+'</span><small class="sku-cat-tag">'+esc(saleCatLabel(saleCatId(p)))+'</small></span></button>'}).join('');
+ if(formFilter==='all'||formFilter==='recipe'){const rs=availableRecipeSkus().filter(r=>!q||(r.n+' '+(r.sub||'')+' '+saleCatLabel('recipe')).toLowerCase().includes(q));cards+=rs.map(r=>'<button class="sku'+(picked('rc:'+r.id)?' on':'')+'" data-sku="'+esc('rc:'+r.id)+'"><span class="n">'+esc(r.n)+(picked('rc:'+r.id)?'<span class="cart-count">'+picked('rc:'+r.id)+'</span>':'')+' · 配方</span><span class="sku-card-foot"><span class="p">¥'+fmt(r.p)+'</span><small class="sku-cat-tag">'+esc(saleCatLabel('recipe'))+'</small></span></button>').join('')}
  const custom='<button class="sku custom-sku" data-sku="custom" style="border-style:dashed"><span class="n">＋ 自定义商品</span><span class="p">设置品类、名称与售价</span></button>';$('#skuGrid').innerHTML=(cards||'<div class="empty" style="grid-column:1/-1">该品类暂无商品，可新增或进入商品价目</div>')+custom;renderBasket()
 }
 function basketAmount(x){return x.manual==null?Math.round(x.p.price*x.qty*x.disc*100)/100:x.manual}
@@ -1977,10 +1985,10 @@ function delSku(id){
 }
 function renderPrice(){
   const q=($('#priceSearch').value||'').trim().toLowerCase();
-  const rows=state.products.filter(p=>!q||p.name.toLowerCase().indexOf(q)>=0||(p.bean&&/^[0-9]{1,2}号?$/.test(q)&&Number(q.replace('号',''))===Number(p.bean)));
+  const rows=state.products.filter(p=>productSearch(p,q));
   $('#priceRows').innerHTML=rows.length?rows.map(p=>'<tr>'
-    +'<td class="c">'+(p.bean?padBean(p.bean):'—')+'</td><td>'+esc(p.name)+'</td>'
-    +'<td><select class="sku-cat-select" aria-label="销售品类" data-sale-cat="'+esc(p.id)+'">'+saleCatOptions(saleCatId(p))+'</select><small class="mini" style="display:block">业务规格：'+esc(p.form||'—')+'</small></td>'
+    +'<td class="c">'+productNo(p)+'</td><td>'+esc(p.name)+(p.bean?'<small class="mini" style="display:block">关联豆号 '+padBean(p.bean)+'</small>':'')+'</td>'
+    +'<td><select class="sku-cat-select" aria-label="销售品类" data-sale-cat="'+esc(p.id)+'">'+saleCatOptions(saleCatId(p))+'</select>'+(p.form&&p.form!==saleCatLabel(saleCatId(p))?'<small class="mini" style="display:block">规格：'+esc(p.form)+'</small>':'')+'</td>'
     +'<td class="num"><input class="inline-in" style="max-width:100%;text-align:right" inputmode="decimal" data-price="'+p.id+'" value="'+fmt(p.price)+'"></td>'
     +'<td class="c"><button class="linkbtn" data-pdel="'+p.id+'" style="color:#A6402C">删</button></td></tr>').join('')
     :'<tr><td colspan="5" class="c" style="color:#7A7E90;padding:16px 0">没有匹配项</td></tr>';
@@ -2923,8 +2931,8 @@ function goodsRows(){
   }));
 }
 function priceRows(){
-  return [['豆号','商品名称','业务规格','销售品类','单价']].concat(state.products.map(p=>
-    [p.bean||'',p.name,p.form,saleCatLabel(saleCatId(p)),p.price]));
+  return [['编号','商品名称','关联豆号','业务规格','销售品类','单价']].concat(state.products.map(p=>
+    [productNo(p),p.name,p.bean||'',p.form,saleCatLabel(saleCatId(p)),p.price]));
 }
 
 /* ================= 事件绑定 ================= */
