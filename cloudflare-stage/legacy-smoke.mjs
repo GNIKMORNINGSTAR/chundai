@@ -57,3 +57,27 @@ const useTarget=pv.els.get('useLog');assert.equal(typeof useTarget.listeners.cli
 // Material category rename maps existing item references without rewriting historical receipts/usage ids.
 pv.run("lp.cat='乳品';state.settings.partCats=['乳品','饮用水','待删除'];partCat='乳品'");const originalLots=pv.run('JSON.stringify(lp.logs)');pv.run(`applyPartCategories([{old:'乳品',label:'乳制品原料'},{old:'饮用水',label:'饮用水'},{old:null,label:'茶饮'}]);renderParts()`);assert.equal(pv.run('lp.cat'),'乳制品原料');assert.equal(pv.run('partCat'),'乳制品原料');assert.equal(pv.run('JSON.stringify(lp.logs)'),originalLots);assert.ok(pv.run('partCategories().includes("茶饮")'));assert.equal(pv.run('partCategories().includes("待删除")'),false);assert.throws(()=>pv.run(`applyPartCategories([{old:'饮用水',label:'饮用水'},{old:'茶饮',label:'茶饮'}])`));assert.equal(pv.run('lp.cat'),'乳制品原料');assert.ok(pv.els.get('partCats').innerHTML.includes('乳制品原料'));assert.ok(pv.run("partCatOptions('乳制品原料')").includes('乳制品原料'));console.log('PASS: configurable material categories, rename/order/delete empty, protected category with receipts, log ids unchanged');
 assert.equal(pv.run('availableBatches(lp)[0].id'),'lot-b');assert.throws(()=>pv.run("recordBatchUsage(lp,'lot-a',1,'')"));assert.equal(pv.run('pStock(lp)'),9);assert.ok(pv.els.get('goodsList').innerHTML.includes('class="gear-grid"'));assert.ok(pv.els.get('goodsList').innerHTML.includes('class="gear-tile panel"'));console.log('PASS: in-date batches first, expired batch requires purpose, gear grid actual cards');
+// Cross-panel customization and actionable filters are display-only, preserve original IDs and logs.
+const equipmentBefore=pv.run('JSON.stringify(state.consumables)');pv.run(`saveGearViewPrefs([{id:'tool',label:'咖啡工具'},{id:'break',label:'易损杯具'},{id:'equip',label:'机器设备'},{id:'other',label:'其他器具'}]);renderGoods()`);assert.equal(pv.run("gearDisplayLabel('tool')"),'咖啡工具');assert.equal(pv.run("gearCardLabel('break')"),'易损杯具 · 月盘');assert.equal(pv.run('JSON.stringify(state.consumables)'),equipmentBefore);assert.throws(()=>pv.run(`saveGearViewPrefs([{id:'tool',label:'重复'},{id:'break',label:'重复'},{id:'equip',label:'设备'},{id:'other',label:'其他'}])`));assert.ok(pv.els.get('gearTabs').innerHTML.includes('咖啡工具'));assert.equal(pv.run("materialStatusMatch(lp,'expired')"),true);assert.equal(pv.run("materialStatusMatch(lp,'unknown-expiry')"),false);assert.equal(pv.run("materialStatusMatch(state.parts.find(p=>p.name==='桶装水'),'empty')"),true);assert.equal(pv.run("filterUseLogs(partsUseLogs(),{part:'two-lots',source:'manual',text:'更正'}).length"),1);assert.equal(pv.run("filterUseLogs(partsUseLogs(),{from:'2026-12-29',to:'2026-12-27'}).length"),0);assert.equal(pv.run("filterUseLogs(partsUseLogs(),{part:'two-lots',source:'legacy'}).length"),1);console.log('PASS: gear view labels preserve ledger and cadence, stock-status and usage filters operate on original IDs');
+
+// Synthetic BOM only; draft/legacy recipes do not invent usage.
+pv.run(`state.products.push({id:'bom-test',name:'虚拟BOM饮品',form:'饮品',price:20});state.parts.push({id:'bom-milk',name:'虚拟牛奶',unit:'瓶',logs:[{id:'bm-expired',dir:'in',date:'2026-12-20',exp:'2026-12-25',qty:5,amount:50},{id:'bm-late',dir:'in',date:'2026-12-20',exp:'2027-01-15',qty:2,amount:20},{id:'bm-soon',dir:'in',date:'2026-12-25',exp:'2027-01-01',qty:1,amount:12}]});state.ledger.push({id:'bom-bulk-in',bean:18,tier:'bulk',dir:'in',qty:100,date:TODAY});const bp=state.products.find(p=>p.id==='bom-test'),bm=state.parts.find(p=>p.id==='bom-milk'),br=[{source:'part:bom-milk',qty:100,unit:'ml',factor:0.001,stockUnit:'瓶'},{source:'bean:18',qty:20,unit:'g',factor:1,stockUnit:'g'}];saveBom(bp.id,br,false)`);
+assert.equal(pv.run('bomPlan([{p:bp,qty:2}])[0]'),null);
+assert.throws(()=>pv.run("saveBom(bp.id,[{...br[0],factor:0}],true)"));
+pv.run('saveBom(bp.id,br,true);renderRecipe()');
+assert.ok(pv.els.get('bomGrid').innerHTML.includes('已启用自动扣料'));
+assert.throws(()=>pv.run('bomPlan([{p:bp,qty:6}])'));
+assert.equal(pv.run('bomPlan([{p:bp,qty:2}])[0].flows[0].batchId'),'bm-soon');
+assert.equal(pv.run('bomPlan([{p:bp,qty:2}])[0].flows[0].qty'),0.2);
+assert.equal(pv.run('bomPlan([{p:bp,qty:2}])[0].estimatedCost'),null);
+pv.run(`const rr={id:'bom-sale-test',orderId:'bom-order-test',date:TODAY,product:bp.name,pid:bp.id,amount:40,qty:2,auto:[]};state.revenue.push(rr);applyBomSale(rr,bomPlan([{p:bp,qty:2}])[0]);`);
+assert.equal(pv.run('bal(18,"bulk")'),60);assert.equal(pv.run('pBatches(bm).find(l=>l.id==="bm-soon").qty'),0.8);
+assert.equal(pv.run('pBatches(bm).find(l=>l.id==="bm-expired").qty'),5);
+assert.throws(()=>pv.run("editUsage(bm,bm.logs.find(l=>l.bom),{qty:1,date:TODAY})"));
+pv.run('saveBom(bp.id,[{...br[0],qty:200},br[1]],true)');
+assert.equal(pv.run('rr.bom.ingredients[0].qty'),100);
+assert.equal(pv.run("usageCost(bm,bm.logs.find(l=>l.bom))"),2.4);pv.run('bm.price=99');assert.equal(pv.run("usageCost(bm,bm.logs.find(l=>l.bom))"),2.4);assert.equal(pv.run('qtyTxt(0.018)'), '0.018');assert.equal(pv.run("filterUseLogs(partsUseLogs(),{source:'bom'}).length"),1);
+pv.run("removeOrder('bom-order-test')");
+assert.equal(pv.run('bal(18,"bulk")'),100);assert.equal(pv.run('pStock(bm)'),8);assert.equal(pv.run('bm.logs.some(l=>l.bom)'),false);
+assert.throws(()=>pv.run('bomPlan([{p:bp,qty:3},{p:bp,qty:3}])'));
+console.log('PASS: BOM draft no deduction, explicit conversion, FEFO nonexpired batch, both bulk and material, shared cart stock checks, immutable snapshot, usage edit refused, exact reversal');

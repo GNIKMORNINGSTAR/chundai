@@ -703,7 +703,40 @@ body{background:var(--paper);background-image:none;font-size:14px;line-height:1.
 #view-price .tbl{min-width:600px!important}#view-sell .sku .n{white-space:normal;display:block;overflow:hidden;line-height:1.25}.custom-sku .p{font-weight:600!important;font-size:12px}
 
 </style>
-<style>.sku-card-foot{display:flex;justify-content:space-between;align-items:center;gap:4px;width:100%;flex-wrap:wrap}.sku-cat-tag{font:11px/1.2 system-ui,sans-serif;color:#62738d;background:#f1f4f8;border-radius:5px;padding:3px 5px;max-width:100%;overflow-wrap:anywhere}.cat-count{font-size:10px;opacity:.7}</style><style>.sku.sku-unavailable,.sku.sku-unavailable:hover,.sku.sku-unavailable.on{background:#e9ebee;border-color:#d2d6dc;color:#737b86;box-shadow:none;cursor:not-allowed;opacity:1;transform:none}.sku.sku-unavailable .n,.sku.sku-unavailable .p{color:#737b86}.sku.sku-unavailable .sno,.sku.sku-unavailable .sku-cat-tag{color:#818895;border-color:#d2d6dc;background:#dfe2e6}.sku.sku-unavailable .cart-count{background:#8a9099;color:#fff}.cart-controls button:disabled{opacity:.45;cursor:not-allowed}</style><style>#partsList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;align-items:stretch}.part-card{margin:0!important;padding:14px!important;display:flex;flex-direction:column;gap:12px}.part-head{display:flex;align-items:flex-start;justify-content:space-between;gap:6px}.part-head b{font-size:15px}.part-pill,.part-status{display:inline-block;margin-left:6px;border-radius:6px;background:#eef2f8;color:#64748b;padding:3px 6px;font-size:10px;white-space:nowrap}.part-status.good{background:#e7f4ea;color:#27673d}.part-status.bad,.batch-expired{color:#a43b32!important}.part-status.zero{color:#7b8391}.part-metrics{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:5px;align-items:stretch}.part-metrics>div{display:flex;flex-direction:column;gap:4px;padding:9px 7px;background:#f4f6fa;border-radius:8px;min-width:0}.part-metrics small{color:#6b7890;font-size:10px}.part-metrics strong{font-size:20px;line-height:1.1;color:#123d91}.part-metrics i{font-size:11px;font-style:normal;color:#6b7890}.part-metrics b{font-size:12px;overflow-wrap:anywhere}.part-batches{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:11px;color:#68758b;min-height:22px}.part-batches b,.part-batches span{background:#f5f6f9;border-radius:5px;padding:3px 5px}.part-actions{display:flex;gap:7px;margin-top:auto;align-items:center}.part-actions button{flex:1}.batch-list{display:grid;gap:8px;max-height:55vh;overflow:auto}.batch-card{padding:10px;border:1px solid #dde4ec;border-radius:9px;display:grid;gap:8px}.batch-values{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:13px}.batch-card button{justify-self:start}</style><style>.r-periods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}.r-periods>div{border:1px solid #e1e7f1;border-radius:9px;background:#f6f8fc;padding:10px 12px;display:flex;flex-direction:column;gap:4px}.r-periods small{font-size:11px;color:#63758e}.r-periods b{font-family:var(--num);font-size:20px;color:#123d91;font-variant-numeric:tabular-nums}.trend-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 4px}.trend-controls label{display:flex;gap:6px;align-items:center;color:#677a93;font-size:11px}.trend-controls select,#topSort{font:12px system-ui,sans-serif;color:#234c92;background:#f4f7fc;border:1px solid #d9e1ef;border-radius:7px;padding:6px}.trend-period,.trend-detail{margin:6px 0;color:#64748b;font-size:11px}#trendBox [data-trend-point]{cursor:pointer}</style><style>.part-cat-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 5px;font-size:13px;color:#365482}#partsList,.gear-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px}.gear-tile{margin:0!important;padding:13px!important;display:flex;flex-direction:column;gap:12px;min-width:0}.gear-tile-head{display:flex;flex-direction:column;gap:5px;min-height:38px}.gear-tile-head b{font-size:15px}.gear-note{overflow-wrap:anywhere}.gear-grid .part-pill{margin-left:5px;white-space:normal}.gear-grid .part-metrics{grid-template-columns:1fr 1fr 1fr}.gear-grid .part-metrics strong{font-size:18px}.gear-grid .part-actions button{flex:1;min-width:0}.gear-guide{margin-bottom:12px;padding:12px 14px!important}.part-card .part-actions button,.gear-tile .part-actions button{white-space:normal}.part-cat-head button{flex:none}@media(min-width:850px){#partsList,.gear-grid{grid-template-columns:repeat(auto-fill,minmax(285px,1fr))}}@media(max-width:570px){#partsList,.gear-grid{grid-template-columns:1fr}}</style></head>
+<style>.sku-card-foot{display:flex;justify-content:space-between;align-items:center;gap:4px;width:100%;flex-wrap:wrap}.sku-cat-tag{font:11px/1.2 system-ui,sans-serif;color:#62738d;background:#f1f4f8;border-radius:5px;padding:3px 5px;max-width:100%;overflow-wrap:anywhere}.cat-count{font-size:10px;opacity:.7}</style><style>.sku.sku-unavailable,.sku.sku-unavailable:hover,.sku.sku-unavailable.on{background:#e9ebee;border-color:#d2d6dc;color:#737b86;box-shadow:none;cursor:not-allowed;opacity:1;transform:none}.sku.sku-unavailable .n,.sku.sku-unavailable .p{color:#737b86}.sku.sku-unavailable .sno,.sku.sku-unavailable .sku-cat-tag{color:#818895;border-color:#d2d6dc;background:#dfe2e6}.sku.sku-unavailable .cart-count{background:#8a9099;color:#fff}.cart-controls button:disabled{opacity:.45;cursor:not-allowed}</style><style>#partsList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;align-items:stretch}.part-card{margin:0!important;padding:14px!important;display:flex;flex-direction:column;gap:12px}.part-head{display:flex;align-items:flex-start;justify-content:space-between;gap:6px}.part-head b{font-size:15px}.part-pill,.part-status{display:inline-block;margin-left:6px;border-radius:6px;background:#eef2f8;color:#64748b;padding:3px 6px;font-size:10px;white-space:nowrap}.part-status.good{background:#e7f4ea;color:#27673d}.part-status.bad,.batch-expired{color:#a43b32!important}.part-status.zero{color:#7b8391}.part-metrics{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:5px;align-items:stretch}.part-metrics>div{display:flex;flex-direction:column;gap:4px;padding:9px 7px;background:#f4f6fa;border-radius:8px;min-width:0}.part-metrics small{color:#6b7890;font-size:10px}.part-metrics strong{font-size:20px;line-height:1.1;color:#123d91}.part-metrics i{font-size:11px;font-style:normal;color:#6b7890}.part-metrics b{font-size:12px;overflow-wrap:anywhere}.part-batches{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:11px;color:#68758b;min-height:22px}.part-batches b,.part-batches span{background:#f5f6f9;border-radius:5px;padding:3px 5px}.part-actions{display:flex;gap:7px;margin-top:auto;align-items:center}.part-actions button{flex:1}.batch-list{display:grid;gap:8px;max-height:55vh;overflow:auto}.batch-card{padding:10px;border:1px solid #dde4ec;border-radius:9px;display:grid;gap:8px}.batch-values{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:13px}.batch-card button{justify-self:start}</style><style>.r-periods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}.r-periods>div{border:1px solid #e1e7f1;border-radius:9px;background:#f6f8fc;padding:10px 12px;display:flex;flex-direction:column;gap:4px}.r-periods small{font-size:11px;color:#63758e}.r-periods b{font-family:var(--num);font-size:20px;color:#123d91;font-variant-numeric:tabular-nums}.trend-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0 4px}.trend-controls label{display:flex;gap:6px;align-items:center;color:#677a93;font-size:11px}.trend-controls select,#topSort{font:12px system-ui,sans-serif;color:#234c92;background:#f4f7fc;border:1px solid #d9e1ef;border-radius:7px;padding:6px}.trend-period,.trend-detail{margin:6px 0;color:#64748b;font-size:11px}#trendBox [data-trend-point]{cursor:pointer}</style><style>.part-cat-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 5px;font-size:13px;color:#365482}#partsList,.gear-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px}.gear-tile{margin:0!important;padding:13px!important;display:flex;flex-direction:column;gap:12px;min-width:0}.gear-tile-head{display:flex;flex-direction:column;gap:5px;min-height:38px}.gear-tile-head b{font-size:15px}.gear-note{overflow-wrap:anywhere}.gear-grid .part-pill{margin-left:5px;white-space:normal}.gear-grid .part-metrics{grid-template-columns:1fr 1fr 1fr}.gear-grid .part-metrics strong{font-size:18px}.gear-grid .part-actions button{flex:1;min-width:0}.gear-guide{margin-bottom:12px;padding:12px 14px!important}.part-card .part-actions button,.gear-tile .part-actions button{white-space:normal}.part-cat-head button{flex:none}@media(min-width:850px){#partsList,.gear-grid{grid-template-columns:repeat(auto-fill,minmax(285px,1fr))}}@media(max-width:570px){#partsList,.gear-grid{grid-template-columns:1fr}}</style><style>.stock-status-head{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:8px 0;font-size:12px;color:#63758e}.stock-status-head select,.usage-filters select,.usage-filters input{font:12px system-ui,sans-serif;padding:7px;min-width:0;max-width:100%;border:1px solid #dce3ec;border-radius:8px;background:white;color:#243e6d}.usage-filters{display:flex;gap:9px;align-items:end;flex-wrap:wrap;padding:8px 0}.usage-filters label{display:flex;flex-direction:column;gap:4px;color:#63758e;font-size:11px;min-width:110px;flex:1}.usage-filters .usage-search{min-width:150px;flex:2}.usage-filters button{flex:none}</style><style>/* 新手指引：独立帮助层，不修改账务、不自动弹出。 */
+.guide-mask{z-index:90;align-items:center;padding:12px}
+.guide-mask .guide-sheet{max-width:740px!important;width:100%;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);border-radius:16px;padding:0;overflow:auto;box-shadow:0 18px 64px rgba(12,25,58,.25)}
+.guide-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:19px 22px 14px;border-bottom:1px solid var(--line)}
+.guide-head h3{font-family:inherit;font-size:21px;line-height:1.25;margin:4px 0 0}
+.guide-kicker{color:#31559f;font-size:12px;font-weight:700;letter-spacing:.06em}
+.guide-close{min-width:40px;min-height:40px;border:1px solid var(--line);border-radius:10px;background:transparent;color:inherit;cursor:pointer;font-size:22px}
+.guide-context{margin:14px 22px 0;padding:10px 12px;border:1px solid #c6d4ef;background:#f2f6fd;color:#294779;border-radius:9px;font-size:13px;line-height:1.5}
+.guide-layout{display:grid;grid-template-columns:168px minmax(0,1fr);gap:18px;padding:18px 22px}
+.guide-steps{display:flex;flex-direction:column;gap:4px}
+.guide-step{display:flex;gap:7px;align-items:center;text-align:left;width:100%;border:0;border-radius:8px;background:none;color:inherit;padding:9px;cursor:pointer;font-size:13px}
+.guide-step[aria-current="step"]{background:#eaf0ff;color:#143d9c;font-weight:700}
+.guide-step-no{font:11px/1.25 system-ui,sans-serif;min-width:23px;padding:3px 4px;border:1px solid var(--line);border-radius:5px;text-align:center}
+.guide-content{min-width:0;line-height:1.7;font-size:14px}
+.guide-content h4{font-size:19px;line-height:1.35;margin:0 0 8px;font-weight:750}
+.guide-content p{margin:0 0 13px}
+.guide-content ol{margin:0;padding-left:1.45em}
+.guide-content li{padding-left:.15em;margin:0 0 9px}
+.guide-note{padding:10px 12px;margin:14px 0 0!important;border-radius:8px;background:#f4f1e9;color:#6f5025;font-size:12.5px;line-height:1.6}
+.guide-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:13px 22px 18px;border-top:1px solid var(--line)}
+.guide-foot .btn{min-height:40px}
+.guide-foot .guide-counter{flex:1;min-width:55px;font-size:12px;color:#66758b}
+.guide-foot .btn:disabled{opacity:.38;cursor:not-allowed}
+.guide-mask button:focus-visible{outline:2px solid #4268b8;outline-offset:2px}
+@media(max-width:600px){
+ .bar-right{gap:5px}.bar-right #btnGuide{padding:0 8px;letter-spacing:0}
+ .guide-mask{padding:6px;align-items:flex-end}
+ .guide-mask .guide-sheet{max-height:calc(100vh - 12px);max-height:calc(100dvh - 12px);border-radius:14px}
+ .guide-head{padding:14px 15px 10px}.guide-context{margin:10px 15px 0}
+ .guide-layout{display:block;padding:12px 15px}.guide-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;margin-bottom:15px}
+ .guide-step{padding:7px;font-size:12px}.guide-step-no{min-width:19px}
+ .guide-foot{padding:11px 15px 15px}.guide-foot .guide-counter{flex:1 0 100%}
+}
+</style><style>#view-dash .dashboard-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-items:stretch;gap:12px}#view-dash .dashboard-grid>.dash-left{display:contents}#view-dash .dashboard-grid .panel,#view-dash .dashboard-grid .receipt{min-width:0;margin:0!important;height:100%;box-sizing:border-box}#view-dash .dash-receipt{grid-column:span 2;order:1}#view-dash .dash-trend{grid-column:span 4;order:2}#view-dash .dash-mix{grid-column:span 3;order:3}#view-dash .dash-warnings{grid-column:span 3;order:4}#view-dash .dash-top{grid-column:span 3;order:5}#view-dash .dash-orders{grid-column:span 3;order:6}#view-dash .dashboard-grid .r-periods b{overflow-wrap:anywhere}#view-dash .dashboard-grid .row-item{min-width:0}#view-dash .dashboard-grid .li-main{min-width:0}#view-dash .dashboard-grid .li-main b{overflow-wrap:anywhere}#view-dash .dashboard-grid .panel-head{gap:6px;flex-wrap:wrap}@media(max-width:980px){#view-dash .dashboard-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#view-dash .dash-receipt,#view-dash .dash-trend{grid-column:span 2}#view-dash .dash-mix,#view-dash .dash-warnings,#view-dash .dash-top,#view-dash .dash-orders{grid-column:span 1}}@media(max-width:600px){#view-dash .dashboard-grid{grid-template-columns:minmax(0,1fr)}#view-dash .dashboard-grid .receipt,#view-dash .dashboard-grid .panel{grid-column:1;height:auto}}</style></head>
 <body><div id="stageBanner" style="position:sticky;top:0;z-index:6;background:#fff0c7;color:#654100;padding:8px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px"><b id="stageTitle">隔离测试版 · 全部虚拟数据</b><span id="stageBadge">本机演示</span><button class="btn btn-sm" id="stageLogin">登录云端</button><button class="btn btn-sm" id="stageSync">同步</button></div><div id="previewPanel" style="display:none;padding:12px 16px;background:#eef4ff;border-bottom:1px solid #c4d2ec;color:#1e3b75"><b>本机数据预览（不联网、不入库）</b><div id="previewInfo" style="margin:6px 0;font-size:12px">请选择旧站导出的完整 JSON 备份。预览内的操作不保存，关闭或刷新即清除。</div><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><button type="button" class="btn btn-primary btn-sm" id="previewChoose">导入数据</button><input id="previewFile" type="file" accept=".json,application/json" hidden><span id="previewFileName" aria-live="polite" style="font-size:12px;overflow-wrap:anywhere">尚未选择文件</span></div></div><header class="topbar">
   <div class="bar-top">
     <div class="brand">
@@ -712,6 +745,7 @@ body{background:var(--paper);background-image:none;font-size:14px;line-height:1.
     </div>
     <div class="bar-right">
       <span class="bar-date" id="barDate">11月23日 周一</span>
+      <button type="button" id="btnGuide" class="hbtn" aria-haspopup="dialog">新手指引</button>
       <button id="btnData" class="hbtn" aria-label="数据">数据</button>
     </div>
   </div>
@@ -745,9 +779,9 @@ body{background:var(--paper);background-image:none;font-size:14px;line-height:1.
 
 
 
-  <div class="dash">
+  <div class="dash dashboard-grid">
     <div class="dash-left">
-      <div class="receipt">
+      <div class="receipt dash-receipt">
         <div class="r-kicker"><span>今日营业额</span><span id="rDate"></span></div>
         <div class="r-main"><span class="cur">¥</span><span id="rToday"></span></div>
         <div class="r-cmp" id="rCmp"></div><div class="r-periods"><div><small>当月营业额</small><b id="rMonthTotal">¥0.00</b></div><div><small>当年营业额</small><b id="rYearTotal">¥0.00</b></div></div>
@@ -762,28 +796,28 @@ body{background:var(--paper);background-image:none;font-size:14px;line-height:1.
 
 
 
-      <div class="panel">
+      <div class="panel dash-trend">
         <div class="panel-head"><h3 id="trendTitle">近 7 日营业额</h3><span class="hint" id="trendHint"></span></div><div class="trend-controls"><label>时间范围 <select id="trendRange"><option value="7">近7日</option><option value="15">近15日</option><option value="m1">近1个月</option><option value="m3">近3个月</option><option value="m6">近6个月</option><option value="m12">近1年</option><option value="month">当月</option><option value="year">当年</option></select></label><label>时间粒度 <select id="trendGranularity"><option value="auto">自动</option><option value="day">按日</option><option value="week">按周</option><option value="month">按月</option></select></label></div><div class="mini trend-period" id="trendPeriod"></div><div class="trend" id="trendBox"></div><div class="mini trend-detail" id="trendDetail" aria-live="polite"></div>
       </div>
 
-      <div class="panel">
+      <div class="panel dash-mix">
         <div class="panel-head"><h3>本月销售构成</h3><span class="hint" id="mixHint"></span></div>
         <div id="mixBox"></div>
       </div>
     </div>
 
     <div class="dash-left">
-      <div class="panel">
+      <div class="panel dash-warnings">
         <div class="panel-head"><h3>库存预警</h3><span class="hint" id="warnHint"></span></div>
         <ul class="row-list" id="warnList"></ul>
       </div>
 
-      <div class="panel">
+      <div class="panel dash-top">
         <div class="panel-head"><h3>本月畅销</h3><select id="topSort" aria-label="畅销排行方式"><option value="amount">按金额</option><option value="qty">按销量</option></select></div>
         <ul class="row-list" id="topList"></ul>
       </div>
 
-      <div class="panel">
+      <div class="panel dash-orders">
         <div class="panel-head"><h3>最近订单</h3><button class="btn btn-ghost btn-sm" data-goto="rev">全部</button></div>
         <ul class="row-list" id="recentList"></ul>
       </div>
@@ -792,12 +826,12 @@ body{background:var(--paper);background-image:none;font-size:14px;line-height:1.
 </section>
 
 <!-- ===== 视图：开单 ===== -->
-<section class="view" id="view-sell"><div class="inventory-head"><div><b>开单中心</b><span>销售、商品价目和制作配方</span></div><div class="inventory-tabs"><button class="inv-tab on" data-goto="sell">销售下单</button><button class="inv-tab" data-goto="price">商品价目</button><button class="inv-tab" data-goto="recipe">配方速查</button></div></div>
+<section class="view" id="view-sell"><div class="inventory-head"><div><b>开单中心</b><span>销售、商品价目和制作配方</span></div><div class="inventory-tabs"><button class="inv-tab on" data-goto="sell">销售下单</button><button class="inv-tab" data-goto="price">商品价目</button><button class="inv-tab" data-goto="recipe">配方/BOM</button></div></div>
   <div class="view-head">
     <div>
       <h2>开单</h2>
     </div>
-    <div class="head-actions"><button class="btn btn-sm" id="recQuick">配方速查</button><button class="btn btn-primary btn-sm" id="cartJump">订单 0 项</button></div>
+    <div class="head-actions"><button class="btn btn-sm" id="recQuick">配方/BOM</button><button class="btn btn-primary btn-sm" id="cartJump">订单 0 项</button></div>
   </div>
 
   <div class="sell-grid">
@@ -821,10 +855,10 @@ body{background:var(--paper);background-image:none;font-size:14px;line-height:1.
 </section>
 
 <!-- ===== 视图：配方 ===== -->
-<section class="view" id="view-recipe"><div class="inventory-head"><div><b>开单中心</b><span>销售、商品价目和制作配方</span></div><div class="inventory-tabs"><button class="inv-tab" data-goto="sell">销售下单</button><button class="inv-tab" data-goto="price">商品价目</button><button class="inv-tab on" data-goto="recipe">配方速查</button></div></div>
+<section class="view" id="view-recipe"><div class="inventory-head"><div><b>开单中心</b><span>销售、商品价目和制作配方</span></div><div class="inventory-tabs"><button class="inv-tab" data-goto="sell">销售下单</button><button class="inv-tab" data-goto="price">商品价目</button><button class="inv-tab on" data-goto="recipe">配方/BOM</button></div></div>
   <div class="view-head">
     <div>
-      <h2>配方速查</h2>
+      <h2>配方/BOM</h2>
     </div>
     <div class="head-actions"><button class="btn btn-sm btn-primary" id="newRecipe">新增配方</button><button class="btn btn-sm" id="recCsv">导出</button></div>
   </div>
@@ -834,7 +868,7 @@ body{background:var(--paper);background-image:none;font-size:14px;line-height:1.
     <div class="chips" id="recChips" style="margin-top:10px"><button class="chip on" data-rcat="all">全部</button><button class="chip" data-rcat="特调">特调</button><button class="chip" data-rcat="基础">基础</button><button class="chip" data-rcat="手冲">手冲</button><button class="chip" data-rcat="茶饮">茶饮</button></div>
   </div>
 
-  <div class="recs" id="recGrid" style="margin-top:12px"></div>
+  <div class="chips" id="recipeMode" style="margin:12px 0"><button class="chip on" data-recipe-mode="bom">商品 BOM</button><button class="chip" data-recipe-mode="text">文字制作配方</button></div><div id="bomSection"><h3 style="margin:16px 0 6px">商品 BOM · 结构化用料</h3><p class="mini">仅核对启用后自动扣料；草稿和原有文字配方不扣库存。</p><div class="trend-controls"><label>品类 <select id="bomCat"><option value="all">全部品类</option></select></label><label>状态 <select id="bomStatus"><option value="all">全部状态</option><option value="enabled">已启用</option><option value="draft">草稿</option><option value="unset">未配置</option></select></label><span class="mini" id="bomCount"></span></div><div class="recs" id="bomGrid" style="margin-top:10px"></div></div><div id="recipeTextSection" style="display:none"><h3 style="margin:16px 0 6px">制作配方 · 原有文字记录</h3><div class="recs" id="recGrid" style="margin-top:12px"></div></div>
 
 
 </section>
@@ -892,7 +926,7 @@ body{background:var(--paper);background-image:none;font-size:14px;line-height:1.
     </div>
     <div class="head-actions">
       <button class="btn btn-sm" id="useCsv">导出总览</button>
-      <button class="btn btn-sm" id="useLogCsv">导出明细</button>
+      <button class="btn btn-sm" id="useLogCsv">导出筛选明细</button>
     </div>
   </div>
 
@@ -919,11 +953,11 @@ body{background:var(--paper);background-image:none;font-size:14px;line-height:1.
   </div>
 
   <div class="panel">
-    <div class="panel-head"><h3>耗用明细</h3><span class="hint">只列「用掉」的每一笔</span></div>
+    <div class="panel-head"><h3>耗用明细</h3><span class="hint">只列「用掉」的每一笔</span></div><div class="usage-filters"><label>起始日期<input id="useFrom" type="date"></label><label>截止日期<input id="useTo" type="date"></label><label>物料<select id="usePartFilter"><option value="">全部物料</option></select></label><label>记录来源<select id="useSourceFilter"><option value="">全部来源</option><option value="manual">手工耗用</option><option value="bom">销售 BOM</option><option value="legacy">历史未指定批次</option></select></label><label class="usage-search">搜索用途或批次<input id="useText" type="search" placeholder="用途 / 批次 / 名称"></label><button id="useReset" class="btn btn-sm">清除筛选</button></div><div id="useFilterSummary" class="mini" style="margin:6px 0 10px"></div>
     <div class="scrollx">
       <table class="tbl" style="min-width:620px">
         <colgroup><col style="width:14%"><col style="width:22%"><col style="width:10%"><col style="width:15%"><col style="width:20%"><col style="width:12%"><col style="width:7%"></colgroup>
-        <thead><tr><th>日期</th><th>物料</th><th class="num">数量</th><th>批次</th><th>用途</th><th class="num">估算金额</th><th>操作</th></tr></thead>
+        <thead><tr><th>日期</th><th>物料</th><th class="num">数量</th><th>批次</th><th>用途</th><th class="num">成本 / 估算</th><th>操作</th></tr></thead>
         <tbody id="useLog"></tbody>
       </table>
     </div>
@@ -936,7 +970,7 @@ body{background:var(--paper);background-image:none;font-size:14px;line-height:1.
 </section>
 
 <!-- ===== 视图：价目 ===== -->
-<section class="view" id="view-price"><div class="inventory-head"><div><b>开单中心</b><span>销售、商品价目和制作配方</span></div><div class="inventory-tabs"><button class="inv-tab" data-goto="sell">销售下单</button><button class="inv-tab on" data-goto="price">商品价目</button><button class="inv-tab" data-goto="recipe">配方速查</button></div></div>
+<section class="view" id="view-price"><div class="inventory-head"><div><b>开单中心</b><span>销售、商品价目和制作配方</span></div><div class="inventory-tabs"><button class="inv-tab" data-goto="sell">销售下单</button><button class="inv-tab on" data-goto="price">商品价目</button><button class="inv-tab" data-goto="recipe">配方/BOM</button></div></div>
   <div class="view-head">
     <div>
       <h2>商品价目</h2><p class="sub">编号为当前价目序号；咖啡豆商品仍保留关联豆号。售价、品类调整不会改变历史订单。</p>
@@ -966,7 +1000,7 @@ body{background:var(--paper);background-image:none;font-size:14px;line-height:1.
     <div>
       <h2>器具设备</h2><p class="sub">重复使用的器具与设备登记、维护、报损和盘点；滤纸等一次性用品归库存管理。</p>
     </div>
-    <div class="head-actions"><button class="btn btn-sm btn-primary" id="newGoods">＋ 新增器具</button><button class="btn btn-sm" id="goodsCsv">导出</button></div>
+    <div class="head-actions"><button class="btn btn-sm" id="gearViewSettings">分类设置</button><button class="btn btn-sm btn-primary" id="newGoods">＋ 新增器具</button><button class="btn btn-sm" id="goodsCsv">导出</button></div>
   </div>
 
   <div class="panel" style="padding:11px 14px">
@@ -1005,9 +1039,9 @@ body{background:var(--paper);background-image:none;font-size:14px;line-height:1.
     </div>
   </div>
 
-  <div class="mini" style="margin:10px 0 12px;line-height:1.7">当前为按现行单价估算的耗用金额，历史成本仍需独立核算。本页不是已结账成本报表。</div>
+  <div class="mini" style="margin:10px 0 12px;line-height:1.7">已启用 BOM 的用料保留销售时批次采购成本快照；历史手工耗用仍按现行单价估算，未知成本不计为零。本页不是已结账成本报表。</div>
 
-  <div class="panel inventory-filter"><input id="partSearch" class="inline-in" placeholder="搜索物料，例如滤纸 / 牛奶 / 纸杯" aria-label="搜索物料" style="max-width:none"><div class="part-cat-head"><b>物料品类</b><button class="btn btn-sm" id="partCatSettings">编辑品类</button></div><div id="partCats" class="chips"></div><p class="mini">一次性滤纸、纸杯、杯盖按张/个记录入库与耗用；可重复使用的滤杯、奶缸等请到器具设备。暂未开启配方自动扣料。</p></div><div id="partsList"></div>
+  <div class="panel inventory-filter"><input id="partSearch" class="inline-in" placeholder="搜索物料，例如滤纸 / 牛奶 / 纸杯" aria-label="搜索物料" style="max-width:none"><div class="stock-status-head"><label>库存状态 <select id="partStatusFilter"><option value="all">全部状态</option><option value="expired">有过期批次</option><option value="soon">3日内到期</option><option value="empty">无库存 / 待核对</option><option value="unknown-expiry">有未录到期日</option><option value="missing-cost">待补采购金额</option></select></label><span class="mini" id="partResultCount"></span></div><div class="part-cat-head"><b>物料品类</b><button class="btn btn-sm" id="partCatSettings">编辑品类</button></div><div id="partCats" class="chips"></div><p class="mini">一次性滤纸、纸杯、杯盖按张/个记录入库与耗用；可重复使用的滤杯、奶缸等请到器具设备。已确认的 BOM 随开单自动扣料；没有结构化用量的旧配方仍不扣料。</p></div><div id="partsList"></div>
 </section>
 
 <!-- ===== 视图：数据 ===== -->
@@ -1060,7 +1094,7 @@ const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
 const ymd=ms=>{const d=new Date(ms);const z=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate());};
 const fmt=n=>Number(n||0).toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
 const money=n=>'¥'+fmt(n);
-const qtyTxt=n=>{const v=Math.round(Number(n||0)*100)/100;return Number.isInteger(v)?String(v):v.toFixed(1)};
+const qtyTxt=n=>{const v=Math.round(Number(n||0)*1000000)/1000000;return Number.isFinite(v)?String(v):'—'};
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 let TODAY=iso(new Date());
@@ -1240,7 +1274,7 @@ function syncTouch(){clearTimeout(STAGE.tm);STAGE.tm=setTimeout(()=>stageFlush()
 async function stageApi(path,data){if(PREVIEW)throw Error('预览禁止网络');const r=await fetch(path,{method:data?'POST':'GET',credentials:'same-origin',cache:'no-store',headers:data?{'Content-Type':'application/json'}:{},body:data?JSON.stringify(data):undefined});let j;try{j=await r.json()}catch{j={error:'云端不可达'}}return {r,j}}
 async function stageLogin(){if(PREVIEW)return;if(location.protocol==='file:')return toast('离线演示：需要 Cloudflare 测试网址才能登录',true);const modal=document.createElement('dialog');modal.style.cssText='padding:22px;border:1px solid #D5CDBB;border-radius:12px;background:#FAF7EE;max-width:360px;width:90%';modal.innerHTML='<h3>登录隔离测试库</h3><p class="mini">仅使用虚拟账务。密码不保存在浏览器。</p><form method="dialog"><label>测试密码<input type="password" autocomplete="current-password" id="stagePass" required></label><div class="chips" style="margin-top:12px"><button class="btn btn-primary" value="login">登录</button><button class="btn" value="cancel" formnovalidate>取消</button></div></form>';document.body.append(modal);modal.addEventListener('close',async()=>{const val=modal.querySelector('#stagePass').value;modal.remove();if(modal.returnValue!=='login')return;try{const {r,j}=await stageApi('/api/login',{password:val});if(!r.ok)return toast(r.status===503?'云端测试环境未配置：请检查密钥至少12位及数据库绑定':j.error||'登录失败',true);STAGE.ready=true;await stageFlush(true)}catch{toast('登录连接失败',true)}});modal.showModal()}
 async function stageFlush(manual=false){if(PREVIEW)return;if(STAGE.busy)return;if(location.protocol==='file:'||!navigator.onLine){STAGE.ready=false;STAGE.err='离线，待联网补传';syncRefreshLine();return}STAGE.busy=true;try{let {r,j}=await stageApi('/api/stage/state');if(r.status===401){STAGE.ready=false;STAGE.err='未登录';if(manual)toast('先登录测试库，待同步数据会保留',true);return}if(!r.ok)throw Error(j.error||'云端读取失败');STAGE.ready=true;STAGE.err='';if(j.rev===0&&!Object.keys(j.wire).length){const seed=toWire(stageFresh());const q={id:'chundai-stage-seed-v1',changes:diffWire({},seed)};const res=await stageApi('/api/stage/batch',q);if(!res.r.ok&&res.r.status!==409)throw Error(res.j.error||'初始化失败');const fresh=await stageApi('/api/stage/state');if(!fresh.r.ok)throw Error('读取初始化结果失败');j=fresh.j}
- const acknowledged=[];for(const op of stagePending()){const {r:wr,j:res}=await stageApi('/api/stage/batch',{id:op.id,changes:op.changes});if(wr.status===409){STAGE.err=res.error==='stock insufficient'?'库存发生并发冲突，订单待传保留；请导出核对':res.error==='material batch insufficient'?'物料批次库存发生并发冲突，待传记录已保留；请核对批次':'发现同一条记录冲突，待同步数据已保留；请导出检查';if(manual)toast(STAGE.err,true);return}if(wr.status===401){STAGE.ready=false;STAGE.err='登录过期，待同步已保留';return}if(!wr.ok)throw Error(res.error||'上传失败');acknowledged.push(op.id)}
+ const acknowledged=[];for(const op of stagePending()){const {r:wr,j:res}=await stageApi('/api/stage/batch',{id:op.id,changes:op.changes});if(wr.status===409){STAGE.err=res.error==='stock insufficient'?'库存发生并发冲突，订单待传保留；请导出核对':res.error==='material batch insufficient'?'物料批次库存发生并发冲突，待传记录已保留；请核对批次':res.error==='BOM linkage conflict'?'BOM配置或关联流水有冲突，待同步数据已保留；请导出核对':'发现同一条记录冲突，待同步数据已保留；请导出检查';if(manual)toast(STAGE.err,true);return}if(wr.status===401){STAGE.ready=false;STAGE.err='登录过期，待同步已保留';return}if(!wr.ok)throw Error(res.error||'上传失败');acknowledged.push(op.id)}
  const fresh=await stageApi('/api/stage/state');if(!fresh.r.ok)throw Error('读取最新账务失败');stageCache(fresh.j);for(const id of acknowledged)localStorage.removeItem(STAGE.op+id);STAGE.rev=fresh.j.rev;
  // Don't disrupt an in-progress form. Pending edits are reconstructed from per-operation storage at next safe refresh.
  const active=document.activeElement,editing=active&&['INPUT','TEXTAREA','SELECT'].includes(active.tagName),modal=document.querySelector('.mask.on,dialog[open],.overlay');if(!editing&&!modal){state=stageRebuild();renderAll()}if(manual)toast('同步成功，云端版本 '+STAGE.rev);
@@ -1377,7 +1411,7 @@ function bal(bean,tier){
   for(const m of state.ledger){ if(m.bean===bean&&m.tier===tier){ s+= (m.dir==='in'? m.qty : -m.qty); } }
   return Math.round(s*100)/100;
 }
-function prodByName(n){ return state.products.find(p=>p.name===n)||null; }
+function prodByName(n){ return state.products.find(p=>p.name===n)||state.products.find(p=>(p.previousNames||[]).includes(n))||null; }
 function prodOfRec(r){
   if(r.pid){ const p=state.products.find(x=>x.id===r.pid); if(p) return p; }
   return prodByName(r.product);
@@ -1395,13 +1429,13 @@ function varName(bean){
 function padBean(n){ n=String(n); return n.length<2?('0'+n):n; }
 const SHORT_FORM={'小包100g':'小包','大包500g':'大包','手冲25g':'手冲','板前三喝10g*3':'板前三喝'};
 function skuCardName(p){
-  if(!p||!p.bean) return (p&&p.name)||'';
+  if(!p||!p.bean||p.customName) return (p&&p.name)||'';
   return varName(p.bean)+'·'+(SHORT_FORM[p.form]||p.form||'');
 }
 function renameVariety(bean,name){
   bean=Number(bean);name=String(name||'').trim();if(!name||!Number.isSafeInteger(bean)||bean<=0)return false;
   const oldName=varName(bean);state.beanNames=state.beanNames||{};state.beanNames[bean]=name;
-  state.products.forEach(p=>{if(Number(p.bean)===bean){p.prefix=name;p.name=name+(p.form?'·'+p.form:'')}});
+  state.products.forEach(p=>{if(Number(p.bean)===bean){p.prefix=name;if(!p.customName){const n=name+(p.form?'·'+p.form:'');if(n!==p.name)p.previousNames=[...new Set([...(p.previousNames||[]),p.name].filter(Boolean))];p.name=n}}});
   if(oldName&&oldName!==name){state.nameHistory=state.nameHistory||{};const h=state.nameHistory[bean]=state.nameHistory[bean]||[];h.push({from:oldName,to:name,date:TODAY});}
   return true; // Historical sales and stock notes are snapshots, never rewritten by renaming.
 }
@@ -1637,12 +1671,15 @@ function openRecipeForm(rec){
 function delRecipe(id){
   const r=(state.recipes||[]).find(x=>x.id===id);
   if(!r) return;
-  askConfirm('删除配方','把「'+r.n+'」从配方速查里去掉？删了不能恢复。','删除',function(){
+  if(Object.hasOwn(state.settings?.bomByProduct||{},'rc:'+id))return toast('该配方关联销售 BOM，请先解除 BOM 并保留原记录',true);
+  askConfirm('删除配方','把「'+r.n+'」从配方/BOM里去掉？删了不能恢复。','删除',function(){
     state.recipes=state.recipes.filter(x=>x.id!==id);
     persistRender(); toast('已删除');
   });
 }
+let recipeMode='bom';
 function renderRecipe(){
+  $('#bomSection').style.display=recipeMode==='bom'?'':'none';$('#recipeTextSection').style.display=recipeMode==='text'?'':'none';$('#recChips').style.display=recipeMode==='text'?'':'none';$('#recipeMode').querySelectorAll('[data-recipe-mode]').forEach(el=>el.classList.toggle('on',el.getAttribute('data-recipe-mode')===recipeMode));renderBomCards();
   const q=($('#recSearch').value||'').trim().toLowerCase();
   $('#recChips').innerHTML=recCatList().map(c=>'<button class="chip'+(c[0]===recCat?' on':'')+'" data-rcat="'+c[0]+'">'+c[1]+'</button>').join('');
   const list=recList(recCat,q);
@@ -1650,7 +1687,7 @@ function renderRecipe(){
 }
 /* 开单页弹出：不离开开单流程也能查 */
 function openRecipeSheet(){
-  const m=overlay('<div class="sheet-head"><h3>配方速查</h3></div>'
+  const m=overlay('<div class="sheet-head"><h3>配方/BOM</h3></div>'
     +'<input id="rqQ" class="inline-in" style="max-width:none;min-height:44px" placeholder="搜：dirty / 玫瑰 / 柚子 / 美式">'
     +'<div id="rqList" class="recs" style="margin-top:10px;max-height:62vh;overflow:auto"></div>'
     +'<div class="mini" style="margin-top:10px">点空白处关闭</div>');
@@ -1705,25 +1742,72 @@ function recipeSkuById(id){
   if(!r||r.p==null) return null;
   return {id:'rc:'+r.id,name:r.n,price:Number(r.p),form:(r.cat||'特调'),bean:null,recipe:true};
 }
+/* 结构化 BOM 与原有文字配方独立。未启用草稿不会扣料。 */
+function bomProducts(){return state.products.filter(p=>!packTier(p)).concat(availableRecipeSkus().map(r=>recipeSkuById(r.id)))}
+function bomOf(p){return Object.hasOwn(state.settings?.bomByProduct||{},p.id)?state.settings.bomByProduct[p.id]:null}
+function bomSource(key){if(key.startsWith('bean:')){const bean=Number(key.slice(5));return varOf(bean)?{kind:'bean',id:bean,name:varName(bean),unit:'g'}:null}if(key.startsWith('part:')){const p=state.parts.find(p=>String(p.id)===key.slice(5));return p?{kind:'part',id:p.id,name:p.name,unit:p.unit||'件',p}:null}return null}
+function bomSourceList(){return state.parts.map(p=>'part:'+p.id).concat(beanVarieties().map(b=>'bean:'+b.bean))}
+function saveBom(pid,ingredientRows,enabled){
+ const p=bomProducts().find(p=>p.id===pid);if(!p)throw Error('请选择现有销售商品');
+ if(!Array.isArray(ingredientRows)||ingredientRows.length>20||enabled&&!ingredientRows.length)throw Error('启用 BOM 须有1—20项用料');
+ const rows=ingredientRows.map(row=>{const key=String(row.source||''),src=bomSource(key),qty=Number(row.qty),factor=Number(row.factor),unit=String(row.unit||'').trim(),stockUnit=String(row.stockUnit||'').trim();if(!enabled)return {source:key,qty:Number.isFinite(qty)&&qty>0?qty:0,unit:unit.slice(0,24),factor:Number.isFinite(factor)&&factor>0?factor:0,stockUnit};if(!src||!unit||unit.length>24||stockUnit!==src.unit||!Number.isFinite(qty)||qty<=0||!Number.isFinite(factor)||factor<=0||qty*factor<0.000001||qty*factor>1000000||(unit===stockUnit&&factor!==1))throw Error('请逐项填写正数用量、配方单位和正确的库存换算');return {source:key,qty,unit,factor,stockUnit}});
+ const map={...(state.settings.bomByProduct||{})};if(!enabled&&!rows.length)delete map[pid];else map[pid]={enabled:!!enabled,rows,at:new Date().toISOString()};state.settings.bomByProduct=map;return map[pid]||null;
+}
+function renderBomCards(){
+ const el=$('#bomGrid');if(!el)return;const q=($('#recSearch').value||'').trim().toLowerCase();
+ const all=bomProducts(),cs=$('#bomCat'),selected=cs.value||'all',cats=saleCats();cs.innerHTML='<option value="all">全部品类</option>'+cats.filter(c=>c.id!=='pack').map(c=>'<option value="'+esc(c.id)+'">'+esc(c.label)+'</option>').join('');cs.value=cats.some(c=>c.id===selected&&c.id!=='pack')?selected:'all';const stat=$('#bomStatus').value||'all';const list=all.filter(p=>{const b=bomOf(p),id=p.recipe?'recipe':saleCatId(p),status=b?.enabled?'enabled':b?'draft':'unset';return (!q||String(p.name).toLowerCase().includes(q))&&(cs.value==='all'||id===cs.value)&&(stat==='all'||stat===status)});$('#bomCount').textContent='显示 '+list.length+' / '+all.length+' 项';
+ el.innerHTML=list.length?list.map(p=>{const b=bomOf(p),rows=b?.rows||[];return '<article class="panel" style="padding:12px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><b>'+esc(p.name)+'</b><span class="mini">'+(b?.enabled?'已启用自动扣料':b?'草稿 · 不扣料':'未配置 · 不扣料')+'</span></div><div class="mini" style="margin:8px 0">'+(rows.length?rows.map(r=>esc(bomSource(r.source)?.name||'物料已不存在')+' · '+qtyTxt(r.qty)+esc(r.unit)+' = '+qtyTxt(r.qty*r.factor)+esc(r.stockUnit)).join('<br>'):'尚未设置结构化用量')+'</div><button class="btn btn-sm" data-bom-edit="'+esc(p.id)+'">配置 BOM</button></article>'}).join(''):'<div class="empty">暂无可绑定的销售商品</div>';
+}
+function openBomEditor(pid){
+ const sku=bomProducts().find(p=>p.id===pid);if(!sku)return toast('商品已不存在',true);
+ let rows=(bomOf(sku)?.rows||[]).map(r=>({...r}));
+ const m=overlay('<div class="sheet-head"><h3>'+esc(sku.name)+' · BOM</h3><button class="linkbtn" id="bomClose">关闭</button></div><p class="mini">每售出1件的实际用量。1配方单位等于多少库存单位？例如库存为瓶时，100ml × 0.001瓶/ml（仅当每瓶确为1000ml）。不要照文字配方猜测。旧配方与历史订单不会变动；先存草稿，再核对实物及批次启用。</p><div id="bomEditRows"></div><div class="chips"><button class="btn" id="bomAdd">＋ 用料</button><button class="btn" id="bomDraft">保存草稿 / 停用</button><button class="btn btn-primary" id="bomEnable">核对并启用</button></div>');
+ const host=m.querySelector('#bomEditRows');
+ const draw=()=>{host.innerHTML=rows.map((r,i)=>'<div class="panel" style="padding:9px;margin:8px 0"><div class="field"><label>物料/散豆</label><select data-bom-src="'+i+'"><option value="">选择现有库存</option>'+bomSourceList().map(k=>{const s=bomSource(k);return '<option value="'+esc(k)+'" '+(r.source===k?'selected':'')+'>'+esc(s.name+'（'+s.unit+'）')+'</option>'}).join('')+'</select></div><div class="form-grid"><div class="field"><label>每件用量</label><input data-bom-q="'+i+'" inputmode="decimal" value="'+esc(r.qty||'')+'"></div><div class="field"><label>配方单位</label><input data-bom-u="'+i+'" value="'+esc(r.unit||'')+'" placeholder="如 ml"></div><div class="field"><label>每配方单位 = 库存单位数</label><input data-bom-f="'+i+'" inputmode="decimal" value="'+esc(r.factor||'')+'"></div><div class="field"><label>库存单位（核对）</label><input readonly value="'+esc(r.stockUnit||'')+'"></div></div><button class="btn btn-sm" data-bom-remove="'+i+'">移除本项</button></div>').join('')};
+ const read=()=>{host.querySelectorAll('[data-bom-src]').forEach(el=>{const i=+el.getAttribute('data-bom-src'),r=rows[i];r.source=el.value;r.qty=host.querySelector('[data-bom-q="'+i+'"]').value;r.unit=host.querySelector('[data-bom-u="'+i+'"]').value;r.factor=host.querySelector('[data-bom-f="'+i+'"]').value;r.stockUnit=bomSource(r.source)?.unit||''})};
+ host.addEventListener('change',e=>{if(e.target.hasAttribute('data-bom-src')){const i=+e.target.getAttribute('data-bom-src');read();rows[i].factor='';draw()}});
+ host.addEventListener('click',e=>{const del=e.target.closest('[data-bom-remove]');if(del){read();rows.splice(+del.getAttribute('data-bom-remove'),1);draw()}});
+ m.querySelector('#bomClose').onclick=()=>m.remove();m.querySelector('#bomAdd').onclick=()=>{read();if(rows.length<20){rows.push({source:'',qty:'',unit:'',factor:'',stockUnit:''});draw()}};
+ const finish=enabled=>{try{saveBom(pid,rows,enabled);persistRender();m.remove();toast(enabled?'BOM 已启用，仅后续开单扣料':'草稿已保存或清除，自动扣料已停用')}catch(e){toast(e.message,true)}};
+ m.querySelector('#bomDraft').onclick=()=>{read();finish(false)};
+ m.querySelector('#bomEnable').onclick=()=>{read();askConfirm('确认结构化用料','已核对每件用量、配方与库存单位换算及实际批次余额？未记批次的历史耗用仍是估算。不确认请保留草稿。','确认并启用',()=>finish(true))};draw()
+}
+// Plan across the entire cart without mutating stock. Expired and future receipts cannot be sold.
+function bomPlan(lines){
+ const remaining=new Map(),lotsByPart=new Map(),out=[];
+ for(const line of lines){const p=line.p,b=bomOf(p),flows=[];if(!b?.enabled){out.push(null);continue}
+  if(packTier(p)||!Array.isArray(b.rows)||!b.rows.length||b.rows.length>20)throw Error(p.name+'：BOM 无效，请重新核对');
+  let cost=0,known=true;
+  for(const r of b.rows){const src=bomSource(String(r.source||'')),n=Number(r.qty)*Number(r.factor)*line.qty,q=rqty(n);if(!src||!r.unit||src.unit!==r.stockUnit||!Number.isFinite(n)||Number(r.qty)<=0||Number(r.factor)<=0||q<=0||(r.unit===r.stockUnit&&Number(r.factor)!==1)||n>100000000)throw Error(p.name+'：BOM 用料或换算已失效，请重新核对');
+   if(src.kind==='bean'){if(Math.round(q*100)/100!==q)throw Error(p.name+'：散豆扣料最小精度0.01g，请调整换算');const key='bean:'+src.id,left=remaining.has(key)?remaining.get(key):bal(src.id,'bulk');if(q>left+1e-8)throw Error(p.name+'：'+src.name+'散豆不足');remaining.set(key,rqty(left-q));flows.push({kind:'bean',id:src.id,qty:q,unit:src.unit,cost:null});known=false}
+   else{const key='part:'+src.id;if(!lotsByPart.has(key)){const st=pBatchState(src.p);if(st.unallocated)throw Error(src.name+'有历史用量未匹配，请先核对批次');lotsByPart.set(key,availableBatches(src.p).filter(l=>!l.exp||l.exp>=TODAY).map(l=>({...l})))}let need=q;for(const lot of lotsByPart.get(key)){const used=rqty(Math.min(need,lot.qty));if(used<=0)continue;lot.qty=rqty(lot.qty-used);need=rqty(need-used);const est=lot.amount>0&&lot.received>0?Math.round(used*lot.amount/lot.received*1000000)/1000000:null;flows.push({kind:'part',id:src.id,batchId:lot.id,qty:used,unit:src.unit,cost:est});if(est==null)known=false;else cost+=est;if(need<=0)break}if(need>0)throw Error(p.name+'：'+src.name+'可售批次库存不足')}
+  }
+  out.push({pid:p.id,version:b.at,ingredients:b.rows.map(r=>({...r})),flows,estimatedCost:known?Math.round(cost*100)/100:null});
+ }
+ return out;
+}
+function applyBomSale(r,plan){if(!plan)return;const flowIds=[];for(const f of plan.flows){const mid=uid(),common={id:mid,date:r.date,dir:'out',qty:f.qty,note:'BOM 开单 '+r.product,revId:r.id,orderId:r.orderId,bom:true};if(f.kind==='bean'){state.ledger.push({...common,bean:f.id,tier:'bulk',event:'用'});r.auto.push(mid)}else{const p=state.parts.find(p=>p.id===f.id);p.logs.push({...common,batchId:f.batchId,amount:0})}flowIds.push({...f,mid})}r.bom={...plan,flows:flowIds}}
+function releaseBomSale(r){if(!r.bom)return;const mids=new Set(r.bom.flows.map(f=>f.mid));for(const p of state.parts)p.logs=(p.logs||[]).filter(l=>!mids.has(l.id)||l.revId!==r.id);state.ledger=state.ledger.filter(m=>!mids.has(m.id)||m.revId!==r.id)}
+
 function inForm(p){return formFilter==='all'||saleCatId(p)===formFilter}
 function packStock(p,exclude=null){const tier=packTier(p);if(!tier)return null;const stock=bal(p.bean,tier),reserved=basket.reduce((n,x)=>n+(x!==exclude&&String(x.p.bean)===String(p.bean)&&packTier(x.p)===tier?Number(x.qty)||0:0),0);return {stock,reserved,remaining:Math.floor(Math.max(0,stock-reserved))}}
-function soldOutReason(p){const info=packStock(p);return !info?'':info.stock<1?'缺货':info.remaining<1?'本单已选完':''}
+function soldOutReason(p){const info=packStock(p);if(info)return info.stock<1?'缺货':info.remaining<1?'本单已选完':'';if(bomOf(p)?.enabled){try{bomPlan([...basket,{p,qty:1}])}catch(e){return 'BOM库存不足或待核对'}}return ''}
 function renderSell(){
  formFilter=canonicalSaleCat(formFilter);const cs=formChips();if(!cs.some(c=>c.k===formFilter))formFilter='all';$('#formChips').innerHTML=cs.map(f=>'<button class="chip'+(f.k===formFilter?' on':'')+'" data-form="'+esc(f.k)+'">'+esc(f.label)+' <small class="cat-count">'+f.count+'</small></button>').join('');
  const q=($('#skuSearch').value||'').trim().toLowerCase(),picked=id=>basket.filter(x=>x.p.id===id).reduce((n,x)=>n+x.qty,0);
  const list=state.products.filter(p=>inForm(p)&&productSearch(p,q));
  let cards=list.map(p=>{const reason=soldOutReason(p);return '<button class="sku'+(picked(p.id)?' on':'')+(reason?' sku-unavailable':'')+'" data-sku="'+esc(p.id)+'"'+(reason?' disabled aria-disabled="true" title="'+esc(reason)+'"':'')+'><span class="n">'+(p.bean?'<i class="sno">'+padBean(p.bean)+'</i>':'')+esc(skuCardName(p))+(picked(p.id)?'<span class="cart-count">'+picked(p.id)+'</span>':'')+'</span><span class="sku-card-foot"><span class="p">¥'+fmt(p.price)+(reason?' · '+esc(reason):'')+'</span><small class="sku-cat-tag">'+esc(saleCatLabel(saleCatId(p)))+'</small></span></button>'}).join('');
- if(formFilter==='all'||formFilter==='recipe'){const rs=availableRecipeSkus().filter(r=>!q||(r.n+' '+(r.sub||'')+' '+saleCatLabel('recipe')).toLowerCase().includes(q));cards+=rs.map(r=>'<button class="sku'+(picked('rc:'+r.id)?' on':'')+'" data-sku="'+esc('rc:'+r.id)+'"><span class="n">'+esc(r.n)+(picked('rc:'+r.id)?'<span class="cart-count">'+picked('rc:'+r.id)+'</span>':'')+' · 配方</span><span class="sku-card-foot"><span class="p">¥'+fmt(r.p)+'</span><small class="sku-cat-tag">'+esc(saleCatLabel('recipe'))+'</small></span></button>').join('')}
+ if(formFilter==='all'||formFilter==='recipe'){const rs=availableRecipeSkus().filter(r=>!q||(r.n+' '+(r.sub||'')+' '+saleCatLabel('recipe')).toLowerCase().includes(q));cards+=rs.map(r=>{const why=soldOutReason(recipeSkuById(r.id));return '<button class="sku'+(picked('rc:'+r.id)?' on':'')+(why?' sku-unavailable':'')+'" data-sku="'+esc('rc:'+r.id)+'"'+(why?' disabled aria-disabled="true" title="'+esc(why)+'"':'')+'><span class="n">'+esc(r.n)+(picked('rc:'+r.id)?'<span class="cart-count">'+picked('rc:'+r.id)+'</span>':'')+' · 配方</span><span class="sku-card-foot"><span class="p">¥'+fmt(r.p)+(why?' · '+esc(why):'')+'</span><small class="sku-cat-tag">'+esc(saleCatLabel('recipe'))+'</small></span></button>'}).join('')}
  const custom='<button class="sku custom-sku" data-sku="custom" style="border-style:dashed"><span class="n">＋ 自定义商品</span><span class="p">设置品类、名称与售价</span></button>';$('#skuGrid').innerHTML=(cards||'<div class="empty" style="grid-column:1/-1">该品类暂无商品，可新增或进入商品价目</div>')+custom;renderBasket()
 }
 function basketAmount(x){return x.manual==null?Math.round(x.p.price*x.qty*x.disc*100)/100:x.manual}
 function basketTotal(){return Math.round(basket.reduce((n,x)=>n+basketAmount(x),0)*100)/100}
 function basketAdd(p){if(!p||!Number.isFinite(Number(p.price))||Number(p.price)<0)return toast('商品价格无效',true);const why=soldOutReason(p);if(why){toast(p.name+'：'+why,true);return}const ex=basket.find(x=>x.p.id===p.id&&x.disc===1&&x.manual===null);if(ex)ex.qty=Math.min(999,ex.qty+1);else{if(basket.length>=100)return toast('该订单最多100行',true);basket.push({key:uid(),p:{...p,price:Number(p.price)},qty:1,disc:1,manual:null})}curSku=null;renderSell()}
-function basketStockIssue(lines=basket){const need=new Map();for(const x of lines){const tier=packTier(x.p);if(tier){const k=x.p.bean+'|'+tier;const prev=need.get(k)||{qty:0,p:x.p,tier};prev.qty+=x.qty;need.set(k,prev)}}for(const u of need.values()){const qty=bal(u.p.bean,u.tier);if(u.qty>qty)return u.p.name+'：库存 '+qtyTxt(qty)+' 袋，订单需要 '+u.qty+' 袋'}return ''}
+function basketStockIssue(lines=basket){const need=new Map();for(const x of lines){const tier=packTier(x.p);if(tier){const k=x.p.bean+'|'+tier;const prev=need.get(k)||{qty:0,p:x.p,tier};prev.qty+=x.qty;need.set(k,prev)}}for(const u of need.values()){const qty=bal(u.p.bean,u.tier);if(u.qty>qty)return u.p.name+'：库存 '+qtyTxt(qty)+' 袋，订单需要 '+u.qty+' 袋'}try{bomPlan(lines)}catch(e){return e.message}return ''}
 
 function renderBasket(){const root=$('#cartList');const lines=basket;const issue=basketStockIssue();$('#cartCount').textContent=lines.length+' 项';$('#cartJump').textContent='订单 '+lines.length+' 项 · ¥'+fmt(basketTotal());$('#cartClear').disabled=!lines.length;
- root.innerHTML=lines.length?lines.map((x,i)=>'<div class="cart-row"><div class="cart-title"><b>'+esc(x.p.name)+'</b><small>¥'+fmt(x.p.price)+' / 件</small></div><div class="cart-controls"><button data-cart-act="minus" data-cart-i="'+i+'" aria-label="减少数量">−</button><input aria-label="数量" inputmode="numeric" data-cart-qty="'+i+'" value="'+x.qty+'"><button data-cart-act="plus" data-cart-i="'+i+'" aria-label="增加数量"'+(soldOutReason(x.p)?' disabled title="没有可售库存"':'')+'>+</button><select aria-label="折扣" data-cart-disc="'+i+'">'+[[1,'原价'],[0.9,'9折'],[0.8,'8折'],[0,'赠品'],['m','改价']].map(([v,l])=>'<option value="'+v+'" '+((x.manual!==null?v==='m':v===x.disc)?'selected':'')+'>'+l+'</option>').join('')+'</select><span class="cart-tot">¥'+fmt(basketAmount(x))+'</span><button data-cart-act="remove" data-cart-i="'+i+'" aria-label="移除商品">×</button></div>'+(x.manual!==null?'<label class="cart-manual">该行实收合计 <input aria-label="实收合计" inputmode="decimal" data-cart-manual="'+i+'" value="'+esc(x.manual)+'"></label>':'')+'</div>').join(''):'<div class="cart-empty">点击商品卡片加入订单，可跨品类选购</div>';
- $('#ordCalc').textContent='合计 · '+lines.reduce((n,x)=>n+x.qty,0)+' 件';$('#ordTotal').textContent='¥'+fmt(basketTotal());$('#submitOrder').disabled=!lines.length||!!issue;$('#ordHint').textContent=issue||'整包豆自动扣库存；饮品材料暂需手工记录。';$('#ordHint').style.color=issue?'#a32f32':'';
+ root.innerHTML=lines.length?lines.map((x,i)=>'<div class="cart-row"><div class="cart-title"><b>'+esc(x.p.name)+'</b><small>¥'+fmt(x.p.price)+' / 件'+(packTier(x.p)?' · 整包扣库存':bomOf(x.p)?.enabled?' · BOM自动扣料':' · 未启用BOM')+'</small></div><div class="cart-controls"><button data-cart-act="minus" data-cart-i="'+i+'" aria-label="减少数量">−</button><input aria-label="数量" inputmode="numeric" data-cart-qty="'+i+'" value="'+x.qty+'"><button data-cart-act="plus" data-cart-i="'+i+'" aria-label="增加数量"'+(soldOutReason(x.p)?' disabled title="没有可售库存"':'')+'>+</button><select aria-label="折扣" data-cart-disc="'+i+'">'+[[1,'原价'],[0.9,'9折'],[0.8,'8折'],[0,'赠品'],['m','改价']].map(([v,l])=>'<option value="'+v+'" '+((x.manual!==null?v==='m':v===x.disc)?'selected':'')+'>'+l+'</option>').join('')+'</select><span class="cart-tot">¥'+fmt(basketAmount(x))+'</span><button data-cart-act="remove" data-cart-i="'+i+'" aria-label="移除商品">×</button></div>'+(x.manual!==null?'<label class="cart-manual">该行实收合计 <input aria-label="实收合计" inputmode="decimal" data-cart-manual="'+i+'" value="'+esc(x.manual)+'"></label>':'')+'</div>').join(''):'<div class="cart-empty">点击商品卡片加入订单，可跨品类选购</div>';
+ $('#ordCalc').textContent='合计 · '+lines.reduce((n,x)=>n+x.qty,0)+' 件';$('#ordTotal').textContent='¥'+fmt(basketTotal());$('#submitOrder').disabled=!lines.length||!!issue;$('#ordHint').textContent=issue||'整包豆及已启用 BOM 自动扣库存；未配置商品仍需手工记耗用。';$('#ordHint').style.color=issue?'#a32f32':'';
 }
 function cartClick(e){const el=e.target.closest('[data-cart-act]');if(!el)return;const i=+el.getAttribute('data-cart-i'),x=basket[i];if(!x)return;const action=el.getAttribute('data-cart-act');if(action==='plus'){if(soldOutReason(x.p)){toast('没有更多可售库存',true);return}x.qty=Math.min(999,x.qty+1)}if(action==='minus'){if(x.qty>1)x.qty--;else basket.splice(i,1)}if(action==='remove')basket.splice(i,1);renderSell()}
 function cartChange(e){const el=e.target;for(const [attr,action] of [['data-cart-qty','qty'],['data-cart-disc','disc'],['data-cart-manual','manual']]){const v=el.getAttribute(attr);if(v===null)continue;const x=basket[+v];if(!x)return;const input=String(el.value).trim();if(action==='qty'){if(!/^\d+$/.test(input)||+input<1||+input>999){toast('请输入1—999的整数数量',true)}else{const info=packStock(x.p,x);if(info&&+input>x.qty&&+input>info.remaining)toast('可售库存最多 '+info.remaining+' 袋',true);else x.qty=+input}}if(action==='disc'){if(input==='m')x.manual=basketAmount(x);else{x.disc=Number(input);x.manual=null}}if(action==='manual'){if(!/^\d+(\.\d{1,2})?$/.test(input)||+input>1000000)toast('实收金额需为非负数，最多两位小数',true);else x.manual=+input}renderSell();return}}
@@ -1797,6 +1881,25 @@ function renderBeanGrid(){
       + '</dl></button>';
   }).join('') || '<div class="empty">没有符合条件的品种</div>';
 }
+// Store-use transfers conserve bean mass and never create revenue. Both rows enter one save.
+function transferBeanPack(bean,tier,raw,note=''){
+  bean=Number(bean);tier=String(tier);const q=Number(raw),grams=Number(tier)*q;
+  if(!varOf(bean)||!['100','500'].includes(tier))throw Error('请选择已有豆种的小包或大包');
+  if(!/^\d+$/.test(String(raw).trim())||!Number.isSafeInteger(q)||q<=0||!Number.isSafeInteger(grams))throw Error('请输入正整数袋数');
+  if(q>bal(bean,tier))throw Error('整包库存不足');
+  const memo=String(note||'').trim();if(memo.length>300)throw Error('备注最多300字');
+  const transferId=uid(),outId=uid(),inId=uid(),summary='店用拆包：'+q+'袋 × '+tier+'g = '+grams+'g';
+  state.ledger.push({id:outId,bean,tier,qty:q,dir:'out',date:TODAY,event:'店用拆包',note:memo,transferId,transferRole:'pack-out',transferPeerId:inId,transferSummary:summary},
+                    {id:inId,bean,tier:'bulk',qty:grams,dir:'in',date:TODAY,event:'拆包转入',note:memo,transferId,transferRole:'bulk-in',transferPeerId:outId,transferSummary:summary});
+  return transferId;
+}
+function openBeanTransfer(bean,initialTier){
+  const m=overlay('<div class="sheet-head"><h3>店用拆包 · '+esc(varName(bean))+'</h3><button class="linkbtn" id="btClose">关闭</button></div><p class="mini">整包转入散装，用于门店制作饮品。不会产生营业额；两条关联流水一起保存，不能单独删除。误记请采用盘点更正。</p><div class="form-grid"><div class="field"><label>来源规格</label><select id="btTier"><option value="100">100g 小包</option><option value="500">500g 大包</option></select></div><div class="field"><label>拆包袋数</label><input type="number" min="1" step="1" id="btQty" value="1"></div><div class="field"><label>备注（可选）</label><input id="btNote" maxlength="300" placeholder="例如今日营业备豆"></div></div><p class="sig" id="btSummary"></p><button class="btn btn-primary btn-sm" id="btSave">确认拆包</button>');
+  const tier=m.querySelector('#btTier'),qty=m.querySelector('#btQty'),ok=m.querySelector('#btSave');tier.value=initialTier==='500'?'500':'100';
+  const preview=()=>{const q=Number(qty.value),n=bal(bean,tier.value),valid=Number.isSafeInteger(q)&&q>0&&q<=n;ok.disabled=!valid;m.querySelector('#btSummary').textContent='可用 '+qtyTxt(n)+' 袋 · '+(valid?'拆包后整包 '+qtyTxt(n-q)+' 袋，散装 '+qtyTxt(bal(bean,'bulk')+q*Number(tier.value))+'g':'请输入库存以内的整数袋数')};
+  tier.onchange=preview;qty.oninput=preview;m.querySelector('#btClose').onclick=()=>m.remove();
+  let running=false;ok.onclick=()=>{if(running)return;running=true;ok.disabled=true;try{transferBeanPack(bean,tier.value,qty.value,m.querySelector('#btNote').value);persistRender();m.remove();renderBeanSheet();toast('拆包已记录，散装同步入库')}catch(e){running=false;preview();toast(e.message,true)}};preview();
+}
 function renderBeanSheet(){
   if(!beanSel) return;
   const v=beanVarieties().find(x=>x.bean===beanSel);
@@ -1815,14 +1918,14 @@ function renderBeanSheet(){
       +'<div class="mini" style="margin:-6px 0 10px">共 '+mv.length+' 条流水 · '+(beanCheckMap()[beanSel]?('上次盘点 '+dLabel(beanCheckMap()[beanSel])):'未盘点')+'</div>'
       + historyLine(beanSel)
       +'<div class="chips" style="margin-bottom:10px">'+['100','500','bulk'].map(t=>
-          '<button class="chip'+(t===beanTier?' on':'')+'" data-tier="'+t+'">'+TIERS[t].label+' · '+qtyTxt(bal(beanSel,t))+TIERS[t].unit+'</button>').join('')+'</div>'
+          '<button class="chip'+(t===beanTier?' on':'')+'" data-tier="'+t+'">'+TIERS[t].label+' · '+qtyTxt(bal(beanSel,t))+TIERS[t].unit+'</button>').join('')+'<button class="btn btn-primary btn-sm" id="bsTransfer">拆包转散装</button></div>'
       +'<div class="scrollx" style="max-height:32vh;overflow-y:auto"><table class="tbl" style="min-width:420px">'
       +'<colgroup><col style="width:23%"><col style="width:26%"><col style="width:22%"><col style="width:22%"><col style="width:13%"></colgroup>'
       +'<thead><tr><th>日期</th><th>事项</th><th class="num">变动</th><th class="num">结余</th><th></th></tr></thead><tbody>'
-          +(rows.length?rows.map(x=>'<tr><td>'+dLabel(x.m.date)+'</td><td>'+esc(x.m.event)+(x.m.revId?'<span class="mini" style="margin-left:4px;color:#7A7E90">开单</span>':'')+'</td>'
+          +(rows.length?rows.map(x=>'<tr><td>'+dLabel(x.m.date)+'</td><td>'+esc(x.m.event)+(x.m.revId?'<span class="mini" style="margin-left:4px;color:#7A7E90">开单</span>':'')+(x.m.transferId?'<small class="mini" style="display:block" title="'+esc(x.m.transferId)+'">'+esc(x.m.transferSummary)+' · 转换号 '+esc(x.m.transferId.slice(-8))+'</small>':'')+'</td>'
           +'<td class="num" style="color:'+(x.m.dir==='in'?'#002FA7':'#A6402C')+'">'+(x.m.dir==='in'?'+':'−')+qtyTxt(x.m.qty)+'</td>'
           +'<td class="num">'+qtyTxt(x.run)+'</td>'
-          +'<td class="c"><button class="linkbtn" data-mvdel="'+esc(x.m.id)+'" style="color:#A6402C">删</button></td></tr>').join('')
+          +'<td class="c">'+(x.m.transferId?'<small class="mini" title="拆包的两条关联流水不可单独删除，误记请盘点更正">已关联</small>':(x.m.bom||x.m.revId)?'<small class="mini" title="通过营收台账更正或撤回">销售联动</small>':'<button class="linkbtn" data-mvdel="'+esc(x.m.id)+'" style="color:#A6402C">删</button>')+'</td></tr>').join('')
         :'<tr><td colspan="5" class="c" style="color:#7A7E90;padding:16px 0">这个库位还没有流水</td></tr>')
       +'</tbody></table></div>'
       +'<hr class="rule">';
@@ -1843,7 +1946,7 @@ function renderBeanSheet(){
     +'  <div class="field"><label>日期</label><input type="date" id="mvDate" value="'+TODAY+'"></div>'
     +'  <div class="field"><label>事项</label><select id="mvEvent">'
     +'    <option value="入库|in">进货入库</option><option value="销|out">销售出库</option>'
-    +'    <option value="店用|out">店用</option><option value="天骄样品|out">天骄样品</option>'
+    +'    <option value="店用|out">'+(beanTier==='bulk'?'店用耗用':'店用拆包（转散装）')+'</option><option value="天骄样品|out">天骄样品</option>'
     +'    <option value="盘盈|in">盘盈</option><option value="盘亏|out">盘亏</option></select></div>'
     +'  <div class="field"><label>数量（'+TIERS[beanTier].unit+'）</label><input type="text" inputmode="decimal" id="mvQty" placeholder="输入数量"></div>'
     +'  <div class="field"><label>备注</label><input type="text" id="mvNote" placeholder="可留空"></div>'
@@ -1854,10 +1957,13 @@ function renderBeanSheet(){
     +'</div>';
   $('#mvClose').onclick=()=>{$('#beanMask').classList.remove('on');};
   $('#rnOpen').onclick=()=>openBeanSettings(beanSel);
+  const btBtn=$('#bsTransfer');if(btBtn)btBtn.onclick=()=>openBeanTransfer(beanSel,beanTier);
   const bsBtn=$('#bsStock'); if(bsBtn) bsBtn.onclick=()=>openBeanStocktake(beanSel);
   $('#mvSubmit').onclick=()=>{
     const ev=($('#mvEvent').value||'').split('|');
     const q=Number($('#mvQty').value);
+    if(ev[0]==='店用'&&beanTier!=='bulk'){try{if($('#mvDate').value&&$('#mvDate').value!==TODAY)throw Error('拆包请按当日操作记录');transferBeanPack(beanSel,beanTier,$('#mvQty').value,$('#mvNote').value);persistRender();renderBeanSheet();toast('拆包已记录，散装同步入库')}catch(e){toast(e.message,true)}return;}
+    if(ev[1]==='out'&&q>bal(beanSel,beanTier)){toast('库存不足',true);return;}
     if(!(q>0)){toast('数量要大于 0',true);return;}
     state.ledger.push({id:uid(),bean:beanSel,tier:beanTier,qty:q,dir:ev[1],date:$('#mvDate').value||TODAY,event:ev[0],note:$('#mvNote').value||''});
     persistRender(); renderBeanSheet(); toast('已记入「'+varName(beanSel)+'」'+TIERS[beanTier].label);
@@ -1868,7 +1974,10 @@ function renderBeanSheet(){
 function delMove(mid){
   const m=state.ledger.find(x=>x.id===mid);
   if(!m) return;
-  const linked=state.revenue.filter(r=>(r.auto||[]).indexOf(mid)>=0);
+  if(m.bom)return toast('BOM 自动耗用请从销售记录撤回',true);
+  if(m.transferId){toast('拆包关联流水不能单独删除；误记请盘点更正',true);return;}
+  if(m.dir==='in'&&m.qty>bal(m.bean,m.tier)){toast('删除会使库存不足，请先核对已有耗用',true);return;}
+  const linked=state.revenue.filter(r=>(r.auto||[]).indexOf(mid)>=0);if(m.revId||linked.length){toast('开单关联库存请通过营收台账更正或撤单',true);return;}
   askConfirm('删除这条流水',
     dLabel(m.date)+'「'+m.event+'」'+qtyTxt(m.qty)+TIERS[m.tier].unit
       +(m.revId?'；这笔是开单自动生成的，删掉只撤库存，营收那笔还在（要撤营收请到营收页删那单）。'
@@ -1949,18 +2058,38 @@ function openNewSku(){
       form=m.querySelector('#nsCat').value.trim()||'其他';
       if(!name){ toast('商品名称不能为空',true); return; }
     }
-    if(state.products.some(p=>p.name===name)){ toast('价目里已经有「'+name+'」',true); return; }
+    if(productNameTaken(name)){ toast('价目里已经有「'+name+'」',true); return; }
     const p={id:uid(),name,bean,prefix,form,price};const cat=m.querySelector('#nsSaleCat').value;if(cat!=='auto')p.saleCat=cat;state.products.push(p);
     persistRender(); m.remove(); toast('已加入价目：'+name);
   };
   prev();
 }
+// Catalog metadata edits preserve physical specification, ID, inventory linkage and historical sales snapshots.
+function productNameTaken(name,except){return state.products.some(p=>p.id!==except&&(p.name===name||(p.previousNames||[]).includes(name)))}
+function editSkuMetadata(id,values){
+  const p=state.products.find(x=>x.id===id);if(!p)throw Error('商品不存在');
+  const name=String(values.name||'').trim(),price=String(values.price??'').trim(),cat=values.saleCat;
+  if(!name||name.length>80)throw Error('名称不能为空（最多80字）');
+  if(productNameTaken(name,id))throw Error('名称与其他商品当前或历史名称重复');
+  if(!priceValid(price))throw Error('单价需为非负数字，最多两位小数');
+  if(!saleCats().some(c=>c.id===cat))throw Error('请选择已有销售品类');
+  if(name!==p.name){p.previousNames=[...new Set([...(p.previousNames||[]),p.name].filter(Boolean))];p.name=name;if(p.bean)p.customName=true}
+  p.price=Number(price);p.saleCat=cat;return p;
+}
+function openSkuEdit(id){
+  const p=state.products.find(x=>x.id===id);if(!p)return;
+  const m=overlay('<div class="sheet-head"><h3>编辑商品 · '+productNo(p)+'</h3><button class="linkbtn" id="seClose">关闭</button></div><p class="mini">商品编号、原有规格、库存关联、历史营业额保持不变；新名称和价格用于后续开单。</p><div class="field"><label>商品名称</label><input id="seName" maxlength="80" value="'+esc(p.name)+'"></div><div class="form-grid"><div class="field"><label>销售品类</label><select id="seCat">'+saleCatOptions(saleCatId(p))+'</select></div><div class="field"><label>单价（元）</label><input id="sePrice" inputmode="decimal" value="'+fmt(p.price)+'"></div></div><p class="sig">固定规格：'+esc(p.form||'—')+(p.bean?' · 关联豆号 '+padBean(p.bean):'')+'</p><button class="btn btn-primary btn-sm" id="seSave">保存商品</button>');
+  m.querySelector('#seClose').onclick=()=>m.remove();m.querySelector('#seSave').onclick=()=>{try{editSkuMetadata(id,{name:m.querySelector('#seName').value,price:m.querySelector('#sePrice').value,saleCat:m.querySelector('#seCat').value});persistRender();m.remove();toast('商品已更新，历史账务保持不变')}catch(e){toast(e.message,true)}};
+}
+function productReferenced(p){return Object.hasOwn(state.settings?.bomByProduct||{},p.id)||state.revenue.some(r=>r.pid===p.id||r.bom?.pid===p.id||(!r.pid&&(r.product===p.name||(p.previousNames||[]).includes(r.product))))||(state.recipes||[]).some(r=>r.productId===p.id||r.pid===p.id||r.skuId===p.id)}
 function delSku(id){
   const p=state.products.find(x=>x.id===id);
   if(!p) return;
-  const used=state.revenue.filter(r=>r.pid===id).length;
+  if(productReferenced(p)){toast('商品已有销售或配方引用，不能删除；请保留编号与历史账务',true);return;}
+  const used=0;
   askConfirm('删除商品','把「'+p.name+'」从价目表去掉？'
     +(used?('已有 '+used+' 笔营收引用了它，历史记录保留，但以后开单选不到。'):'还没卖过。'),'删除',function(){
+    if(productReferenced(p)){toast('商品已有引用，不能删除',true);return;}
     state.products=state.products.filter(x=>x.id!==id);
     persistRender(); toast('已删除');
   });
@@ -1972,7 +2101,7 @@ function renderPrice(){
     +'<td class="c">'+productNo(p)+'</td><td>'+esc(p.name)+(p.bean?'<small class="mini" style="display:block">关联豆号 '+padBean(p.bean)+'</small>':'')+'</td>'
     +'<td><select class="sku-cat-select" aria-label="销售品类" data-sale-cat="'+esc(p.id)+'">'+saleCatOptions(saleCatId(p))+'</select>'+(p.form&&p.form!==saleCatLabel(saleCatId(p))?'<small class="mini" style="display:block">规格：'+esc(p.form)+'</small>':'')+'</td>'
     +'<td class="num"><input class="inline-in" style="max-width:100%;text-align:right" inputmode="decimal" data-price="'+p.id+'" value="'+fmt(p.price)+'"></td>'
-    +'<td class="c"><button class="linkbtn" data-pdel="'+p.id+'" style="color:#A6402C">删</button></td></tr>').join('')
+    +'<td class="c"><button class="linkbtn" data-pedit="'+esc(p.id)+'">编辑</button> '+(!packTier(p)?'<button class="linkbtn" data-bom-edit="'+esc(p.id)+'">BOM</button> ':'')+(productReferenced(p)?'<small class="mini" title="已有历史或配方引用，不能删除">已使用</small>':'<button class="linkbtn" data-pdel="'+esc(p.id)+'" style="color:#A6402C">删</button>')+'</td></tr>').join('')
     :'<tr><td colspan="5" class="c" style="color:#7A7E90;padding:16px 0">没有匹配项</td></tr>';
 
 
@@ -2057,10 +2186,7 @@ function renderGoods(){
 
   $('#gearTabs').innerHTML=
     '<button class="chip'+(gearTab==='all'?' on':'')+'" data-gtab="all">全部 '+all.length+'</button>'+
-    '<button class="chip'+(gearTab==='break'?' on':'')+'" data-gtab="break">易损器具 '+counts.break+'</button>'+
-    '<button class="chip'+(gearTab==='tool'?' on':'')+'" data-gtab="tool">可重复工具 '+counts.tool+'</button>'+
-    '<button class="chip'+(gearTab==='equip'?' on':'')+'" data-gtab="equip">设备 '+counts.equip+'</button>'+
-    '<button class="chip'+(gearTab==='other'?' on':'')+'" data-gtab="other">非日常 '+counts.other+'</button>'+
+    gearViewPrefs().map(r=>'<button class="chip'+(gearTab===r.id?' on':'')+'" data-gtab="'+r.id+'">'+esc(r.label)+' '+counts[r.id]+'</button>').join('')+
     (gearTab==='all'?'<button class="btn btn-sm btn-primary" data-stocktake="all" style="margin-left:auto">四类全盘</button>':'<button class="btn btn-sm btn-primary" data-stocktake="'+gearTab+'" style="margin-left:auto">盘点本类</button><button class="btn btn-sm" data-stocktake="all">四类全盘</button>');
 
   const list=all.filter(c=>(gearTab==='all'||gcat(c)===gearTab)&&(!q||c.name.toLowerCase().indexOf(q)>=0));
@@ -2070,7 +2196,7 @@ function renderGoods(){
       ? '<div class="mini" style="padding:10px 0 6px">这些不进日常盘：装饰与一次性物件，开张时一次进费用即可。</div>'
       : '';
   const gline='<div class="panel gear-guide">*当前估值仅含已录单价和数量，非固定资产账面价值。<br>上次完整盘点：'
-    +['break','tool','equip','other'].map(k=>(GEAR_CATS[k])+' '+(gearCheckMap()[k]?dLabel(gearCheckMap()[k]):'—')).join('　｜　')
+    +gearViewPrefs().map(r=>r.id).map(k=>esc(gearDisplayLabel(k))+' '+(gearCheckMap()[k]?dLabel(gearCheckMap()[k]):'—')).join('　｜　')
     +'</div>';
   $('#goodsList').innerHTML=gline+head+(list.length?'<div class="gear-grid">'+list.map(c=>{
     const qv=gQty(c);
@@ -2081,7 +2207,7 @@ function renderGoods(){
     const tot=(qv!=null&&price!=null)?money(keep?st.amt:qv*price):((st.amt!=null&&qv===st.qty)?money(st.amt):'—');
     const ed='<button class="btn btn-sm" data-gedit="'+c.id+'">编辑</button>';
     const actions=gcat(c)==='equip'?ed+'<button class="btn btn-sm btn-primary" data-esheet="'+c.id+'">'+({ok:'正常',fix:'待修',dead:'报废'}[(state.equip?.[c.id]?.status||'ok')])+'</button><button class="btn btn-sm" data-gsheet="'+c.id+'">记变动</button>':ed+'<button class="btn btn-sm btn-primary" data-gsheet="'+c.id+'">入库 / 报损</button>';
-    return '<article class="gear-tile panel"><div class="gear-tile-head"><div><b>'+esc(c.name)+'</b><span class="part-pill">'+esc(CAT_LABEL[gcat(c)]||'非日常')+'</span></div>'+(c.note?'<span class="mini gear-note">'+esc(c.note)+'</span>':'')+'</div><div class="part-metrics"><div><small>账面数量</small><strong>'+(qv==null?'未确认':qtyTxt(qv)+' <i>'+un+'</i>')+'</strong></div><div><small>参考单价</small><b>'+(price==null?'未录':money(price))+'</b></div><div><small>参考估值</small><b>'+tot+'</b></div></div><div class="part-actions">'+actions+'</div></article>';
+    return '<article class="gear-tile panel"><div class="gear-tile-head"><div><b>'+esc(c.name)+'</b><span class="part-pill">'+esc(gearCardLabel(gcat(c)))+'</span></div>'+(c.note?'<span class="mini gear-note">'+esc(c.note)+'</span>':'')+'</div><div class="part-metrics"><div><small>账面数量</small><strong>'+(qv==null?'未确认':qtyTxt(qv)+' <i>'+un+'</i>')+'</strong></div><div><small>参考单价</small><b>'+(price==null?'未录':money(price))+'</b></div><div><small>参考估值</small><b>'+tot+'</b></div></div><div class="part-actions">'+actions+'</div></article>';
 
   }).join('')+'</div>':'<div class="panel empty">没有匹配的器物</div>');
 }
@@ -2098,8 +2224,7 @@ function openEditGoods(c){
     +'<p class="mini" style="margin-top:12px">账面数量只能通过入库、报损或盘点差异调整。</p>'
     +'<div class="field" style="margin-top:14px"><label>分类（决定排在哪个页签、多久盘一次）</label></div>'
     +'<div class="chips" id="geCat">'
-    +[['break','易碎·月盘'],['tool','器具·季盘'],['equip','设备·半年检'],['other','冻结']]
-      .map(x=>'<button class="chip'+(cat===x[0]?' on':'')+'" data-gcat="'+x[0]+'">'+x[1]+'</button>').join('')
+    +gearViewPrefs().map(r=>'<button class="chip'+(cat===r.id?' on':'')+'" data-gcat="'+r.id+'">'+esc(gearCardLabel(r.id))+'</button>').join('')
     +'</div>'
     +'<div class="field" style="margin-top:14px"><label>备注</label><input id="geNote" type="text" value="'+esc(c.note||'')+'" placeholder="如 金额待核对"></div>'
     +'<div class="chips" style="margin:16px 0 6px"><button class="btn btn-primary" id="geOk">保存</button></div>'
@@ -2138,8 +2263,7 @@ function openNewGoods(){
     +'</div>'
     +'<div class="field" style="margin-top:10px"><label>分类</label></div>'
     +'<div class="chips" id="ngCat">'
-    +[['break','易碎·月盘'],['tool','器具·季盘'],['equip','设备·半年检'],['other','冻结']]
-      .map(x=>'<button class="chip" data-ngcat="'+x[0]+'">'+x[1]+'</button>').join('')
+    +gearViewPrefs().map(r=>'<button class="chip" data-ngcat="'+r.id+'">'+esc(gearCardLabel(r.id))+'</button>').join('')
     +'</div>'
     +'<div class="field" style="margin-top:12px"><label>备注</label><input id="ngNote" type="text" placeholder="可空"></div>'
     +'<div class="chips" style="margin-top:14px"><button class="btn btn-sm btn-primary" id="ngOk">保存入库</button></div>'
@@ -2227,6 +2351,13 @@ function openGearSheet(c){
 
 function gearCheckMap(){ state.settings=state.settings||{}; state.settings.gearCheck=state.settings.gearCheck||{}; return state.settings.gearCheck; }
 const GEAR_CATS={break:'易损器具',tool:'可重复工具',equip:'设备',other:'非日常'};
+const GEAR_CADENCE={break:'月盘',tool:'季盘',equip:'半年检',other:'按需盘点'};
+function gearViewPrefs(){const raw=Array.isArray(state.settings?.gearViews)?state.settings.gearViews:[];const out=[];for(const r of raw){if(r&&own(GEAR_CATS,r.id)&&typeof r.label==='string'&&r.label.trim()&&!out.some(x=>x.id===r.id))out.push({id:r.id,label:r.label.trim().slice(0,20)})}for(const [id,label] of Object.entries(GEAR_CATS))if(!out.some(r=>r.id===id))out.push({id,label});return out}
+function gearDisplayLabel(id){return gearViewPrefs().find(r=>r.id===id)?.label||GEAR_CATS[id]||'非日常'}
+function gearCardLabel(id){return gearDisplayLabel(id)+' · '+(GEAR_CADENCE[id]||'按需盘点')}
+function saveGearViewPrefs(rows){if(!Array.isArray(rows)||rows.length!==4||new Set(rows.map(r=>r.id)).size!==4||rows.some(r=>!own(GEAR_CATS,r.id)||typeof r.label!=='string'||!r.label.trim()||r.label.trim().length>20||r.label.trim()==='全部')||new Set(rows.map(r=>r.label.trim())).size!==4)throw Error('四个分类名称必须有效、互不重复');state.settings=state.settings||{};state.settings.gearViews=rows.map(r=>({id:r.id,label:r.label.trim()}));return true}
+function openGearViewSettings(){let rows=gearViewPrefs();const m=overlay('<div class="sheet-head"><h3>器具分类显示设置</h3><button class="linkbtn" id="gvClose">关闭</button></div><p class="mini">修改分类的展示名称和排序；四类的原始分类ID、盘点周期、历史记录不变。「全部」始终保留。</p><div id="gvRows" class="nav-settings-list"></div><div class="chips" style="margin-top:12px"><button class="btn btn-primary" id="gvSave">保存设置</button><button class="btn" id="gvReset">恢复默认</button></div>');const host=m.querySelector('#gvRows');const read=()=>host.querySelectorAll('[data-gv-label]').forEach(el=>{rows[Number(el.getAttribute('data-gv-label'))].label=el.value.trim()});const draw=()=>{host.innerHTML=rows.map((r,i)=>'<div class="cat-setting-row"><input aria-label="器具分类显示名称" data-gv-label="'+i+'" maxlength="20" value="'+esc(r.label)+'"><small>'+GEAR_CADENCE[r.id]+'</small><button class="btn" data-gv-up="'+i+'" '+(i===0?'disabled':'')+'>↑</button><button class="btn" data-gv-down="'+i+'" '+(i===rows.length-1?'disabled':'')+'>↓</button></div>').join('')};host.addEventListener('click',e=>{const up=e.target.closest('[data-gv-up]'),down=e.target.closest('[data-gv-down]');if(!up&&!down)return;read();const i=Number((up||down).getAttribute(up?'data-gv-up':'data-gv-down')),j=i+(up?-1:1);if(j>=0&&j<rows.length)[rows[i],rows[j]]=[rows[j],rows[i]];draw()});m.querySelector('#gvClose').onclick=()=>m.remove();m.querySelector('#gvReset').onclick=()=>{rows=Object.entries(GEAR_CATS).map(([id,label])=>({id,label}));draw()};m.querySelector('#gvSave').onclick=()=>{try{read();saveGearViewPrefs(rows);persistRender();m.remove();toast('器具分类显示设置已保存')}catch(e){toast(e.message,true)}};draw()}
+
 function openStocktake(cat){
  cat=cat||gearTab;const scope=cat==='all'?['break','tool','equip','other']:[cat],list=state.consumables.filter(c=>scope.includes(gcat(c)));const gc=gearCheckMap();
  const rows=list.map(c=>{const q=gQty(c);return '<div class="stock-row"><div><b>'+esc(c.name)+'</b><small class="mini"> '+esc(gRec(c.id).unit||c.unit||'个')+' · 账面 '+(q==null?'未确认':qtyTxt(q))+'</small></div><input class="inline-in" data-cnt="'+c.id+'" inputmode="decimal" placeholder="实存" aria-label="实存数量"><span class="stock-diff" data-diff="'+c.id+'">未填写</span></div>'}).join('');
@@ -2308,7 +2439,7 @@ function openEquipSheet(c){
 }
 
 /* ================= 物料消耗 ================= */
-function pStock(p){ return Math.round((p.logs||[]).reduce((a,l)=>a+(l.dir==='in'?Number(l.qty||0):-Number(l.qty||0)),0)*100)/100; }
+function pStock(p){return rqty((p.logs||[]).reduce((a,l)=>a+(l.dir==='in'?Number(l.qty||0):-Number(l.qty||0)),0));}
 function pAvgRaw(p){
   const ins=(p.logs||[]).filter(l=>l.dir==='in'&&Number(l.qty)>0&&Number(l.amount)>0);
   const q=ins.reduce((a,l)=>a+Number(l.qty),0), m=ins.reduce((a,l)=>a+Number(l.amount),0);
@@ -2337,7 +2468,7 @@ function availableBatches(p){return pBatches(p).filter(b=>!validDay(b.date)||b.d
 function batchOptions(p,selected='',includeAll=false){const arr=includeAll?pBatchState(p).lots:availableBatches(p);return arr.map(b=>'<option value="'+esc(b.id)+'" '+(b.id===String(selected)?'selected':'')+'>'+esc(batchText(b)+' '+(p.unit||'件'))+'</option>').join('')}
 function materialWater(){return {id:'pt-bucket-water',name:'桶装水',unit:'桶',cat:'饮用水',note:'尚未记录采购或库存',logs:[]}}
 function addBucketWater(s){if((s.parts||[]).some(p=>p.name==='桶装水'))return false;s.parts=s.parts||[];const item=materialWater();if(s.parts.some(p=>p.id===item.id))item.id=uid();s.parts.push(item);return true}
-function editUsage(p,l,values){if(l.dir!=='out'||!(p.logs||[]).some(x=>x.id===l.id))throw Error('耗用记录不存在');const q=Number(values.qty),day=String(values.date||'');if(!Number.isFinite(q)||q<=0||q>100000000||!validDay(day))throw Error('请输入有效日期和正数数量');const note=String(values.note||'').trim(),batchId=String(values.batchId||'');if(note.length>500)throw Error('用途最多500字');const before=pBatchState(p),oldQty=Number(l.qty)||0;if(q>oldQty&&rqty(pStock(p)+oldQty-q)<Math.min(0,pStock(p)))throw Error('耗用数量超出结存');if(batchId&&!before.lots.some(b=>b.id===batchId))throw Error('请选择存在的采购批次');const next={...l,qty:q,date:day,note};if(batchId)next.batchId=batchId;else delete next.batchId;const after=pBatchState({...p,logs:p.logs.map(x=>x.id===l.id?next:x)});if(after.unallocated>before.unallocated||Object.keys(after.missing).some(k=>after.missing[k]>(before.missing[k]||0)))throw Error('该日期或数量会使某批次无法匹配，请核实库存与入库日期');if(q===oldQty&&day===l.date&&note===(l.note||'')&&batchId===String(l.batchId||''))return false;const prev={date:l.date,qty:oldQty,note:l.note||'',batchId:l.batchId||null,at:new Date().toISOString()};l.edits=[...(Array.isArray(l.edits)?l.edits:[]),prev];l.qty=q;l.date=day;l.note=note;if(batchId)l.batchId=batchId;else delete l.batchId;return true}
+function editUsage(p,l,values){if(l.bom)throw Error('BOM 自动耗用请从销售记录撤回');if(l.dir!=='out'||!(p.logs||[]).some(x=>x.id===l.id))throw Error('耗用记录不存在');const q=Number(values.qty),day=String(values.date||'');if(!Number.isFinite(q)||q<=0||q>100000000||!validDay(day))throw Error('请输入有效日期和正数数量');const note=String(values.note||'').trim(),batchId=String(values.batchId||'');if(note.length>500)throw Error('用途最多500字');const before=pBatchState(p),oldQty=Number(l.qty)||0;if(q>oldQty&&rqty(pStock(p)+oldQty-q)<Math.min(0,pStock(p)))throw Error('耗用数量超出结存');if(batchId&&!before.lots.some(b=>b.id===batchId))throw Error('请选择存在的采购批次');const next={...l,qty:q,date:day,note};if(batchId)next.batchId=batchId;else delete next.batchId;const after=pBatchState({...p,logs:p.logs.map(x=>x.id===l.id?next:x)});if(after.unallocated>before.unallocated||Object.keys(after.missing).some(k=>after.missing[k]>(before.missing[k]||0)))throw Error('该日期或数量会使某批次无法匹配，请核实库存与入库日期');if(q===oldQty&&day===l.date&&note===(l.note||'')&&batchId===String(l.batchId||''))return false;const prev={date:l.date,qty:oldQty,note:l.note||'',batchId:l.batchId||null,at:new Date().toISOString()};l.edits=[...(Array.isArray(l.edits)?l.edits:[]),prev];l.qty=q;l.date=day;l.note=note;if(batchId)l.batchId=batchId;else delete l.batchId;return true}
 function recordBatchUsage(p,batchId,q,note){q=Number(q);const batch=availableBatches(p).find(b=>b.id===String(batchId));if(!Number.isFinite(q)||q<=0||!batch||q>batch.qty||q>pStock(p))throw Error('选择实际批次，耗用数量不能超过该批或总库存');const useNote=String(note||'').trim();if(batch.exp&&batch.exp<TODAY&&!useNote)throw Error('已过期批次须注明报损或非供客核销用途');const row={id:uid(),date:TODAY,dir:'out',qty:q,amount:0,note:useNote,batchId:batch.id};p.logs=p.logs||[];p.logs.push(row);return row}
 function openPartBatches(p){const st=pBatchState(p),u=p.unit||'件';const m=overlay('<div class="sheet-head"><h3>'+esc(p.name)+' · 批次管理</h3><button class="linkbtn" id="batchClose">关闭</button></div><p class="mini">每条采购记录独立一批，历史未标批次的耗用按入库顺序估算，不代表实物已确认；请核对剩余批次。'+(st.unallocated?' 未匹配历史用量 '+qtyTxt(st.unallocated)+esc(u)+'，请核对。':'')+'</p><div class="batch-list">'+(st.lots.length?st.lots.slice().reverse().map(b=>'<div class="batch-card"><div><b>'+esc(batchDisplay(b))+'</b> <span class="mini">'+esc(b.date||'未记入库日')+'</span></div><div class="batch-values"><span>入库 '+qtyTxt(b.received)+esc(u)+'</span><b>余 '+qtyTxt(b.qty)+esc(u)+'</b><span class="'+(b.qty>0&&b.exp&&b.exp<TODAY?'batch-expired':'')+'">'+esc(b.exp?'到期 '+b.exp:'未记到期日')+'</span></div>'+(b.inferred?'<div class="mini">历史估算耗用 '+qtyTxt(b.inferred)+esc(u)+'</div>':'')+'<button class="btn btn-sm" data-lot-edit="'+esc(b.id)+'">编辑批次</button></div>').join(''):'<div class="empty">尚未入库，从「记一笔」新增采购批次。</div>')+'</div><div class="chips" style="margin-top:12px"><button class="btn btn-primary btn-sm" id="batchRecord">记一笔</button></div>');m.querySelector('#batchClose').onclick=()=>m.remove();m.querySelector('#batchRecord').onclick=()=>{m.remove();openPartSheet(p)};m.querySelectorAll('[data-lot-edit]').forEach(b=>b.onclick=()=>{const l=p.logs.find(x=>String(x.id)===b.getAttribute('data-lot-edit'));if(l)openLogSheet(p,l,()=>{m.remove();openPartBatches(p)})})}
 function pExp(p){
@@ -2350,6 +2481,7 @@ function pExp(p){
   const expired=bs.filter(x=>Date.parse(x.exp+'T00:00:00')<t0).reduce((a,x)=>a+x.qty,0);
   return {exp:b.exp,days:days,qty:b.qty,expired:expired};
 }
+function usageCost(p,l){if(l.bom){const sale=state.revenue.find(r=>String(r.id)===String(l.revId)),f=sale?.bom?.flows?.find(f=>f.kind==='part'&&String(f.id)===String(p.id)&&String(f.mid)===String(l.id));return f?.cost==null||!Number.isFinite(Number(f.cost))?null:Number(f.cost);}const avg=pAvg(p);return avg>0?Number(l.qty||0)*avg:null;}
 function partsUseRows(){
   return (state.parts||[]).map(p=>{
     const avg=pAvg(p), st=pStock(p), exp=pExp(p);
@@ -2357,7 +2489,7 @@ function partsUseRows(){
     const outs=(p.logs||[]).filter(l=>l.dir==='out');
     const inQ=ins.reduce((a,l)=>a+Number(l.qty||0),0);
     const outQ=outs.reduce((a,l)=>a+Number(l.qty||0),0);
-    const outAmt=avg>0?outQ*avg:null;
+    const costs=outs.map(l=>usageCost(p,l)),known=costs.filter(x=>x!==null),outAmt=known.length?known.reduce((n,x)=>n+x,0):null;
     let tag='',cls='ok';
     if(!ins.length&&!outs.length){tag='未登记';cls='ok';}
     else if(outs.length===0){ tag='零耗用'; cls='warn'; }
@@ -2373,12 +2505,14 @@ function partsUseLogs(){
     const avg=pAvg(p);
     (p.logs||[]).filter(l=>l.dir==='out').forEach(l=>{
       logs.push({partId:p.id,logId:l.id,batchId:l.batchId||'',date:String(l.date||''),name:p.name,unit:p.unit||'件',qty:Number(l.qty||0),
-        amt:avg>0?Number(l.qty||0)*avg:null,note:l.note||'',batch:l.batchId?(batchDisplay(pBatchState(p).lots.find(b=>b.id===String(l.batchId))||{batchNo:'批次未找到'})):'历史估算'});
+        amt:usageCost(p,l),bom:!!l.bom,revId:l.revId||'',note:l.note||'',batch:l.batchId?(batchDisplay(pBatchState(p).lots.find(b=>b.id===String(l.batchId))||{batchNo:'批次未找到'})):'历史估算'});
     });
   });
   logs.sort((a,b)=>b.date.localeCompare(a.date));
   return logs;
 }
+function usageOrigin(l){const p=(state.parts||[]).find(p=>String(p.id)===String(l.partId));const row=(p?.logs||[]).find(r=>String(r.id)===String(l.logId));return (row?.bom||l.bom||row?.bomId||row?.bomOrderId||row?.source==='bom'||row?.source==='sale-bom')?'bom':row?.batchId?'manual':'legacy'}
+function filterUseLogs(logs=partsUseLogs(),f=null){if(!f)f={from:$('#useFrom').value,to:$('#useTo').value,part:$('#usePartFilter').value,source:$('#useSourceFilter').value,text:$('#useText').value};const text=String(f.text||'').trim().toLowerCase();if(f.from&&f.to&&f.from>f.to)return[];return logs.filter(l=>(!f.from||l.date>=f.from)&&(!f.to||l.date<=f.to)&&(!f.part||String(l.partId)===String(f.part))&&(!f.source||usageOrigin(l)===f.source)&&(!text||[l.name,l.note,l.batch].some(v=>String(v||'').toLowerCase().includes(text))))}
 function renderPartsUse(){
   if(!$('#useRows')) return;
   const rows=partsUseRows();
@@ -2402,20 +2536,20 @@ function renderPartsUse(){
     +'<td class="num">'+(x.outAmt==null?'—':('¥'+fmt(x.outAmt)))+'</td>'
     +'<td class="c"><button class="btn btn-sm btn-ghost" data-psheet="'+x.p.id+'">记一笔</button></td></tr>'
   ).join(''):'<tr><td colspan="9" class="c" style="color:#7A7E90;padding:16px 0">还没有物料</td></tr>';
-  const logs=partsUseLogs();
-  $('#useLog').innerHTML=logs.length?logs.map(l=>
+  const logs=partsUseLogs();const partSelect=$('#usePartFilter'),selectedPart=partSelect.value;partSelect.innerHTML='<option value="">全部物料</option>'+(state.parts||[]).map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+'</option>').join('');partSelect.value=(state.parts||[]).some(p=>p.id===selectedPart)?selectedPart:'';const shownLogs=filterUseLogs(logs);const invalid=$('#useFrom').value&&$('#useTo').value&&$('#useFrom').value>$('#useTo').value;$('#useFilterSummary').textContent=invalid?'起始日期不能晚于截止日期':'显示 '+shownLogs.length+' / '+logs.length+' 笔 · 已知金额 '+money(shownLogs.reduce((n,l)=>n+(Number(l.amt)||0),0))+' · '+shownLogs.filter(l=>l.amt==null).length+' 笔金额未确定';
+  $('#useLog').innerHTML=shownLogs.length?shownLogs.map(l=>
     '<tr><td>'+esc(dLabel(l.date))+'</td><td>'+esc(l.name)+'</td>'
     +'<td class="num">'+qtyTxt(l.qty)+esc(l.unit)+'</td><td><span class="mini">'+esc(l.batch)+'</span></td>'
     +'<td>'+(l.note?esc(l.note):'<span style="color:#7A7E90">未写用途</span>')+'</td>'
-    +'<td class="num">'+(l.amt==null?'—':('¥'+fmt(l.amt)))+'</td><td><button class="linkbtn" data-use-part="'+esc(l.partId)+'" data-use-edit="'+esc(l.logId)+'">编辑</button></td></tr>'
-  ).join(''):'<tr><td colspan="7" class="c" style="color:#7A7E90;padding:16px 0">还没有耗用记录</td></tr>';
+    +'<td class="num">'+(l.amt==null?'—':('¥'+fmt(l.amt)))+'<small class="mini" style="display:block">'+(l.bom?'BOM 快照':'现价估算')+'</small></td><td>'+(l.bom?'<button class="linkbtn" data-use-sale="'+esc(l.revId)+'">查看订单</button>':'<button class="linkbtn" data-use-part="'+esc(l.partId)+'" data-use-edit="'+esc(l.logId)+'">编辑</button>')+'</td></tr>'
+  ).join(''):'<tr><td colspan="7" class="c" style="color:#7A7E90;padding:16px 0">暂无匹配的耗用记录</td></tr>';
   const mKey=TODAY.slice(0,7);
   const revN=groupOrders(revOf(mKey)).length;
   const drinkN=revOf(mKey).filter(r=>{const p=prodOfRec(r);return p?['drink','recipe'].includes(saleCatId(p)):['饮品','美式','特调','奶咖','基础','茶饮'].includes(r.form)||/美式|拿铁|特调|奶咖/.test(String(r.product||''))}).length;
   const outN=logs.filter(l=>l.date.slice(0,7)===mKey).length;
   const noAmt=(state.parts||[]).filter(p=>(p.logs||[]).some(l=>l.dir==='in'&&!(Number(l.amount)>0))).length;
   const items=[];
-  items.push(['warn','本月订单 '+revN+' 单，饮品明细 '+drinkN+' 行；物料耗用 '+outN+' 笔','未建立配方BOM联动，笔数不能判断耗用是否完整。请按原料和数量核对。']);
+  items.push(['warn','本月订单 '+revN+' 单，饮品明细 '+drinkN+' 行；物料耗用 '+outN+' 笔','已启用 BOM 的用量按订单扣减，其余由实物耗用登记；笔数不能判断耗用是否完整，请按原料和数量核对。']);
   const unconsumed=rows.filter(x=>x.inQ>0&&x.outN===0);if(unconsumed.length)items.push(['warn','有入库、零耗用的品种 '+unconsumed.length+' 个',unconsumed.map(x=>esc(x.name)).join('、')]);
   if(noAmt) items.push(['warn',noAmt+' 种物料的进货金额没填（记作 0）','耗用金额、单杯成本现在算不出来，要补录采购价']);
   const zeroBal=rows.filter(x=>x.inQ>0&&x.st<=0).map(x=>esc(x.name));
@@ -2434,13 +2568,14 @@ function partCatOptions(selected=''){return [...partCategories(),'未分类'].ma
 function applyPartCategories(rows){const prior=partCategories(),seen=new Set(),labels=new Set(),rename=new Map();for(const r of rows){const label=String(r.label||'').trim();if(!label||label.length>20||['全部','未分类'].includes(label)||labels.has(label))throw Error('品类名称必须非空、不重复，最多20字');labels.add(label);if(r.old!=null){if(!prior.includes(r.old)||seen.has(r.old))throw Error('品类清单发生变化，请重新打开');seen.add(r.old);rename.set(r.old,label)}}for(const p of state.parts||[]){const c=partCategory(p);if(c!=='未分类'&&!rename.has(c))throw Error('仍有物料使用「'+c+'」，请先调整所属品类')}for(const p of state.parts||[]){const c=partCategory(p);if(rename.has(c)&&rename.get(c)!==c)p.cat=rename.get(c)}state.settings=state.settings||{};state.settings.partCats=rows.map(r=>String(r.label).trim());if(rename.has(partCat))partCat=rename.get(partCat);else if(!['全部','未分类'].includes(partCat)&&!labels.has(partCat))partCat='全部';return true}
 function openPartCategorySettings(){let rows=partCategories().map(c=>({old:c,label:c}));const m=overlay('<div class="sheet-head"><h3>编辑物料品类</h3><button class="linkbtn" id="pcClose">关闭</button></div><p class="mini">品类支持新增、改名、排序。改名会同步更新该品类下的物料，不改变物料编号、库存、采购批次及耗用流水；有物料的品类不能直接删除。</p><div id="pcList" class="nav-settings-list"></div><div class="field"><label>新增品类</label><input id="pcNew" maxlength="20" placeholder="如 茶饮原料"></div><div class="chips" style="margin-top:10px"><button class="btn" id="pcAdd">新增</button><button class="btn btn-primary" id="pcSave">保存品类</button></div>');const list=m.querySelector('#pcList');const used=r=>r.old?(state.parts||[]).filter(p=>partCategory(p)===r.old).length:0;const read=()=>list.querySelectorAll('[data-pc-label]').forEach(el=>{rows[Number(el.getAttribute('data-pc-label'))].label=el.value.trim()});const draw=()=>{list.innerHTML=rows.map((r,i)=>'<div class="cat-setting-row"><input aria-label="物料品类名称" data-pc-label="'+i+'" maxlength="20" value="'+esc(r.label)+'"><small>'+used(r)+' 项</small><button class="btn" data-pc-up="'+i+'" '+(!i?'disabled':'')+'>↑</button><button class="btn" data-pc-down="'+i+'" '+(i===rows.length-1?'disabled':'')+'>↓</button><button class="btn" data-pc-del="'+i+'" '+(used(r)?'disabled':'')+'>删</button></div>').join('')+'<div class="mini" style="padding:8px">未分类 · 固定保留 · '+(state.parts||[]).filter(p=>partCategory(p)==='未分类').length+' 项</div>'};list.addEventListener('click',e=>{const up=e.target.closest('[data-pc-up]'),down=e.target.closest('[data-pc-down]'),del=e.target.closest('[data-pc-del]');if(!up&&!down&&!del)return;read();const i=Number((up||down||del).getAttribute(up?'data-pc-up':down?'data-pc-down':'data-pc-del'));if(del){if(!used(rows[i]))rows.splice(i,1)}else{const j=i+(up?-1:1);if(j>=0&&j<rows.length)[rows[i],rows[j]]=[rows[j],rows[i]]}draw()});m.querySelector('#pcAdd').onclick=()=>{read();const input=m.querySelector('#pcNew'),n=input.value.trim();if(!n||n.length>20||['全部','未分类'].includes(n)||rows.some(r=>r.label===n)){toast('品类名称无效或重复',true);return}rows.push({old:null,label:n});input.value='';draw()};m.querySelector('#pcSave').onclick=()=>{try{read();applyPartCategories(rows);persistRender();m.remove();toast('物料品类已保存')}catch(e){toast(e.message,true)}};m.querySelector('#pcClose').onclick=()=>m.remove();draw()}
 
+function materialStatusMatch(p,status){if(!status||status==='all')return true;const bs=pBatchState(p),lots=bs.lots.filter(b=>b.qty>0);if(status==='expired')return lots.some(b=>b.exp&&b.exp<TODAY);if(status==='soon')return lots.some(b=>b.exp&&b.exp>=TODAY&&b.exp<=addDay(TODAY,3));if(status==='empty')return pStock(p)<=0||bs.unallocated>0;if(status==='unknown-expiry')return lots.some(b=>!b.exp);if(status==='missing-cost')return(p.logs||[]).some(l=>l.dir==='in'&&!(Number(l.amount)>0));return true;}
 function renderParts(){
   const parts=state.parts||[];$('#newWater').style.display=parts.some(p=>p.name==='桶装水')?'none':'';
   let inAmt=0, outAmt=0, outCnt=0;
   parts.forEach(p=>{
     const avg=pAvg(p);
     pMonth(p,'in').forEach(l=>{ inAmt+=Number(l.amount||0); });
-    pMonth(p,'out').forEach(l=>{ outAmt+=Number(l.qty||0)*avg; outCnt++; });
+    pMonth(p,'out').forEach(l=>{outAmt+=usageCost(p,l)||0;outCnt++;});
   });
   $('#ptIn').textContent=money(inAmt);
   $('#ptOut').textContent=money(outAmt);
@@ -2448,7 +2583,7 @@ function renderParts(){
   const orders=groupOrders(revOf(TODAY.slice(0,7))).length;
   $('#ptPer').textContent=money(orders?outAmt/orders:0);
   const search=String($('#partSearch').value||'').trim().toLowerCase();const cats=['全部',...partCategories(),'未分类'];if(!cats.includes(partCat))partCat='全部';$('#partCats').innerHTML=cats.map(c=>'<button class="chip'+(partCat===c?' on':'')+'" data-partcat="'+esc(c)+'">'+esc(c)+' <small class="cat-count">'+(c==='全部'?parts.length:parts.filter(p=>partCategory(p)===c).length)+'</small></button>').join('');
-  const shown=parts.filter(p=>(partCat==='全部'||partCategory(p)===partCat)&&(!search||String(p.name).toLowerCase().includes(search)));
+  const status=$('#partStatusFilter').value||'all';const shown=parts.filter(p=>(partCat==='全部'||partCategory(p)===partCat)&&materialStatusMatch(p,status)&&(!search||String(p.name).toLowerCase().includes(search)));$('#partResultCount').textContent='显示 '+shown.length+' / '+parts.length+' 项';
   $('#partsList').innerHTML=shown.length?shown.map(p=>{
     const st=pStock(p),avg=pAvg(p),u=esc(p.unit||'件'),mo=pMonth(p,'out').reduce((a,l)=>a+Number(l.qty||0),0),mi=pMonth(p,'in').reduce((a,l)=>a+Number(l.qty||0),0),bs=pBatchState(p),live=bs.lots.filter(x=>x.qty>0),e=pExp(p),unknown=live.filter(x=>!x.exp).reduce((a,b)=>a+b.qty,0),unp=(p.logs||[]).filter(l=>l.dir==='in'&&!(Number(l.amount)>0)).length;
     return '<article class="panel part-card"><div class="part-head"><div><b>'+esc(p.name)+'</b><span class="part-pill">'+esc(p.cat||'未分类')+'</span></div><span class="part-status '+(st<0?'bad':st===0?'zero':'good')+'">'+(st<0?'待核对':st===0?'无库存':'有库存')+'</span></div><div class="part-metrics"><div><small>当前结存</small><strong>'+qtyTxt(st)+' <i>'+u+'</i></strong></div><div><small>本月入库 / 耗用</small><b>'+qtyTxt(mi)+' / '+qtyTxt(mo)+' '+u+'</b></div><div><small>参考单价</small><b>'+(avg?'¥'+fmt(avg)+' / '+u:'未设')+'</b></div></div><div class="part-batches"><b>'+live.length+' 批在库</b>'+(e?'<span class="'+(e.days<=2?'batch-expired':'')+'">'+(e.days<0?'过期 '+qtyTxt(e.expired)+u:e.days===0?'今日到期':'最近到期 '+esc(e.exp))+'</span>':'')+(unknown?'<span>未录到期 '+qtyTxt(unknown)+u+'</span>':'')+(bs.unallocated?'<span class="batch-expired">历史用量待匹配 '+qtyTxt(bs.unallocated)+u+'</span>':'')+(unp?'<span class="mini">'+unp+' 笔待补采购金额</span>':'')+'</div><div class="part-actions"><button class="btn btn-sm btn-primary" data-psheet="'+esc(p.id)+'">记一笔</button><button class="btn btn-sm" data-pbatch="'+esc(p.id)+'">批次</button><button class="btn btn-sm btn-ghost" data-pedit="'+esc(p.id)+'">编辑</button></div></article>';
@@ -2573,6 +2708,7 @@ function openPartSheet(p){
 }
 
 function openLogSheet(p,l,closeParent,editOnly=false){
+  if(l.bom)return toast('BOM 自动耗用请从销售记录撤回',true);
   const un=esc(p.unit||'件');
   const isIn=l.dir==='in';
   const m=overlay(
@@ -2641,6 +2777,7 @@ function openEditPart(p){
     persistRender();m.remove();toast('「'+nm+'」已保存');
   };
   m.querySelector('#epDel').onclick=()=>{
+    if(Object.values(state.settings?.bomByProduct||{}).some(b=>b.rows?.some(r=>r.source==='part:'+p.id)))return toast('物料正被 BOM 引用，请先解除关联',true);
     if((p.logs||[]).length){toast('有历史流水，不能直接删除物料',true);return}askConfirm('删掉「'+p.name+'」','这种物料和它的全部流水都会删除，不能恢复。','删掉',()=>{
       state.parts=state.parts.filter(x=>x.id!==p.id);
       persistRender(); m.remove(); toast('已删除「'+p.name+'」');
@@ -2758,9 +2895,10 @@ function submitOrder(){
  const lines=basket.length?basket:(curSku?[{p:curSku,qty:curQty,disc:curDisc,manual:curManual}]:[]);
  if(!lines.length){toast('先添加商品',true);return}if(lines.some(x=>!Number.isInteger(x.qty)||x.qty<1||x.qty>999||!Number.isFinite(basketAmount(x))||basketAmount(x)<0)){toast('请检查数量及金额',true);return}
  const issue=basketStockIssue(lines);if(issue){toast(issue,true);return}
+ let bomPlans;try{bomPlans=bomPlan(lines)}catch(e){toast(e.message,true);return}
  const t=Date.now();if(t-__subLock<600)return;__subLock=t;
  const orderId=crypto.randomUUID(),seq=nextSeq(TODAY),time=nowTime(),note=($('#ordNote').value||'').trim(),records=[];
- for(const x of lines){const p=x.p,r={id:uid(),orderId,date:TODAY,time,seq,product:p.name,pid:(p.recipe||p.custom)?'':p.id,form:p.form||'',src:p.recipe?'recipe':p.custom?'custom':'',qty:x.qty,price:Number(p.price),discount:x.disc,amount:basketAmount(x),manual:x.manual!==null,note,auto:[]};records.push(r);state.revenue.push(r);autoOutBean(r,p,x.qty)}
+ for(const [i,x] of lines.entries()){const p=x.p,r={id:uid(),orderId,date:TODAY,time,seq,product:p.name,pid:bomPlans[i]?p.id:(p.recipe||p.custom)?'':p.id,form:p.form||'',src:p.recipe?'recipe':p.custom?'custom':'',qty:x.qty,price:Number(p.price),discount:x.disc,amount:basketAmount(x),manual:x.manual!==null,note,auto:[]};records.push(r);state.revenue.push(r);autoOutBean(r,p,x.qty);applyBomSale(r,bomPlans[i])}
  const amt=sumArr(records,recAmount);try{save()}catch{toast('保存失败，购物车仍保留，请检查后重试',true);return}
  basket=[];curSku=null;curQty=1;curDisc=1;curManual=null;$('#ordNote').value='';renderAll();
  toast('已下单 '+money(amt)+' · '+records.length+' 项',false,'撤销整单',()=>{if(removeOrder(orderId))toast('已撤销整单，关联库存已恢复')})
@@ -2786,7 +2924,8 @@ function openRec(rec){
     +'<div class="field"><label>实收金额（可留空）</label><input type="text" inputmode="decimal" id="recAmt" value="'+(cur.manual?esc(cur.amount):'')+'" placeholder="按单价×数量×折扣"></div>'
     +'<div class="field span2"><label>备注</label><input type="text" id="recNote" value="'+esc(cur.note||'')+'" placeholder="小杯 / 买二送一 / 天骄样品"></div>'
     +'</div>'
-    +'<div class="mini" style="margin-top:10px;color:#64748b">'+(rec?.orderId?'多商品订单只能修改商品明细，整单日期不允许单独变更。已关联整包豆库存同步更正。':'历史补录不自动出库；需补库存请另记豆库流水。')+'</div>'
+    +(rec?.bom?'<div class="mini">本单 BOM 成本快照：'+(rec.bom.estimatedCost==null?'部分成本未知，无法计算完整成本':'¥'+fmt(rec.bom.estimatedCost))+'</div>':'')
+    +'<div class="mini" style="margin-top:10px;color:#64748b">'+(rec?.bom?'已关联 BOM 批次，只可修改金额或备注；修改数量或商品请删除明细后重新开单。':rec?.orderId?'多商品订单只能修改商品明细，整单日期不允许单独变更。已关联整包豆库存同步更正。':'历史补录不自动出库；需补库存请另记豆库流水。')+'</div>'
     +'<div class="chips" style="margin-top:10px">'
     +'<button class="btn btn-primary btn-sm" id="recSave">保存</button>'
     +(rec?'<button class="btn btn-sm btn-danger" id="recDel">删除</button>':'')
@@ -2804,11 +2943,12 @@ function openRec(rec){
     const amt=amtRaw!==''?Number(amtRaw):Math.round(price*q*d*100)/100;
     if(!Number.isFinite(amt)||amt<0)return toast('实收金额必须为非负有效数字',true);
     if(!p)return toast('该商品不在价目表，请保留原记录并补充价目后修改',true);
+    if(prior?.bom&&(prod!==prior.product||q!==prior.qty||date!==prior.date))return toast('已关联 BOM 批次，不能修改商品、日期或数量；请删除原明细后重新开单',true);
     if(prior?.orderId&&date!==prior.date)return toast('多商品订单日期不能逐行改动',true);
-    if(prior?.auto?.length&&packTier(p)){const old=state.ledger.filter(m=>(prior.auto||[]).includes(m.id)&&String(m.bean)===String(p.bean)&&String(m.tier)===String(packTier(p))).reduce((n,m)=>n+Number(m.qty),0);if(q>bal(p.bean,packTier(p))+old)return toast('库存不足，不能增加该商品数量',true)}
+    if(!prior?.bom&&prior?.auto?.length&&packTier(p)){const old=state.ledger.filter(m=>(prior.auto||[]).includes(m.id)&&String(m.bean)===String(p.bean)&&String(m.tier)===String(packTier(p))).reduce((n,m)=>n+Number(m.qty),0);if(q>bal(p.bean,packTier(p))+old)return toast('库存不足，不能增加该商品数量',true)}
     if(editId){
       const r=state.revenue.find(x=>x.id===editId);
-      if(r){const linked=(r.auto||[]).length>0;const oldAuto=(r.auto||[]).slice();r.date=date;r.product=prod;r.pid=p?p.id:(r.pid||'');r.qty=q;r.price=price;r.discount=d;r.amount=amt;r.manual=amtRaw!=='';r.note=$('#recNote').value.trim();if(linked){state.ledger=state.ledger.filter(m=>!oldAuto.includes(m.id));r.auto=[];if(p)autoOutBean(r,p,q);}}
+      if(r?.bom){r.discount=d;r.amount=amt;r.manual=amtRaw!=='';r.note=$('#recNote').value.trim();}else if(r){const linked=(r.auto||[]).length>0;const oldAuto=(r.auto||[]).slice();r.date=date;r.product=prod;r.pid=p?p.id:(r.pid||'');r.qty=q;r.price=price;r.discount=d;r.amount=amt;r.manual=amtRaw!=='';r.note=$('#recNote').value.trim();if(linked){state.ledger=state.ledger.filter(m=>!oldAuto.includes(m.id));r.auto=[];if(p)autoOutBean(r,p,q);}}
     }else{
       state.revenue.push({id:uid(),date,time:date===TODAY?nowTime():'',seq:nextSeq(date),product:prod,pid:p?p.id:'',qty:q,price,discount:d,amount:amt,
         manual:amtRaw!=='',note:$('#recNote').value.trim(),auto:[]});
@@ -2824,11 +2964,12 @@ function openRec(rec){
   }
   $('#recMask').classList.add('on');
 }
-function removeOrder(id){const rows=state.revenue.filter(r=>r.orderId===id);if(!rows.length)return false;const ids=new Set(rows.map(r=>r.id)),mids=new Set(rows.flatMap(r=>r.auto||[]));state.revenue=state.revenue.filter(r=>!ids.has(r.id));state.ledger=state.ledger.filter(m=>!mids.has(m.id)&&!ids.has(m.revId));persistRender();return true}
+function removeOrder(id){const rows=state.revenue.filter(r=>r.orderId===id);if(!rows.length)return false;const ids=new Set(rows.map(r=>r.id)),mids=new Set(rows.flatMap(r=>r.auto||[]));rows.forEach(releaseBomSale);state.revenue=state.revenue.filter(r=>!ids.has(r.id));state.ledger=state.ledger.filter(m=>!mids.has(m.id)&&!ids.has(m.revId));persistRender();return true}
 function removeRev(id){
   const i=state.revenue.findIndex(r=>r.id===id);
   if(i<0) return false;
   const r=state.revenue[i];
+  releaseBomSale(r);
   (r.auto||[]).forEach(mid=>{const k=state.ledger.findIndex(m=>m.id===mid); if(k>=0) state.ledger.splice(k,1);});
   state.revenue.splice(i,1);
   persistRender();
@@ -2837,7 +2978,7 @@ function removeRev(id){
 function delRecord(id){
   const r=state.revenue.find(x=>x.id===id);
   if(!r) return;
-  askConfirm('删除这笔记录','「'+r.product+'」'+qtyTxt(r.qty)+' 件'+(r.auto&&r.auto.length?'，豆库记得的自动扣减也一起撤回':'')+'。删了不能恢复。','删除',function(){
+  askConfirm('删除这笔记录','「'+r.product+'」'+qtyTxt(r.qty)+' 件'+(r.bom?'，该销售的 BOM 批次与豆库扣料也一起撤回':r.auto&&r.auto.length?'，豆库记得的自动扣减也一起撤回':'')+'。删了不能恢复。','删除',function(){
     removeRev(id); toast('已删除');
   });
 }
@@ -2874,8 +3015,58 @@ function priceRows(){
     [productNo(p),p.name,p.bean||'',p.form,saleCatLabel(saleCatId(p)),p.price]));
 }
 
+/* ================= 新手指引（仅导航与说明） ================= */
+const GUIDE_STEPS=[
+ {label:'准备与导入',title:'先分清演示、本机预览和正式经营',intro:'建议第一次先用测试数据练习，再核对旧站备份。这里的操作不代表门店正式账已经迁移。',items:['从旧站导出完整 JSON 备份，并另存一份原始文件。Excel CSV 用于核对，不替代完整备份。','点右上角「数据」→「导入数据（本机预览）」选择 JSON。核对记录笔数、按月营业额、豆库余额和采购批次。','本机预览只在当前页面使用，关闭或刷新会清空预览，不会上传正式账。'],note:'不要用正式经营数据下测试单，也不要因看到导入成功就认定云端同步已完成。',view:'data',action:'打开数据面板'},
+ {label:'商品与品类',title:'建立销售商品，再整理价目表',intro:'商品编号用于查找，内部商品 ID 和关联豆号用于连接记录。',items:['打开「开单」→「商品价目」，先设置销售品类，再新增商品。','区分饮品、整包豆和其他自定义商品；填写名称、品类、规格、售卖单价，豆类商品确认关联豆号。','用编辑功能调整商品名称、品类及价格；已有实物库存关联保持原样。改价不等于更正历史订单。'],note:'商品品类与库存分类不是同一概念。不要把不同规格的整包豆当作同一种库存单位。',view:'price',action:'前往商品价目'},
+ {label:'咖啡豆库存',title:'分开管理整包豆与散装豆',intro:'库存管理 → 咖啡豆：按品种、100g 小包、500g 大包与散装克数核对余额。',items:['先通过豆库设置维护豆号、名称及资料，收货时记录真实数量或质量。','店用整包豆开封时，用拆包转散装功能。例如 2 袋 100g 转为 200g 散装；1 袋 500g 转为 500g 散装。按实物选择，勿重复录入。','确认同一批次转换产生整包减少与散装增加的关联库存流水，转换本身不是销售、不产生营业额。'],note:'拆包和销售是不同业务；下单前先确认实际可用库存。库存不足时不得以负库存凑数。',view:'bean',action:'前往咖啡豆'},
+ {label:'物料与批次',title:'按实际单位记录采购、耗材与支出',intro:'物料与耗材包括牛奶、茶饮、桶装水、纸杯和滤纸等；不要把消耗品混入长期器具。',items:['新增物料时填写品类、计量单位；例如牛奶用毫升、滤纸用张。不要在同一数量字段混用箱、升、毫升。','每一批采购分别填写数量、日期、价格与实际保质期；相同物料不同到期日保留独立批次。','物料按状态筛选，耗用明细可按日期、物料、来源或关键词核对；必要时编辑错误记录，采购、耗用或报损均保留凭证。'],note:'物料采购、估计耗用金额不等于完整支出总账。房租、工资等未在本系统完整归集的费用应另行留存凭证。',view:'parts',action:'前往物料与耗材'},
+ {label:'配方 BOM',title:'让商品与可核实的配方联动',intro:'BOM 是每售出一个商品需要多少原料、耗材的清单，不能仅靠配方文字猜出库存扣减。',items:['在配方/BOM 面板选择销售商品，逐项选取已建立的库存物料或咖啡豆，填写每份实际耗用数量。','核对配方单位与库存计量单位，并明确换算。例如每杯使用 0.2L 牛奶、库存以 mL 记录，则应扣 200mL。此处仅为换算示例。','确认配方的商品关联、数量与单位无误后再启用联动，并用测试订单核对扣料。未确认或仅有文字的配方不能视为已建立自动扣料关系。'],note:'缺料、批次过期或换算不明确时，先核对库存和配方；不要编造扣料数量。',view:'recipe',action:'前往配方 BOM'},
+ {label:'开单与撤销',title:'一次选择多品类，核对后结算',intro:'在销售下单页将多个品类的商品放入同一订单，再确认数量、价格和优惠。',items:['核对购物车中每项商品与规格；缺货灰色选项不可选，库存不足时先处理库存。','确认订单总额后提交一次，去「看板」→「营收台账」核对收款记录，再到库存和耗用明细核对扣料。','测试改单或整单撤销时从原订单操作，核对营业额相应更正及关联库存流水；若系统提示无法自动更正，先停下来核对，不要单独删除库存流水。'],note:'本机预览里的测试订单不会进入正式账；隔离测试云端的虚拟订单也不是实际收款。',view:'sell',action:'前往销售下单'},
+ {label:'盘点与有效期',title:'定期盘点，分别管理保质期与器具',intro:'账面余额不是实物盘点结果。应按实际库存、批次和器具状态确认。',items:['按豆种、包装规格和散装实际克数盘点咖啡豆；发现差异先核查入库、拆包、销售与耗用流水。','对物料按独立采购批次核对数量和有效期，优先辨认可用批次；过期、报损需单独记录，不把它当作正常销售耗用。','器具设备用卡片管理数量、分类和状态；设置可调整分类显示名称、顺序，不改核算分类。滤纸、纸杯等在物料区追踪。'],note:'盘点调整前保存差异依据，不用一笔虚构采购或销售来抵销差额。',view:'goods',action:'前往器具设备'},
+ {label:'看板与同步',title:'先核对营业额，再判断经营表现',intro:'按业务期间看营收，定期导出数据。营业额、现金流和利润是不同指标。',items:['看板可切换近 15 日、滚动月份和日/月等趋势粒度，并核对当月、当年营业额及商品数量。','对账时核对原订单、撤销/补录及收款记录；BOM 用料保留已知批次成本快照，历史手工耗用仍按现行单价估算；两者均不等同完整历史结账成本，不能直接当作利润。','保留原始 JSON 和导出的 CSV。当前为隔离测试/本机预览，不是生产同步已完成的证明；只有正式迁移核对和独立同步验证通过后才切换。'],note:'不要在未经核验的测试站替代真实经营或上传正式账务数据。',view:'dash',action:'前往经营看板'}
+];
+function openGuide(){
+  const existing=document.getElementById('guideModal');
+  if(existing){existing.querySelector('#guideClose')?.focus();return;}
+  const opener=document.getElementById('btnGuide');
+  let step=0;
+  const modal=overlay('<div id="guideBody"></div>');
+  modal.id='guideModal';modal.classList.add('guide-mask');
+  const sheet=modal.querySelector('.sheet');sheet.classList.add('guide-sheet');
+  sheet.setAttribute('role','dialog');sheet.setAttribute('aria-modal','true');sheet.setAttribute('aria-labelledby','guideTitle');
+  const body=modal.querySelector('#guideBody');
+  function close(){modal.remove();opener?.focus();}
+  function draw(focusId){
+    const item=GUIDE_STEPS[step],last=step===GUIDE_STEPS.length-1;
+    body.innerHTML='<div class="guide-head"><div><div class="guide-kicker">VANDA LAB · 操作手册</div><h3 id="guideTitle">新手指引</h3></div><button type="button" class="guide-close" id="guideClose" aria-label="关闭新手指引">×</button></div>'+
+      '<div class="guide-context" role="note">'+(PREVIEW?'本机预览 · 不联网、不入库；刷新清除当前预览。':'Cloudflare 隔离测试 · 使用虚拟数据练习，不是门店正式账。')+'</div>'+
+      '<div class="guide-layout"><nav class="guide-steps" aria-label="教程章节">'+GUIDE_STEPS.map((x,i)=>'<button type="button" class="guide-step" data-guide-step="'+i+'" '+(i===step?'aria-current="step"':'')+'><span class="guide-step-no">'+String(i+1).padStart(2,'0')+'</span>'+x.label+'</button>').join('')+'</nav>'+
+      '<article class="guide-content" aria-live="polite"><h4>'+item.title+'</h4><p>'+item.intro+'</p><ol>'+item.items.map(x=>'<li>'+x+'</li>').join('')+'</ol><p class="guide-note">'+item.note+'</p></article></div>'+
+      '<div class="guide-foot"><span class="guide-counter">第 '+(step+1)+' / '+GUIDE_STEPS.length+' 步</span><button type="button" class="btn" id="guideGo">'+item.action+'</button><button type="button" class="btn" id="guidePrev" '+(step===0?'disabled':'')+'>上一步</button><button type="button" class="btn btn-primary" id="guideNext">'+(last?'完成':'下一步')+'</button></div>';
+    body.querySelector('#guideClose').onclick=close;
+    body.querySelector('#guideGo').onclick=()=>{close();setView(item.view);};
+    body.querySelector('#guidePrev').onclick=()=>{if(step>0){step--;draw('#guideNext');}};
+    body.querySelector('#guideNext').onclick=()=>{if(last){close();return;}step++;draw('#guideNext');};
+    body.querySelectorAll('[data-guide-step]').forEach(b=>{b.onclick=()=>{step=Number(b.getAttribute('data-guide-step'));draw('[data-guide-step="'+step+'"]');};});
+    sheet.scrollTop=0;
+    body.querySelector(focusId||'#guideClose')?.focus();
+  }
+  modal.addEventListener('keydown',e=>{
+    if(e.key==='Escape'){e.preventDefault();e.stopPropagation();close();return;}
+    if(e.key==='Tab'){
+      const focusable=[...body.querySelectorAll('button:not([disabled])')],first=focusable[0],last=focusable[focusable.length-1];
+      if(e.shiftKey&&document.activeElement===first){e.preventDefault();last?.focus();}
+      else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first?.focus();}
+    }
+  });
+  modal.addEventListener('click',e=>{if(e.target===modal)opener?.focus();});
+  draw();
+}
+
 /* ================= 事件绑定 ================= */
 function bind(){
+  $('#btnGuide').onclick=openGuide;
   $('#trendRange').onchange=e=>{trendRange=e.target.value;renderTrend()};$('#trendGranularity').onchange=e=>{trendGranularity=e.target.value;renderTrend()};$('#trendBox').addEventListener('click',e=>{const point=e.target.closest('[data-trend-point]');if(point)showTrendPoint(Number(point.getAttribute('data-trend-point')))});$('#trendBox').addEventListener('focusin',e=>{const point=e.target.closest('[data-trend-point]');if(point)showTrendPoint(Number(point.getAttribute('data-trend-point')))});$('#topSort').onchange=e=>{topSort=e.target.value;renderTop()};
   $('#nav').addEventListener('click',e=>{
     if(e.target.closest('[data-nav-settings]')){openNavSettings();return;}
@@ -2889,6 +3080,7 @@ function bind(){
     if(rc){recCat=rc.getAttribute('data-rcat');renderRecipe();return;}
     const rsel=e.target.closest('[data-recsel]');
     if(rsel){ formFilter='recipe'; setView('sell'); selectSku('rc:'+rsel.getAttribute('data-recsel')); return; }
+    const bom=e.target.closest('[data-bom-edit]');if(bom){openBomEditor(bom.getAttribute('data-bom-edit'));return;}
     const red=e.target.closest('[data-recedit]');
     if(red){ const r=(state.recipes||[]).find(x=>x.id===red.getAttribute('data-recedit')); if(r) openRecipeForm(r); return; }
     const rdl=e.target.closest('[data-recdel]');
@@ -2921,7 +3113,7 @@ function bind(){
 
   $('#skuSearch').addEventListener('input',renderSell);
   $('#recSearch').addEventListener('input',renderRecipe);
-  $('#recQuick').onclick=openRecipeSheet;
+  $('#recQuick').onclick=()=>{recipeMode='bom';setView('recipe')};$('#recipeMode').addEventListener('click',e=>{const b=e.target.closest('[data-recipe-mode]');if(b){recipeMode=b.getAttribute('data-recipe-mode');renderRecipe()}});$('#bomCat').onchange=renderBomCards;$('#bomStatus').onchange=renderBomCards;
   $('#cartJump').onclick=()=>{const p=$('#orderPanel');if(p.scrollIntoView)p.scrollIntoView({behavior:'smooth',block:'start'})};
   $('#cartList').addEventListener('click',cartClick);
   $('#cartList').addEventListener('change',cartChange);
@@ -2954,6 +3146,7 @@ function bind(){
   $('#priceCsv').onclick=()=>{dl('春岱-价目.csv',toCsv(priceRows()),true);toast('已导出价目');};
   $('#newSku').onclick=openNewSku;$('#categorySettings').onclick=openCategorySettings;$('#priceCategorySettings').onclick=openCategorySettings;
   $('#priceRows').addEventListener('click',e=>{
+    const edit=e.target.closest('[data-pedit]');if(edit){openSkuEdit(edit.getAttribute('data-pedit'));return;}
     const d=e.target.closest('[data-pdel]');
     if(d){ delSku(d.getAttribute('data-pdel')); }
   });
@@ -2962,7 +3155,7 @@ function bind(){
     ensureRecipes(state);
     const rows=[['名字','分类','参考价','规格','步骤','备注']].concat(state.recipes.map(r=>
       [r.n,r.cat,r.p==null?'':r.p,r.sub||'',(r.l||[]).join(' / '),r.note||'']));
-    dl('春岱-配方速查.csv',toCsv(rows),true); toast('已导出配方');
+    dl('春岱-配方.csv',toCsv(rows),true); toast('已导出配方');
   };
 
   $('#goodsSearch').addEventListener('input',renderGoods);
@@ -2999,7 +3192,7 @@ function bind(){
     if(gs){ const c=state.consumables.find(x=>x.id===gs.getAttribute('data-gsheet')); if(c) openGearSheet(c); return; }
     if(es){ const c=state.consumables.find(x=>x.id===es.getAttribute('data-esheet')); if(c) openEquipSheet(c); return; }
   });
-  $('#useLog').addEventListener('click',e=>{const ub=e.target.closest('[data-use-edit]');if(!ub)return;const p=state.parts.find(x=>String(x.id)===ub.getAttribute('data-use-part'));const l=p?.logs?.find(x=>String(x.id)===ub.getAttribute('data-use-edit')&&x.dir==='out');if(l)openLogSheet(p,l,null,true)});
+  $('#useLog').addEventListener('click',e=>{const sale=e.target.closest('[data-use-sale]');if(sale){const r=state.revenue.find(r=>String(r.id)===sale.getAttribute('data-use-sale'));if(r){curMonth=r.date.slice(0,7);setView('rev');openRec(r)}else toast('未找到关联订单，请核对同步状态',true);return}const ub=e.target.closest('[data-use-edit]');if(!ub)return;const p=state.parts.find(x=>String(x.id)===ub.getAttribute('data-use-part'));const l=p?.logs?.find(x=>String(x.id)===ub.getAttribute('data-use-edit')&&x.dir==='out');if(l)openLogSheet(p,l,null,true)});
   $('#useRows').addEventListener('click',e=>{const ps=e.target.closest('[data-psheet]');if(!ps)return;const p=state.parts.find(x=>String(x.id)===ps.getAttribute('data-psheet'));if(p)openPartSheet(p)});
   $('#partsList').addEventListener('click',e=>{
     const bt=e.target.closest('[data-pbatch]');if(bt){const p=state.parts.find(x=>String(x.id)===bt.getAttribute('data-pbatch'));if(p)openPartBatches(p);return}const ps=e.target.closest('[data-psheet]'), pe=e.target.closest('[data-pedit]');
@@ -3007,16 +3200,17 @@ function bind(){
     if(pe){ const p=state.parts.find(x=>x.id===pe.getAttribute('data-pedit')); if(p) openEditPart(p); }
   });
   $('#newPart').onclick=openNewPart;$('#newWater').onclick=()=>{if(addBucketWater(state)){persistRender();toast('桶装水已新增，库存请登记入库')}};
-  $('#partCatSettings').onclick=openPartCategorySettings;$('#partSearch').addEventListener('input',renderParts);$('#partCats').addEventListener('click',e=>{const c=e.target.closest('[data-partcat]');if(c){partCat=c.getAttribute('data-partcat');renderParts()}});
+  $('#partCatSettings').onclick=openPartCategorySettings;$('#partSearch').addEventListener('input',renderParts);$('#partStatusFilter').addEventListener('change',renderParts);$('#partCats').addEventListener('click',e=>{const c=e.target.closest('[data-partcat]');if(c){partCat=c.getAttribute('data-partcat');renderParts()}});
   $('#useCsv').onclick=()=>{
     const rows=[['序号','物料','单位','入库合计','耗用合计','结存','单价','耗用金额','状态']]
       .concat(partsUseRows().map((x,i)=>[i+1,x.name,x.unit,x.inQ,x.outQ,x.st,
         x.avg>0?x.avg:'',x.outAmt==null?'':Math.round(x.outAmt*100)/100,x.tag]));
     dl('春岱-物料耗用总览.csv',toCsv(rows),true); toast('已导出耗用总览');
   };
+  for(const id of ['useFrom','useTo','usePartFilter','useSourceFilter'])$('#'+id).onchange=renderPartsUse;$('#useText').oninput=renderPartsUse;$('#useReset').onclick=()=>{for(const id of ['useFrom','useTo','usePartFilter','useSourceFilter','useText'])$('#'+id).value='';renderPartsUse()};
   $('#useLogCsv').onclick=()=>{
-    const rows=[['日期','物料','数量','单位','批次','用途','估算金额']].concat(partsUseLogs().map(l=>
-      [l.date,l.name,l.qty,l.unit,l.batch,l.note,l.amt==null?'':Math.round(l.amt*100)/100]));
+    const rows=[['日期','物料','数量','单位','批次','用途','金额','成本口径']].concat(filterUseLogs().map(l=>
+      [l.date,l.name,l.qty,l.unit,l.batch,l.note,l.amt==null?'':Math.round(l.amt*100)/100,l.bom?'BOM快照':'现价估算']));
     dl('春岱-物料耗用明细.csv',toCsv(rows),true); toast('已导出耗用明细');
   };
   $('#goodsList').addEventListener('change',e=>{
@@ -3034,7 +3228,7 @@ function bind(){
   });
   $('#goodsCsv').onclick=()=>{dl('春岱-器物台账.csv',toCsv(goodsRows()),true);toast('已导出器物台账');};
   $('#beanStock').onclick=()=>openBeanStocktake(null);$('#beanSettings').onclick=()=>openBeanSettings();
-  $('#newGoods').onclick=openNewGoods;
+  $('#newGoods').onclick=openNewGoods;$('#gearViewSettings').onclick=openGearViewSettings;
 
 
 
