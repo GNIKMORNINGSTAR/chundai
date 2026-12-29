@@ -704,7 +704,7 @@ body{background:var(--paper);background-image:none;font-size:14px;line-height:1.
 
 </style>
 </head>
-<body><div id="stageBanner" style="position:sticky;top:0;z-index:6;background:#fff0c7;color:#654100;padding:8px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px"><b>隔离测试版 · 全部虚拟数据</b><span id="stageBadge">本机演示</span><button class="btn btn-sm" id="stageLogin">登录云端</button><button class="btn btn-sm" id="stageSync">同步</button></div><div id="previewPanel" style="display:none;padding:12px 16px;background:#eef4ff;border-bottom:1px solid #c4d2ec;color:#1e3b75"><b>本机数据预览（不联网、不入库）</b><div id="previewInfo" style="margin:6px 0;font-size:12px">请选择旧站导出的完整 JSON 备份。预览内的操作不保存，关闭或刷新即清除。</div><label class="btn btn-primary btn-sm" for="previewFile">选择 JSON 备份</label><input id="previewFile" type="file" accept=".json,application/json" style="max-width:100%;margin-left:8px"></div><header class="topbar">
+<body><div id="stageBanner" style="position:sticky;top:0;z-index:6;background:#fff0c7;color:#654100;padding:8px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px"><b id="stageTitle">隔离测试版 · 全部虚拟数据</b><span id="stageBadge">本机演示</span><button class="btn btn-sm" id="stageLogin">登录云端</button><button class="btn btn-sm" id="stageSync">同步</button></div><div id="previewPanel" style="display:none;padding:12px 16px;background:#eef4ff;border-bottom:1px solid #c4d2ec;color:#1e3b75"><b>本机数据预览（不联网、不入库）</b><div id="previewInfo" style="margin:6px 0;font-size:12px">请选择旧站导出的完整 JSON 备份。预览内的操作不保存，关闭或刷新即清除。</div><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><button type="button" class="btn btn-primary btn-sm" id="previewChoose">导入数据</button><input id="previewFile" type="file" accept=".json,application/json" hidden><span id="previewFileName" aria-live="polite" style="font-size:12px;overflow-wrap:anywhere">尚未选择文件</span></div></div><header class="topbar">
   <div class="bar-top">
     <div class="brand">
       <span class="brand-logo" role="img" aria-label="春岱咖啡"></span>
@@ -3113,7 +3113,7 @@ function bind(){
   function impClose(){ impBox.style.display='none'; pendingImport=null; }
 
   $('#impJson').onclick=()=>{if(PREVIEW){dpOpen(false);$('#previewFile').click()}else window.open('/preview','_blank','noopener,noreferrer')};$('#expOffline').onclick=()=>toast('当前不提供离线打包',true);$('#fileInput').disabled=true;
-  if(PREVIEW){$('#previewPanel').style.display='block';$('#previewFile').onchange=async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{if(f.size>12*1024*1024)throw Error('文件超过12MB');previewImport(await f.text());}catch(err){$('#previewInfo').textContent='导入失败：'+err.message+'。之前的数据未改变。';toast('导入失败，请选择旧站完整备份',true);}finally{e.target.value=''}};$('#expJson').style.display='none';$('#expXls').style.display='none';}
+  if(PREVIEW){$('#stageTitle').textContent='真实账务副本 · 仅本机预览';$('#previewPanel').style.display='block';$('#previewChoose').onclick=()=>$('#previewFile').click();$('#previewFile').onchange=async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{if(f.size>12*1024*1024)throw Error('文件超过12MB');previewImport(await f.text());$('#previewFileName').textContent='已导入：'+f.name;}catch(err){$('#previewInfo').textContent='导入失败：'+err.message+'。之前的数据未改变。';toast('导入失败，请选择旧站完整备份',true);}finally{e.target.value=''}};$('#expJson').style.display='none';$('#expXls').style.display='none';}
   $('#expXls').onclick=()=>{
     const lines=['【营收明细 · '+curMonth+'】']
       .concat(toCsv(revRows()).split('\r\n'))
