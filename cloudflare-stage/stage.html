@@ -704,7 +704,7 @@ body{background:var(--paper);background-image:none;font-size:14px;line-height:1.
 
 </style>
 </head>
-<body><div id="stageBanner" style="position:sticky;top:0;z-index:6;background:#fff0c7;color:#654100;padding:8px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px"><b>隔离测试版 · 全部虚拟数据</b><span id="stageBadge">本机演示</span><button class="btn btn-sm" id="stageLogin">登录云端</button><button class="btn btn-sm" id="stageSync">同步</button></div><header class="topbar">
+<body><div id="stageBanner" style="position:sticky;top:0;z-index:6;background:#fff0c7;color:#654100;padding:8px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12px"><b>隔离测试版 · 全部虚拟数据</b><span id="stageBadge">本机演示</span><button class="btn btn-sm" id="stageLogin">登录云端</button><button class="btn btn-sm" id="stageSync">同步</button></div><div id="previewPanel" style="display:none;padding:12px 16px;background:#eef4ff;border-bottom:1px solid #c4d2ec;color:#1e3b75"><b>本机数据预览（不联网、不入库）</b><div id="previewInfo" style="margin:6px 0;font-size:12px">请选择旧站导出的完整 JSON 备份。预览内的操作不保存，关闭或刷新即清除。</div><label class="btn btn-primary btn-sm" for="previewFile">选择 JSON 备份</label><input id="previewFile" type="file" accept=".json,application/json" style="max-width:100%;margin-left:8px"></div><header class="topbar">
   <div class="bar-top">
     <div class="brand">
       <span class="brand-logo" role="img" aria-label="春岱咖啡"></span>
@@ -712,7 +712,7 @@ body{background:var(--paper);background-image:none;font-size:14px;line-height:1.
     </div>
     <div class="bar-right">
       <span class="bar-date" id="barDate">11月23日 周一</span>
-      <button id="btnData" class="hbtn" aria-label="数据与备份">备份</button>
+      <button id="btnData" class="hbtn" aria-label="数据">数据</button>
     </div>
   </div>
   <nav class="nav" id="nav">
@@ -1012,8 +1012,8 @@ body{background:var(--paper);background-image:none;font-size:14px;line-height:1.
 </section>
 
 <!-- ===== 视图：数据 ===== -->
-<div class="data-pop" id="dataPop" role="dialog" aria-label="数据与备份">
-  <div class="dp-head"><b>数据与备份</b><button class="dp-x" id="dpClose" aria-label="关闭">×</button></div>
+<div class="data-pop" id="dataPop" role="dialog" aria-label="数据">
+  <div class="dp-head"><b>数据</b><button class="dp-x" id="dpClose" aria-label="关闭">×</button></div>
   <div class="dp-kv"><div class="kv">
     <div><dt>营收记录</dt><dd id="stRev"></dd></div>
     <div><dt>累计营业额</dt><dd id="stAmt"></dd></div>
@@ -1022,11 +1022,11 @@ body{background:var(--paper);background-image:none;font-size:14px;line-height:1.
   </div></div>
   <div class="dp-acts">
     <button class="btn btn-primary" id="expJson">导出完整备份</button>
-    <button class="btn" id="impJson" disabled title="隔离测试禁止导入真实账务">测试版禁用</button>
-    <button class="btn" id="expOffline" disabled title="隔离测试禁止导入真实账务">测试版禁用</button>
+    <button class="btn" id="impJson">导入数据（本机预览）</button>
+    <button class="btn" id="expOffline" style="display:none" disabled>离线打包</button>
     <button class="btn" id="expXls">导出 Excel CSV</button>
   </div>
-  <input type="file" id="fileInput" style="position:absolute;left:-9999px;top:0;width:1px;height:1px;opacity:0">
+  <input type="file" id="fileInput" accept=".json,application/json" style="position:absolute;left:-9999px;top:0;width:1px;height:1px;opacity:0">
   <div id="impBox" style="display:none;margin-top:11px;border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:rgba(0,47,167,.045)">
     <div id="impMsg" style="font-size:13px;line-height:1.6"></div>
     <div class="chips" id="impBtns" style="margin-top:9px"></div>
@@ -1135,6 +1135,7 @@ function unifyProductNames(o){
 }
 
 /* ================= 状态 ================= */
+const PREVIEW=location.pathname==='/preview-app';
 const LS_KEY='chundai_stage_unused_legacy';
 const TIERS={100:{label:'小包100g',unit:'袋'},500:{label:'大包500g',unit:'袋'},bulk:{label:'散装',unit:'g'}};
 let state=null, view='dash', curMonth=TODAY.slice(0,7);
@@ -1172,7 +1173,34 @@ function seedState(S){
   return s;
 }
 function initialState(){ return seedState(SEED); }
-function loadState(){return stageRebuild();}
+function previewEmpty(){return {v:1,settings:{introDone:true},beanNames:{},products:[],matrix:[],revenue:[],ledger:[],consumables:[],gear:{},equip:{},parts:[],recipes:[],nameHistory:{},meta:{}}}
+
+function previewImport(raw){
+  if(!PREVIEW)throw Error('只允许在隔离预览导入');
+  if(typeof raw!=='string'||raw.length>12*1024*1024)throw Error('文件过大');
+  let src;try{src=JSON.parse(raw.replace(/^\uFEFF/,''))}catch{throw Error('不是有效的 JSON 文件')}
+  if(!plain(src)||!['products','revenue','ledger','consumables'].every(k=>Array.isArray(src[k])))throw Error('需要旧站导出的完整备份（非CSV或待同步文件）');
+  function check(x){if(Array.isArray(x)){for(const z of x)check(z)}else if(plain(x)){for(const [k,v] of Object.entries(x)){if(['__proto__','constructor','prototype'].includes(k))throw Error('备份含非法字段');check(v)}}}
+  check(src);
+  const next=previewEmpty();
+  for(const k of ['products','revenue','ledger','consumables','parts','recipes','matrix']){if(src[k]!=null&&!Array.isArray(src[k]))throw Error(k+' 格式不正确');if(Array.isArray(src[k]))next[k]=clone(src[k])}
+  for(const k of ['settings','beanNames','gear','equip','nameHistory','meta']){if(src[k]!=null&&!plain(src[k]))throw Error(k+' 格式不正确');if(plain(src[k]))next[k]=clone(src[k])}
+  next.savedAt=typeof src.savedAt==='string'?src.savedAt:null;next.settings.introDone=true;
+  for(const k of ['products','revenue','ledger','consumables','parts','recipes']){const seen=new Set();for(const row of next[k]){if(!plain(row)||row.id===undefined||typeof row.id!=='string'&&typeof row.id!=='number'||!String(row.id)||seen.has(String(row.id)))throw Error(k+' 含无效或重复记录ID');seen.add(String(row.id));if(/[<>"'\x60]/.test(String(row.id)))throw Error(k+' 含非法ID');}}
+  for(const k of ['products','consumables','parts'])for(const row of next[k])if(typeof row.name!=='string')throw Error(k+' 缺少名称');
+  for(const r of next.recipes){if(typeof r.n!=='string'||!Array.isArray(r.l))throw Error('配方格式不正确');}
+  const numbers=new Set();function bean(b){if(b!=null&&b!==''&&Number.isSafeInteger(Number(b))&&Number(b)>0)numbers.add(Number(b));}
+  Object.keys(next.beanNames).forEach(bean);next.products.forEach(p=>{if(p.bean!=null&&p.bean!==''){bean(p.bean);p.bean=Number(p.bean)}});next.ledger.forEach(m=>{bean(m.bean);m.bean=Number(m.bean);m.tier=String(m.tier);m.qty=Number(m.qty);if(!Number.isFinite(m.qty))throw Error('库存数量无效');m.date=normDate(m.date)});next.revenue.forEach(r=>{r.date=normDate(r.date)});
+  for(const p of next.parts){if(p.logs==null)p.logs=[];if(!Array.isArray(p.logs))throw Error('物料流水格式不正确')}
+  for(const [id,g] of Object.entries(next.gear)){if(!plain(g)||g.logs!=null&&!Array.isArray(g.logs))throw Error('器具流水格式不正确');if(!g.logs)g.logs=[];}
+  const previous=state,prevVars=SEED.varieties,prevBasket=basket;
+  try{state=next;basket=[];SEED.varieties=[...numbers].sort((a,b)=>a-b).map(b=>({bean:b,displayName:next.beanNames[b]||next.products.find(p=>p.bean===b)?.prefix||'豆号 '+b,movements:next.ledger.filter(m=>m.bean===b).map(m=>({inBulk:m.tier==='bulk'&&m.dir==='in',outBulk:m.tier==='bulk'&&m.dir==='out'}))}));renderAll();setView('dash',true)}catch(e){state=previous;SEED.varieties=prevVars;basket=prevBasket;renderAll();throw Error('备份与当前页面格式不兼容')}
+  $('#previewInfo').textContent='已载入 '+next.revenue.length+' 条营收、'+next.ledger.length+' 条豆库流水、'+next.products.length+' 项商品、'+next.parts.length+' 项物料、'+next.consumables.length+' 项器具、'+next.recipes.length+' 条配方。仅本页显示；刷新即清除。';
+  toast('已载入本机预览，没有上传');
+  return {revenue:next.revenue.length,ledger:next.ledger.length,products:next.products.length,beans:numbers.size};
+}
+
+function loadState(){if(PREVIEW){SEED.varieties=[];return previewEmpty()}return stageRebuild();}
 function save(){stageSave();}
 function persistRender(){save();renderAll();}
 function markBackup(){ state.settings.lastBackupAt=new Date().toISOString(); save(); }
@@ -1202,23 +1230,23 @@ function validBatch(b){return b&&typeof b.id==='string'&&/^[A-Za-z0-9_-]{12,90}$
 /* Separate staging origin. Never touches old Gist, old localStorage or original records. */
 const STAGE={cache:'chundai_stage_base_v1',op:'chundai_stage_op_v1:',local:'chundai_stage_local_v1',busy:false,err:'',ready:false,last:null,rev:0,tm:0};
 function stageJSON(k,def){try{return JSON.parse(localStorage.getItem(k)||'null')??def;}catch{return def}}
-function stagePending(){const out=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(STAGE.op)){const x=stageJSON(k,null);if(x&&x.id&&Array.isArray(x.changes))out.push(x)}}return out.sort((a,b)=>a.at-b.at||a.id.localeCompare(b.id))}
+function stagePending(){if(PREVIEW)return [];const out=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(STAGE.op)){const x=stageJSON(k,null);if(x&&x.id&&Array.isArray(x.changes))out.push(x)}}return out.sort((a,b)=>a.at-b.at||a.id.localeCompare(b.id))}
 const stageFresh=()=>{const s=initialState();migrateState(s);ensureRecipes(s);s.settings.beanCheck=s.settings.beanCheck||{};s.settings.gearCheck=s.settings.gearCheck||{};return s};
 function stageCache(doc){const old=stageJSON(STAGE.cache,null);if(!old||doc.rev>=old.rev)localStorage.setItem(STAGE.cache,JSON.stringify(doc))}
 function stageRebuild(){const base=stageJSON(STAGE.cache,null)||{rev:0,wire:toWire(stageFresh())};let w=base.wire;for(const op of stagePending()){const r=applyChanges(w,op.changes);if(!r.ok){STAGE.err='有待同步冲突，原始待同步流水已保留';break}w=r.wire}const s=fromWire(w,{settings:stageJSON(STAGE.local,{})});ensureRecipes(s);STAGE.last=toWire(s);STAGE.rev=base.rev;return s}
-function stageSave(){const next=toWire(state);const changes=diffWire(STAGE.last||next,next);try{if(changes.length){const id=crypto.randomUUID();const op={id,at:Date.now(),changes};localStorage.setItem(STAGE.op+id,JSON.stringify(op));STAGE.last=next}const local={};for(const k of ['lastBackupAt','autoBkAt','autoBkSkip','introDone'])if(state.settings?.[k]!=null)local[k]=state.settings[k];localStorage.setItem(STAGE.local,JSON.stringify(local));state.savedAt=new Date().toISOString();}catch(e){state=fromWire(STAGE.last||next,state);toast('本机保存失败，操作未确认；请先导出备份',true);throw e}syncTouch()}
-function syncLineHtml(){const q=stagePending().length;return 'Cloudflare 测试同步：'+(STAGE.err?'<b style="color:#A6402C">'+esc(STAGE.err)+'</b>':STAGE.ready?'已连接':'未登录 / 离线')+' · 待传 '+q+' 笔 <button class="linkbtn" id="syncNowBtn">立即同步</button> <button class="linkbtn" id="syncUrlBtn">登录</button> <button class="linkbtn" id="stageBackupBtn">导出待同步</button>'}
-function syncRefreshLine(){const el=document.getElementById('syncLine');if(el){el.innerHTML=syncLineHtml();document.getElementById('syncNowBtn').onclick=()=>stageFlush(true);document.getElementById('syncUrlBtn').onclick=stageLogin;document.getElementById('stageBackupBtn').onclick=()=>dl('春岱-虚拟待同步-'+TODAY+'.json',JSON.stringify({mode:'test',pending:stagePending(),local:state},null,2),false)}const badge=document.getElementById('stageBadge');if(badge){badge.textContent=(STAGE.busy?'正在同步':STAGE.err==='未登录'?'未登录 · 本机演示':STAGE.err|| (STAGE.ready?'云端已连接':'本机演示'))+' · 待传 '+stagePending().length;badge.setAttribute('data-health',STAGE.err&&STAGE.err!=='未登录'?'warn':'ok')}}
+function stageSave(){if(PREVIEW)return;const next=toWire(state);const changes=diffWire(STAGE.last||next,next);try{if(changes.length){const id=crypto.randomUUID();const op={id,at:Date.now(),changes};localStorage.setItem(STAGE.op+id,JSON.stringify(op));STAGE.last=next}const local={};for(const k of ['lastBackupAt','autoBkAt','autoBkSkip','introDone'])if(state.settings?.[k]!=null)local[k]=state.settings[k];localStorage.setItem(STAGE.local,JSON.stringify(local));state.savedAt=new Date().toISOString();}catch(e){state=fromWire(STAGE.last||next,state);toast('本机保存失败，操作未确认；请先导出备份',true);throw e}syncTouch()}
+function syncLineHtml(){if(PREVIEW)return '仅本机临时预览，不同步、不入库。';const q=stagePending().length;return 'Cloudflare 测试同步：'+(STAGE.err?'<b style="color:#A6402C">'+esc(STAGE.err)+'</b>':STAGE.ready?'已连接':'未登录 / 离线')+' · 待传 '+q+' 笔 <button class="linkbtn" id="syncNowBtn">立即同步</button> <button class="linkbtn" id="syncUrlBtn">登录</button> <button class="linkbtn" id="stageBackupBtn">导出待同步</button>'}
+function syncRefreshLine(){if(PREVIEW){const el=document.getElementById('syncLine');if(el)el.textContent='仅本机临时预览，不同步、不入库。';const badge=document.getElementById('stageBadge');if(badge)badge.textContent='本机预览 · 数据仅本页';return}const el=document.getElementById('syncLine');if(el){el.innerHTML=syncLineHtml();document.getElementById('syncNowBtn').onclick=()=>stageFlush(true);document.getElementById('syncUrlBtn').onclick=stageLogin;document.getElementById('stageBackupBtn').onclick=()=>dl('春岱-虚拟待同步-'+TODAY+'.json',JSON.stringify({mode:'test',pending:stagePending(),local:state},null,2),false)}const badge=document.getElementById('stageBadge');if(badge){badge.textContent=(STAGE.busy?'正在同步':STAGE.err==='未登录'?'未登录 · 本机演示':STAGE.err|| (STAGE.ready?'云端已连接':'本机演示'))+' · 待传 '+stagePending().length;badge.setAttribute('data-health',STAGE.err&&STAGE.err!=='未登录'?'warn':'ok')}}
 function syncTouch(){clearTimeout(STAGE.tm);STAGE.tm=setTimeout(()=>stageFlush(),350);syncRefreshLine()}
-async function stageApi(path,data){const r=await fetch(path,{method:data?'POST':'GET',credentials:'same-origin',cache:'no-store',headers:data?{'Content-Type':'application/json'}:{},body:data?JSON.stringify(data):undefined});let j;try{j=await r.json()}catch{j={error:'云端不可达'}}return {r,j}}
-async function stageLogin(){if(location.protocol==='file:')return toast('离线演示：需要 Cloudflare 测试网址才能登录',true);const modal=document.createElement('dialog');modal.style.cssText='padding:22px;border:1px solid #D5CDBB;border-radius:12px;background:#FAF7EE;max-width:360px;width:90%';modal.innerHTML='<h3>登录隔离测试库</h3><p class="mini">仅使用虚拟账务。密码不保存在浏览器。</p><form method="dialog"><label>测试密码<input type="password" autocomplete="current-password" id="stagePass" required></label><div class="chips" style="margin-top:12px"><button class="btn btn-primary" value="login">登录</button><button class="btn" value="cancel" formnovalidate>取消</button></div></form>';document.body.append(modal);modal.addEventListener('close',async()=>{const val=modal.querySelector('#stagePass').value;modal.remove();if(modal.returnValue!=='login')return;try{const {r,j}=await stageApi('/api/login',{password:val});if(!r.ok)return toast(r.status===503?'云端测试环境未配置：请检查密钥至少12位及数据库绑定':j.error||'登录失败',true);STAGE.ready=true;await stageFlush(true)}catch{toast('登录连接失败',true)}});modal.showModal()}
-async function stageFlush(manual=false){if(STAGE.busy)return;if(location.protocol==='file:'||!navigator.onLine){STAGE.ready=false;STAGE.err='离线，待联网补传';syncRefreshLine();return}STAGE.busy=true;try{let {r,j}=await stageApi('/api/stage/state');if(r.status===401){STAGE.ready=false;STAGE.err='未登录';if(manual)toast('先登录测试库，待同步数据会保留',true);return}if(!r.ok)throw Error(j.error||'云端读取失败');STAGE.ready=true;STAGE.err='';if(j.rev===0&&!Object.keys(j.wire).length){const seed=toWire(stageFresh());const q={id:'chundai-stage-seed-v1',changes:diffWire({},seed)};const res=await stageApi('/api/stage/batch',q);if(!res.r.ok&&res.r.status!==409)throw Error(res.j.error||'初始化失败');const fresh=await stageApi('/api/stage/state');if(!fresh.r.ok)throw Error('读取初始化结果失败');j=fresh.j}
+async function stageApi(path,data){if(PREVIEW)throw Error('预览禁止网络');const r=await fetch(path,{method:data?'POST':'GET',credentials:'same-origin',cache:'no-store',headers:data?{'Content-Type':'application/json'}:{},body:data?JSON.stringify(data):undefined});let j;try{j=await r.json()}catch{j={error:'云端不可达'}}return {r,j}}
+async function stageLogin(){if(PREVIEW)return;if(location.protocol==='file:')return toast('离线演示：需要 Cloudflare 测试网址才能登录',true);const modal=document.createElement('dialog');modal.style.cssText='padding:22px;border:1px solid #D5CDBB;border-radius:12px;background:#FAF7EE;max-width:360px;width:90%';modal.innerHTML='<h3>登录隔离测试库</h3><p class="mini">仅使用虚拟账务。密码不保存在浏览器。</p><form method="dialog"><label>测试密码<input type="password" autocomplete="current-password" id="stagePass" required></label><div class="chips" style="margin-top:12px"><button class="btn btn-primary" value="login">登录</button><button class="btn" value="cancel" formnovalidate>取消</button></div></form>';document.body.append(modal);modal.addEventListener('close',async()=>{const val=modal.querySelector('#stagePass').value;modal.remove();if(modal.returnValue!=='login')return;try{const {r,j}=await stageApi('/api/login',{password:val});if(!r.ok)return toast(r.status===503?'云端测试环境未配置：请检查密钥至少12位及数据库绑定':j.error||'登录失败',true);STAGE.ready=true;await stageFlush(true)}catch{toast('登录连接失败',true)}});modal.showModal()}
+async function stageFlush(manual=false){if(PREVIEW)return;if(STAGE.busy)return;if(location.protocol==='file:'||!navigator.onLine){STAGE.ready=false;STAGE.err='离线，待联网补传';syncRefreshLine();return}STAGE.busy=true;try{let {r,j}=await stageApi('/api/stage/state');if(r.status===401){STAGE.ready=false;STAGE.err='未登录';if(manual)toast('先登录测试库，待同步数据会保留',true);return}if(!r.ok)throw Error(j.error||'云端读取失败');STAGE.ready=true;STAGE.err='';if(j.rev===0&&!Object.keys(j.wire).length){const seed=toWire(stageFresh());const q={id:'chundai-stage-seed-v1',changes:diffWire({},seed)};const res=await stageApi('/api/stage/batch',q);if(!res.r.ok&&res.r.status!==409)throw Error(res.j.error||'初始化失败');const fresh=await stageApi('/api/stage/state');if(!fresh.r.ok)throw Error('读取初始化结果失败');j=fresh.j}
  const acknowledged=[];for(const op of stagePending()){const {r:wr,j:res}=await stageApi('/api/stage/batch',{id:op.id,changes:op.changes});if(wr.status===409){STAGE.err=res.error==='stock insufficient'?'库存发生并发冲突，订单待传保留；请导出核对':'发现同一条记录冲突，待同步数据已保留；请导出检查';if(manual)toast(STAGE.err,true);return}if(wr.status===401){STAGE.ready=false;STAGE.err='登录过期，待同步已保留';return}if(!wr.ok)throw Error(res.error||'上传失败');acknowledged.push(op.id)}
  const fresh=await stageApi('/api/stage/state');if(!fresh.r.ok)throw Error('读取最新账务失败');stageCache(fresh.j);for(const id of acknowledged)localStorage.removeItem(STAGE.op+id);STAGE.rev=fresh.j.rev;
  // Don't disrupt an in-progress form. Pending edits are reconstructed from per-operation storage at next safe refresh.
  const active=document.activeElement,editing=active&&['INPUT','TEXTAREA','SELECT'].includes(active.tagName),modal=document.querySelector('.mask.on,dialog[open],.overlay');if(!editing&&!modal){state=stageRebuild();renderAll()}if(manual)toast('同步成功，云端版本 '+STAGE.rev);
  }catch(e){STAGE.ready=false;STAGE.err='网络或云端异常，待传保留';if(manual)toast(STAGE.err,true)}finally{STAGE.busy=false;syncRefreshLine()}}
-function syncBoot(){window.addEventListener('online',()=>stageFlush());window.addEventListener('storage',e=>{if(e.key?.startsWith(STAGE.op)||e.key===STAGE.cache)syncRefreshLine()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)stageFlush()});setInterval(()=>{if(!document.hidden)stageFlush()},20000);document.getElementById('stageLogin').onclick=stageLogin;document.getElementById('stageSync').onclick=()=>stageFlush(true);syncRefreshLine();stageFlush()}
+function syncBoot(){if(PREVIEW){document.getElementById('stageLogin').style.display='none';document.getElementById('stageSync').style.display='none';syncRefreshLine();return}window.addEventListener('online',()=>stageFlush());window.addEventListener('storage',e=>{if(e.key?.startsWith(STAGE.op)||e.key===STAGE.cache)syncRefreshLine()});document.addEventListener('visibilitychange',()=>{if(!document.hidden)stageFlush()});setInterval(()=>{if(!document.hidden)stageFlush()},20000);document.getElementById('stageLogin').onclick=stageLogin;document.getElementById('stageSync').onclick=()=>stageFlush(true);syncRefreshLine();stageFlush()}
 
 /* ===== 每日自动备份（16:45；iPad 上改成点一下导出） ===== */
 const AUTO_BK_HM='16:45';
@@ -1255,6 +1283,7 @@ function autoBkExport(){
   toast('已导出备份：'+name);
 }
 function autoBkCheck(){
+  if(PREVIEW)return;
   if(!state.settings) state.settings={};
   if(autoBkDone()||autoBkSkip()){ bkBarShow(false); return; }
   const now=new Date();
@@ -1267,6 +1296,7 @@ function autoBkCheck(){
 }
 let __bkTimer=null;
 function autoBkInit(){
+  if(PREVIEW)return;
   const h=document.getElementById('bkHM');
   if(h) h.textContent=AUTO_BK_HM;
   autoBkCheck();
@@ -1477,7 +1507,7 @@ function renderDash(){
   if(backWarnEl){
     const bk=state.settings&&state.settings.lastBackupAt?new Date(state.settings.lastBackupAt):null;
     const days=bk?Math.floor((Date.now()-bk.getTime())/86400000):null;
-    if(state.revenue.length>2&&(days===null||days>=7)){
+    if(!PREVIEW&&state.revenue.length>2&&(days===null||days>=7)){
       backWarnEl.style.display='';
       $('#backWarnTxt').innerHTML=bk?('已经 '+days+' 天没导出备份了。手机浏览器清缓存会连数据一起清掉，建议现在导一份存微信。'):'还没导出过备份。手机浏览器清缓存会把记账一起清掉，先导一份存到微信或网盘。';
     }else backWarnEl.style.display='none';
@@ -3082,7 +3112,8 @@ function bind(){
   }
   function impClose(){ impBox.style.display='none'; pendingImport=null; }
 
-  $('#impJson').onclick=()=>toast('测试版禁止导入真实台账',true);$('#expOffline').onclick=()=>toast('测试版禁止离线打包真实台账',true);$('#fileInput').disabled=true;
+  $('#impJson').onclick=()=>{if(PREVIEW){dpOpen(false);$('#previewFile').click()}else window.open('/preview','_blank','noopener,noreferrer')};$('#expOffline').onclick=()=>toast('当前不提供离线打包',true);$('#fileInput').disabled=true;
+  if(PREVIEW){$('#previewPanel').style.display='block';$('#previewFile').onchange=async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;try{if(f.size>12*1024*1024)throw Error('文件超过12MB');previewImport(await f.text());}catch(err){$('#previewInfo').textContent='导入失败：'+err.message+'。之前的数据未改变。';toast('导入失败，请选择旧站完整备份',true);}finally{e.target.value=''}};$('#expJson').style.display='none';$('#expXls').style.display='none';}
   $('#expXls').onclick=()=>{
     const lines=['【营收明细 · '+curMonth+'】']
       .concat(toCsv(revRows()).split('\r\n'))
@@ -3144,5 +3175,5 @@ save();
   <button id="bkLater" style="background:transparent;color:#fff;border:1px solid rgba(255,255,255,.55);border-radius:6px;padding:7px 10px;font-size:13px">今天不导</button>
 </div>
 <div id="dpMask"></div>
-<script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('/stage-sw.js').catch(()=>{});</script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:')(location.pathname!=='/preview-app'&&navigator.serviceWorker.register('/stage-sw.js').catch(()=>{}));</script>
 </body></html>
