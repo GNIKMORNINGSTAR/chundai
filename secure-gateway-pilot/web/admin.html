@@ -1,0 +1,8 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="/style.css"><title>春岱 · 管理后台</title></head><body><header><span>VANDA COFFEE LAB</span><h1>管理员后台</h1><p>独立管理员权限 · 仅虚拟账</p></header><main>
+<section class="card" id="login"><h2>管理员登录</h2><form id="loginForm" autocomplete="off"><label>管理员口令<input type="password" id="password" minlength="16" maxlength="512" autocomplete="off" required></label><button>登录后台</button></form></section>
+<p class="notice" role="status" id="status">未登录</p><div id="panel" hidden>
+<section class="card"><div class="bar"><h2>云端概览</h2><button id="refresh">刷新</button><button id="backup">下载密文</button><button id="logout" class="secondary">退出并锁定</button></div><div id="metrics" class="grid"></div></section>
+<section class="card"><h2>设备管理</h2><form id="issue" class="bar"><label>设备名称<input id="label" required maxlength="60" placeholder="例如 收银台 iPad"></label><label>有效期（天）<input id="days" type="number" min="1" max="365" value="90" required></label><button>生成独立门店授权</button></form><div id="codeBox" hidden class="notice"><strong>一次性显示。仅交给这台营业设备。</strong><p>设备编号：<code id="deviceId"></code></p><p>设备口令：<code id="deviceCode"></code></p><button id="hideCode" class="secondary">清除显示</button></div><div id="devices" class="grid"></div></section>
+<section class="card"><h2>虚拟商品和库存</h2><p>修改价格及调整库存需要管理员身份，变更记录理由。</p><div id="products" class="grid"></div></section>
+<section class="card"><h2>销售明细</h2><div id="orders"></div></section><section class="card"><h2>最近审计记录</h2><div id="audit"></div></section>
+</div></main><script type="module" src="/admin/app.mjs"></script></body></html>
