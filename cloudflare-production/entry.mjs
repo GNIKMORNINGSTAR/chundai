@@ -1,7 +1,8 @@
 export async function handle(r,env){
  const u=new URL(r.url),method=r.method,ok=!!(env.DB&&typeof env.APP_PASSWORD==='string'&&env.APP_PASSWORD.length>=16),secured={'content-type':'text/html; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff','referrer-policy':'no-referrer','content-security-policy':"default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; font-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"};
  const page=(s,status=200)=>new Response(s,{status,headers:secured}),redir=path=>new Response(null,{status:303,headers:{location:path,'cache-control':'no-store'}});
- if(u.pathname==='/api/status'&&method==='GET')return json({mode:'production-v16',configured:ok,version:16});
+ if(u.pathname==='/api/status'&&method==='GET')return json({mode:'offline-pilot-v17',configured:ok,version:17});
+ if(u.pathname==='/offline-sw.js'&&method==='GET')return new Response(OFFLINE_SW,{headers:{'content-type':'application/javascript;charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff','service-worker-allowed':'/'}});
  if(!ok)return u.pathname.startsWith('/api/')?json({error:'正式环境尚未配置'},503):page('<meta charset=utf-8><h2>春岱正式站准备中</h2><p>数据库和登录密钥尚未完成配置，请继续使用旧站。</p>',503);
  if(method!=='GET'&&r.headers.get('origin')!==u.origin)return json({error:'invalid origin'},403);
  if(u.pathname==='/login'&&method==='GET')return page(LOGIN);
@@ -18,6 +19,7 @@ export async function handle(r,env){
   // Empty production databases cannot receive ordinary operations or demo seeds.
   const initial=await readDoc(env.DB);
   if(u.pathname==='/'&&method==='GET')return initial.rev===0?page(SETUP):page(HTML);
+  if(u.pathname==='/offline-shell'&&method==='GET')return initial.rev===0?json({error:'正式账尚未初始化'},409):new Response(HTML,{headers:{...secured,'x-chundai-offline-shell':'1'}});
   if(u.pathname==='/api/stage/state'&&method==='GET')return initial.rev>0?json(initial):json({error:'正式账尚未初始化'},409);
   if((u.pathname==='/api/import/check'||u.pathname==='/api/import/confirm')&&method==='POST'){
     if(initial.rev!==0||Object.keys(initial.wire).length)return json({error:'正式账已初始化，禁止覆盖'},409);
