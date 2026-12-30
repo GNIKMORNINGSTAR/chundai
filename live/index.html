@@ -781,46 +781,51 @@ body{background:var(--paper);background-image:none;font-size:14px;line-height:1.
 @media(max-width:350px){.settings-hub-grid{grid-template-columns:1fr}.settings-hub-card{min-height:60px;align-items:center}}
 </style>
 <style>
-/* Display preference is device-local; keep interactive targets usable. */
-body[data-display-density="compact"] .wrap{padding-inline:12px}
-body[data-display-density="compact"] .view-head{margin-bottom:9px;gap:6px}
-body[data-display-density="compact"] .view-head h2{font-size:clamp(18px,4.5vw,21px)}
-body[data-display-density="compact"] :is(.panel,.receipt){padding:12px;border-radius:12px}
-body[data-display-density="compact"] .panel-head h3{font-size:14px}
-body[data-display-density="compact"] :is(.dashboard-grid,.sell-grid,.skus,.cart-list){gap:8px}
-body[data-display-density="compact"] .sku{min-height:64px;padding:8px}
-body[data-display-density="compact"] .sku .n{font-size:13px}
-body[data-display-density="compact"] .sku .p{font-size:13px}
-body[data-display-density="compact"] .cart-row{padding:8px}
-body[data-display-density="compact"] .gear-card{gap:6px;padding:9px 4px}
-body[data-display-density="compact"] .tbl th,body[data-display-density="compact"] .tbl td{padding:5px;font-size:12px}
-body[data-display-density="compact"] .r-main{font-size:clamp(28px,7vw,35px)}
-body[data-display-density="compact"] .r-lines>div{padding:7px}
-body[data-display-density="compact"] .r-lines dd{font-size:17px}
-body[data-display-density="compact"] .trend svg{height:120px;max-height:120px}
-body[data-display-density="compact"] .settings-hub-card{min-height:66px;padding:9px}
-body[data-display-density="comfortable"] :is(.panel,.receipt){padding:20px}
-body[data-display-density="comfortable"] .view-head h2{font-size:24px}
-body[data-display-density="comfortable"] .panel-head h3{font-size:17px}
-body[data-display-density="comfortable"] :is(.dashboard-grid,.skus,.cart-list){gap:12px}
-body[data-display-density="comfortable"] .sku{min-height:89px;padding:12px;font-size:15px}
-body[data-display-density="comfortable"] .tbl td,body[data-display-density="comfortable"] .tbl th{padding:10px 7px;font-size:14px}
-body[data-display-density="comfortable"] .cart-row{padding:12px}
-body[data-display-density="comfortable"] .r-main{font-size:43px}
-body[data-display-density="comfortable"] .r-lines dd{font-size:21px}
+/* Continuous content density; layout reflows rather than visually scaling controls. */
+body[data-display-density]{--density-ratio:1;--density-panel:16px;--density-gap:10px;font-size:clamp(13px,calc(15px * var(--density-ratio)),18px)}
+body[data-display-density] .wrap{padding-inline:clamp(7px,calc(16px * var(--density-ratio)),22px)}
+body[data-display-density] .view-head{margin-bottom:clamp(6px,calc(13px * var(--density-ratio)),16px);gap:clamp(5px,calc(10px * var(--density-ratio)),12px)}
+body[data-display-density] .view-head h2{font-size:clamp(17px,calc(22px * var(--density-ratio)),27px)}
+body[data-display-density] :is(.panel,.receipt){padding:clamp(8px,calc(16px * var(--density-ratio)),21px)}
+body[data-display-density] .panel-head h3{font-size:clamp(13px,calc(16px * var(--density-ratio)),20px)}
+body[data-display-density] :is(.dashboard-grid,.sell-grid,.skus,.cart-list){gap:clamp(5px,calc(10px * var(--density-ratio)),13px)}
+body[data-display-density] .sku{min-height:clamp(58px,calc(72px * var(--density-ratio)),90px);padding:clamp(6px,calc(10px * var(--density-ratio)),13px)}
+body[data-display-density] .sku :is(.n,.p){font-size:clamp(12px,calc(14px * var(--density-ratio)),17px)}
+body[data-display-density] .cart-row{padding:clamp(6px,calc(10px * var(--density-ratio)),13px)}
+body[data-display-density] .tbl :is(th,td){padding:clamp(4px,calc(7px * var(--density-ratio)),10px);font-size:clamp(12px,calc(13px * var(--density-ratio)),16px)}
+body[data-display-density] .r-main{font-size:clamp(26px,calc(37px * var(--density-ratio)),45px)}
+body[data-display-density] .r-lines>div{padding:clamp(5px,calc(9px * var(--density-ratio)),12px)}
+body[data-display-density] .r-lines dd{font-size:clamp(15px,calc(20px * var(--density-ratio)),24px)}
+body[data-display-density] .trend svg{height:clamp(110px,calc(150px * var(--density-ratio)),180px);max-height:180px}
+body[data-display-density] .settings-hub-card{min-height:clamp(64px,calc(76px * var(--density-ratio)),94px);padding:clamp(7px,calc(11px * var(--density-ratio)),14px)}
+/* Coffee inventory: scale both grid footprint and internal padding; never truncate inventory values. */
+body[data-display-density] #beanGrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,calc(166px * var(--density-ratio))),1fr));gap:clamp(5px,calc(8px * var(--density-ratio)),11px);align-items:stretch;margin-top:clamp(5px,calc(10px * var(--density-ratio)),12px)!important}
+body[data-display-density] #beanGrid .bean{padding:clamp(5px,calc(9px * var(--density-ratio)),13px);min-width:0;min-height:64px;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;border-radius:clamp(7px,calc(11px * var(--density-ratio)),14px)}
+body[data-display-density] #beanGrid .bean .bh{align-items:flex-start;gap:clamp(4px,calc(7px * var(--density-ratio)),9px)}
+body[data-display-density] #beanGrid .bean h4{font-size:clamp(12px,calc(14px * var(--density-ratio)),18px);line-height:1.25;overflow-wrap:anywhere;letter-spacing:0}
+body[data-display-density] #beanGrid .bean .bno{font-size:clamp(10px,calc(12px * var(--density-ratio)),15px);padding:1px clamp(3px,calc(5px * var(--density-ratio)),7px);line-height:1.4;letter-spacing:0;border-radius:5px}
+body[data-display-density] #beanGrid .bean>.mini{font-size:clamp(10px,calc(11px * var(--density-ratio)),13px);line-height:1.25;margin:3px 0!important;overflow-wrap:anywhere}
+body[data-display-density] #beanGrid .bean .lv{margin-top:clamp(4px,calc(6px * var(--density-ratio)),8px);padding-top:clamp(4px,calc(6px * var(--density-ratio)),8px);gap:3px;grid-template-columns:repeat(3,minmax(0,1fr))}
+body[data-display-density] #beanGrid .bean .lv dt{font-size:clamp(10px,calc(11px * var(--density-ratio)),13px);line-height:1.2}
+body[data-display-density] #beanGrid .bean .lv dd{font-size:clamp(12px,calc(15px * var(--density-ratio)),18px);line-height:1.15;margin-top:2px;overflow-wrap:anywhere}
+body[data-display-density] #beanGrid .bean .lv dd small{display:inline-block;font-size:clamp(9px,calc(10px * var(--density-ratio)),12px);margin:0 0 0 1px}
+body[data-display-density] #beanGrid .empty{grid-column:1/-1}
 @media(max-width:760px){
- body[data-display-density="compact"] #view-sell .sku{min-height:64px}
- body[data-display-density="compact"] .inventory-head{padding:9px}
- body[data-display-density="compact"] #view-dash .dashboard-grid{gap:8px}
- body[data-display-density="comfortable"] :is(.panel,.receipt){padding:16px}
- body[data-display-density="comfortable"] .r-main{font-size:36px}
- body[data-display-density="comfortable"] .r-lines dd{font-size:19px}
+ body[data-display-density] #view-sell .sku{min-height:clamp(58px,calc(72px * var(--density-ratio)),90px)}
+ body[data-display-density] .inventory-head{padding:clamp(7px,calc(12px * var(--density-ratio)),15px)}
  body[data-display-density] #mobileCheckoutSubmit,body[data-display-density] #submitOrder{min-height:46px}
  body[data-display-density] #view-sell .cart-controls button{min-width:38px;min-height:38px}
 }
-.density-options{display:grid;gap:8px;margin:16px 0}.density-option{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:12px;min-height:60px;cursor:pointer}.density-option[aria-pressed=true]{background:#ececf8;border-color:#888ac8;color:#323487}.density-option span{min-width:0}.density-option small{display:block;color:var(--muted);margin-top:3px}.density-option b{font-size:14px}.density-preview{color:var(--muted);font-size:12px;line-height:1.6}
+.density-preview{color:var(--muted);font-size:13px;line-height:1.6}
+.density-slider-row{margin:14px 0 8px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.density-slider-row output{font-size:28px;font-weight:750;color:#324a96;font-variant-numeric:tabular-nums}
+#densitySlider{display:block;width:100%;height:44px;accent-color:#334b97;cursor:pointer;touch-action:pan-y}
+.density-presets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:10px 0 18px}
+.density-presets button{min-height:44px;padding:6px 3px;font-size:13px}
+.density-presets button[aria-pressed="true"]{background:#eaf0ff;border-color:#8297cc;color:#2c4695}
+.density-hint{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin:0 0 8px}
 </style></head>
-<body><div id="prodLock" style="position:fixed;inset:0;z-index:10000;background:#f4f4fa;display:grid;place-items:center;padding:16px;overflow:auto"><section style="width:min(100%,440px);padding:24px;background:white;border-radius:18px;box-shadow:0 8px 32px #23244918"><h2 style="font-size:22px;color:#323487;margin-bottom:9px">春岱 · 门店经营</h2><p class="sig">请使用门店同步码登录。各设备共用营业账。</p><form id="unifiedLogin" autocomplete="on"><div class="field" style="margin-top:12px"><label for="testCode">门店同步码</label><input id="testCode" name="password" type="password" autocomplete="current-password" placeholder="请输入门店同步码"></div><div style="display:none"><input id="testToken" type="password"><input id="testPass" type="password"><input id="testInit" type="checkbox"><input id="testRemember" type="checkbox" checked></div></form><p id="prodLockText" role="status" style="font-size:13px;color:#99472b;margin-bottom:10px">请输入同步码登录。</p><button class="btn btn-primary btn-wide" id="testUnlock" type="button">登录</button><button class="btn btn-sm" id="prodPendingExport" style="margin-top:10px">导出本机待传记录</button></section></div><div id="previewPanel" style="display:none;padding:12px 16px;background:#ececf8;border-bottom:1px solid #cacbe2;color:#40438a"><b>本机数据预览（不联网、不入库）</b><div id="previewInfo" style="margin:6px 0;font-size:12px">请选择旧站导出的完整 JSON 备份。预览内的操作不保存，关闭或刷新即清除。</div><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><button type="button" class="btn btn-primary btn-sm" id="previewChoose">导入数据</button><input id="previewFile" type="file" accept=".json,application/json" hidden><span id="previewFileName" aria-live="polite" style="font-size:12px;overflow-wrap:anywhere">尚未选择文件</span></div></div><header class="topbar">
+<body><div id="prodLock" style="position:fixed;inset:0;z-index:10000;background:#f4f4fa;display:grid;place-items:center;padding:16px;overflow:auto"><section style="width:min(100%,440px);padding:24px;background:white;border-radius:18px;box-shadow:0 8px 32px #23244918"><h2 style="font-size:22px;color:#323487;margin-bottom:9px">春岱 · 门店经营</h2><p class="sig">请使用门店同步码登录。各设备共用营业账。</p><form id="unifiedLogin" autocomplete="on"><div class="field" style="margin-top:12px"><label for="testCode">门店同步码</label><input id="testCode" name="password" type="password" autocomplete="current-password" placeholder="请输入门店同步码"></div><div style="display:none"><input id="testToken" type="password"><input id="testPass" type="password"><input id="testInit" type="checkbox"></div><label style="display:flex;align-items:center;gap:8px;margin:12px 0;color:var(--ink);font-size:13px"><input type="checkbox" id="testRemember" checked style="width:18px;height:18px">记住此设备（仅可信设备）</label><p style="font-size:11px;color:var(--muted);line-height:1.5">刷新后自动恢复登录。共用或公共电脑请取消勾选。</p></form><p id="prodLockText" role="status" style="font-size:13px;color:#99472b;margin-bottom:10px">请输入同步码登录。</p><button class="btn btn-primary btn-wide" id="testUnlock" type="button">登录</button><button class="btn btn-sm" id="prodPendingExport" style="margin-top:10px">导出本机待传记录</button></section></div><div id="previewPanel" style="display:none;padding:12px 16px;background:#ececf8;border-bottom:1px solid #cacbe2;color:#40438a"><b>本机数据预览（不联网、不入库）</b><div id="previewInfo" style="margin:6px 0;font-size:12px">请选择旧站导出的完整 JSON 备份。预览内的操作不保存，关闭或刷新即清除。</div><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><button type="button" class="btn btn-primary btn-sm" id="previewChoose">导入数据</button><input id="previewFile" type="file" accept=".json,application/json" hidden><span id="previewFileName" aria-live="polite" style="font-size:12px;overflow-wrap:anywhere">尚未选择文件</span></div></div><header class="topbar">
   <div class="bar-top">
     <div class="brand">
       <span class="brand-logo" role="img" aria-label="春岱 · VANDA COFFEE LAB"></span>
@@ -1578,41 +1583,84 @@ function stageSave(){
  try{const local={};for(const k of ['lastBackupAt','autoBkAt','autoBkSkip','introDone'])if(state.settings?.[k]!=null)local[k]=state.settings[k];localStorage.setItem(STAGE.local,JSON.stringify(local));}catch{toast('账务已在本机保存，部分本机偏好未保存',true)}
  state.savedAt=new Date().toISOString();syncTouch()
 }
+// Non-extractable browser-origin AES-GCM key in IndexedDB, with ciphertext next to it.
+// This is a trusted-device convenience boundary, not protection from code running on that origin.
+const REMEMBER_DB='chundai_unified_live_v1_device_v1',REMEMBER_STORE='remembered',REMEMBER_ID='credentials';
+const rememberText=new TextEncoder(),rememberDecoder=new TextDecoder('utf-8',{fatal:true});
+const rememberedValid=v=>v&&typeof v.token==='string'&&v.token.length>=20&&v.token.length<=512&&typeof v.password==='string'&&v.password.length>=16&&v.password.length<=512;
+function createIndexedRememberBackend(idb){
+ if(!idb)return null;
+ async function transact(mode,action){
+  const db=await new Promise((resolve,reject)=>{let request;try{request=idb.open(REMEMBER_DB,1)}catch(e){reject(e);return}
+   request.onupgradeneeded=()=>{if(!request.result.objectStoreNames.contains(REMEMBER_STORE))request.result.createObjectStore(REMEMBER_STORE)};
+   request.onsuccess=()=>resolve(request.result);request.onerror=()=>reject(request.error||Error('本机授权存储不可用'));request.onblocked=()=>reject(Error('本机授权存储被其他窗口占用'))});
+  try{return await new Promise((resolve,reject)=>{let tx,req,result;try{tx=db.transaction(REMEMBER_STORE,mode);req=action(tx.objectStore(REMEMBER_STORE))}catch(e){reject(e);return}
+    req.onsuccess=()=>{result=req.result};req.onerror=()=>reject(req.error||Error('本机授权读写失败'));tx.oncomplete=()=>resolve(result);tx.onerror=()=>reject(tx.error||Error('本机授权事务失败'));tx.onabort=()=>reject(tx.error||Error('本机授权事务已撤销'))})}
+  finally{db.close()}
+ }
+ return {get:()=>transact('readonly',s=>s.get(REMEMBER_ID)),put:r=>transact('readwrite',s=>s.put(r,REMEMBER_ID)),clear:()=>transact('readwrite',s=>s.delete(REMEMBER_ID))};
+}
+function createRememberedDeviceStore(backend,webcrypto){
+ const aad=rememberText.encode('chundai-live-remember-device-v1');
+ return {
+  available:!!backend&&!!webcrypto?.subtle,
+  async remember(value){
+   if(!backend||!webcrypto?.subtle)throw Error('当前浏览器不支持记住此设备');
+   if(!rememberedValid(value))throw Error('同步码格式错误');
+   const key=await webcrypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']),iv=webcrypto.getRandomValues(new Uint8Array(12));
+   const data=await webcrypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:aad,tagLength:128},key,rememberText.encode(JSON.stringify({token:value.token,password:value.password})));
+   await backend.put({v:1,key,iv,ciphertext:data});
+  },
+  async load(){
+   if(!backend||!webcrypto?.subtle)return null;
+   const r=await backend.get();if(!r)return null;if(r.v!==1||!r.key||r.key.extractable!==false||r.key.algorithm?.name!=='AES-GCM'||Object.prototype.toString.call(r.iv)!=='[object Uint8Array]'||r.iv.length!==12||!r.ciphertext)throw Error('设备授权资料无效');
+   const bytes=await webcrypto.subtle.decrypt({name:'AES-GCM',iv:r.iv,additionalData:aad,tagLength:128},r.key,r.ciphertext);
+   const data=JSON.parse(rememberDecoder.decode(bytes));if(!rememberedValid(data))throw Error('设备授权资料无效');return data;
+  },
+  async clear(){if(backend)await backend.clear()}
+ };
+}
+
+const RememberedDevice=createRememberedDeviceStore(createIndexedRememberBackend(typeof indexedDB==='undefined'?null:indexedDB),crypto);
+let loginBusy=false;
 let syncSession=null,reconnectCredentials=null,exportAuthorized=false;
+
 const DEVICE_KEY='chundai_unified_live_v1_encrypted_device_auth',DEVICE_CONTEXT='chundai-unified-live-device-auth-v1';
 function syncLineHtml(){const bytes=new TextEncoder().encode(JSON.stringify(STAGE.last||{})).byteLength;return 'GitHub 私有库 · 待传 '+stagePending().length+' 笔。'+(bytes>1200000?'账务已达安全容量预警，请尽早联系维护人员归档。':'')+' <button class="linkbtn" id="stageBackupBtn">导出待传记录</button>'}
 function syncRefreshLine(){const pending=stagePending().length,failed=!!STAGE.err&&!STAGE.busy,attention=STAGE.unlocked&&(failed||!STAGE.ready||pending>0);const status=(STAGE.err|| (STAGE.ready?'私有库已连接':'离线 / 未授权'))+' · 待传 '+pending;const badge=document.getElementById('stageBadge');if(badge){badge.textContent=status;badge.setAttribute('data-health',attention?'warn':STAGE.unlocked?'ok':'idle')}const dataBtn=document.getElementById('btnData');if(dataBtn){dataBtn.setAttribute('data-sync-alert',attention?'true':'false');dataBtn.setAttribute('title',status)}const el=document.getElementById('syncLine');if(el){el.innerHTML=syncLineHtml();const btn=document.getElementById('stageBackupBtn');if(btn)btn.onclick=exportPending}}
 function exportPending(){if(!STAGE.unlocked&&!exportAuthorized)return toast('请先用本机口令解锁再导出',true);dl('春岱-待传-'+TODAY+'.json',JSON.stringify({mode:'unified-live-recovery',pending:stagePending(),local:state},null,2),false)}
 function syncTouch(){clearTimeout(STAGE.tm);STAGE.tm=setTimeout(()=>stageFlush(),900);syncRefreshLine()}
 async function stageApi(){throw Error('此入口仅连接指定的 GitHub 私有仓库')}
-async function stageLogin(){pilotGate('请使用门店同步码重新解锁');syncSession=null;reconnectCredentials=null;STAGE.ready=false;exportAuthorized=false;syncRefreshLine()}
+async function stageLogin(){if(STAGE.busy||loginBusy)return toast('同步正在进行，请稍后重试',true);try{await RememberedDevice.clear()}catch{return toast('无法清除本机记忆授权，请稍后重试',true)}pilotGate('请使用门店同步码重新解锁');syncSession=null;reconnectCredentials=null;STAGE.ready=false;exportAuthorized=false;syncRefreshLine()}
 function lock(reason){pilotGate(reason);document.getElementById('prodLockText').textContent=reason;syncRefreshLine()}
 function refreshLocal(){state=stageRebuild();renderAll();syncRefreshLine()}
 function markChecked(){localStorage.setItem(OFFLINE_TRUST,JSON.stringify({enabled:true,checkedAt:Date.now()}))}
 function transient(e){return !navigator.onLine||e?.name==='TypeError'||e?.name==='AbortError'}
 function decodeUnifiedCode(s){if(typeof s!=='string'||!/^CDU2\.[A-Za-z0-9_-]+$/.test(s)||s.length>1200)throw Error('同步码格式错误');let c;try{c=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.slice(5).replace(/-/g,'+').replace(/_/g,'/')),x=>x.charCodeAt(0))))}catch{throw Error('同步码格式错误')}if(c.v!==1||typeof c.token!=='string'||c.token.length<20||c.token.length>512||typeof c.password!=='string'||c.password.length<16||c.password.length>512)throw Error('同步码格式错误');return c;}
-async function unlockTest(){
+async function unlockTest(remembered=null){
+ if(loginBusy||STAGE.unlocked)return;loginBusy=true;
  const B=document.getElementById('testUnlock'),P=document.getElementById('testPass'),T=document.getElementById('testToken'),R=document.getElementById('testRemember'),I=document.getElementById('testInit'),M=document.getElementById('prodLockText');
  let password='',token='',priorProof=false,code=document.getElementById('testCode');B.disabled=true;M.textContent='正在连接门店账务…';
  try{
-  const v=decodeUnifiedCode(code.value.trim());password=v.password;token=v.token;
+  const v=remembered||decodeUnifiedCode(code.value.trim());if(!rememberedValid(v))throw Error('同步码格式错误');password=v.password;token=v.token;
   if(password.length<16)throw Error('同步码格式错误');
-  const saved=localStorage.getItem(DEVICE_KEY);if(saved){try{const d=await GithubSync.unlockVault(password,DEVICE_CONTEXT,GithubSync.envelopeHeader(saved).salt),auth=await d.open(saved);priorProof=typeof auth.token==='string'&&auth.token.length>=20;if(priorProof)exportAuthorized=true;if(!token)token=auth.token}catch{if(!token)throw Error('本机口令不正确，请重新输入或重新登录')}}
+  const saved=localStorage.getItem(DEVICE_KEY);if(saved){try{const d=await GithubSync.unlockVault(password,DEVICE_CONTEXT,GithubSync.envelopeHeader(saved).salt),auth=await d.open(saved);priorProof=auth.token===token;if(priorProof)exportAuthorized=true}catch{if(!token)throw Error('本机口令不正确，请重新输入或重新登录')}}
   if(!token)throw Error('本设备尚未配置授权码');
   try{
+    if(!navigator.onLine)throw TypeError('设备当前离线');
     syncSession=await GithubSync.openRepository(GithubSync.githubAdapter(token),password);
     stageCache(syncSession.initial);STAGE.ready=true;exportAuthorized=true;markChecked();STAGE.err='';
-    if(R.checked){const d=await GithubSync.unlockVault(password,DEVICE_CONTEXT);localStorage.setItem(DEVICE_KEY,await d.seal({token}))}else localStorage.removeItem(DEVICE_KEY);
+    if(R.checked||remembered){const d=await GithubSync.unlockVault(password,DEVICE_CONTEXT);localStorage.setItem(DEVICE_KEY,await d.seal({token}));if(!remembered&&RememberedDevice.available){try{await RememberedDevice.remember({token,password})}catch{toast('已登录，但本机记住授权失败，下次需重新输入',true)}}}else{localStorage.removeItem(DEVICE_KEY);try{await RememberedDevice.clear()}catch{toast('旧本机记忆授权未能清除，请退出登录后再试',true)}}
     refreshLocal();if(STAGE.conflict||stageJSON(OFFLINE_CONFLICT,false)){lock('待传存在冲突，请联网核对原记录。');await stageFlush(true)}else{pilotUnlock();await stageFlush();if('serviceWorker' in navigator)demoInstall()}
   }catch(e){
-    if(priorProof&&pilotTrusted()&&transient(e)){syncSession=null;reconnectCredentials={token,password};STAGE.ready=false;STAGE.err='离线经营';refreshLocal();pilotUnlock();toast('已用本机加密授权离线解锁，联网后自动补传')}
+    if(priorProof&&pilotTrusted()&&transient(e)){syncSession=null;reconnectCredentials={token,password};STAGE.ready=false;STAGE.err='离线经营';refreshLocal();pilotUnlock();if(!remembered&&R.checked&&RememberedDevice.available){try{await RememberedDevice.remember({token,password})}catch{}}toast('已用本机加密授权离线解锁，联网后自动补传')}
     else throw e
   }
- }catch(e){STAGE.ready=false;syncSession=null;lock(e.message||'解锁失败，请检查授权码和口令')}
- finally{P.value='';T.value='';code.value='';password='';token='';I.checked=false;B.disabled=false}
+ }catch(e){STAGE.ready=false;syncSession=null;if(remembered&&[401,403,404].includes(e.status)){try{await RememberedDevice.clear()}catch{}localStorage.removeItem(OFFLINE_TRUST)}lock(e.message||'解锁失败，请检查授权码和口令')}
+ finally{P.value='';T.value='';code.value='';password='';token='';I.checked=false;B.disabled=false;loginBusy=false}
 }
 async function stageFlush(manual=false){
- if(STAGE.busy)return;if(!syncSession&&reconnectCredentials&&navigator.onLine){STAGE.busy=true;try{syncSession=await GithubSync.openRepository(GithubSync.githubAdapter(reconnectCredentials.token),reconnectCredentials.password);stageCache(syncSession.initial);reconnectCredentials=null;STAGE.ready=true;markChecked()}catch(e){STAGE.ready=false;syncSession=null;if(!transient(e)){reconnectCredentials=null;localStorage.removeItem(OFFLINE_TRUST);lock(e.message)}else{STAGE.err='离线经营 · 待传保留'}syncRefreshLine();return}finally{STAGE.busy=false}}if(!syncSession){if(manual)toast('请联网重新登录，待传已保留',true);syncRefreshLine();return}
+ if(STAGE.busy)return;if(!syncSession&&reconnectCredentials&&navigator.onLine){STAGE.busy=true;try{syncSession=await GithubSync.openRepository(GithubSync.githubAdapter(reconnectCredentials.token),reconnectCredentials.password);stageCache(syncSession.initial);reconnectCredentials=null;STAGE.ready=true;markChecked()}catch(e){STAGE.ready=false;syncSession=null;if(!transient(e)){reconnectCredentials=null;localStorage.removeItem(OFFLINE_TRUST);await forgetOnRevoked(e);lock(e.message)}else{STAGE.err='离线经营 · 待传保留'}syncRefreshLine();return}finally{STAGE.busy=false}}if(!syncSession){if(manual)toast('请联网重新登录，待传已保留',true);syncRefreshLine();return}
  if(!navigator.onLine){STAGE.ready=false;STAGE.err='离线经营';syncRefreshLine();return}
  STAGE.busy=true;syncRefreshLine();try{
   const out=await syncSession.flush(stagePending());stageCache({rev:out.rev,wire:out.wire});
@@ -1622,22 +1670,28 @@ async function stageFlush(manual=false){
   localStorage.removeItem(OFFLINE_CONFLICT);STAGE.conflict=false;STAGE.err='';
   const editing=document.activeElement&&['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName),modal=document.querySelector('.mask.on,dialog[open],.overlay');
   if(!editing&&!modal)refreshLocal();pilotUnlock();if(manual)toast('账务同步成功，云端版本 '+out.rev)
- }catch(e){STAGE.ready=false;if([401,403,404].includes(e.status)||!transient(e)){localStorage.removeItem(OFFLINE_TRUST);syncSession=null;lock(e.message||'同步失败，待传保留')}else if(pilotTrusted()){STAGE.err='网络异常 · 待传保留';pilotUnlock()}else{lock('暂时无法同步，请重新联网授权')}if(manual)toast(STAGE.err,true)}
+ }catch(e){STAGE.ready=false;if([401,403,404].includes(e.status)||!transient(e)){localStorage.removeItem(OFFLINE_TRUST);await forgetOnRevoked(e);syncSession=null;lock(e.message||'同步失败，待传保留')}else if(pilotTrusted()){STAGE.err='网络异常 · 待传保留';pilotUnlock()}else{lock('暂时无法同步，请重新联网授权')}if(manual)toast(STAGE.err,true)}
  finally{STAGE.busy=false;syncRefreshLine()}
 }
 async function demoInstall(){
  if(!('serviceWorker' in navigator))return toast('浏览器不支持离线页面缓存',true);
  const button=document.getElementById('offlineEnable');button.disabled=true;
- try{const reg=await navigator.serviceWorker.register('./sw.js',{scope:'./'});const w=reg.installing||reg.waiting||reg.active;if(!w)throw Error('未安装离线页面');if(w.state!=='activated')await Promise.race([new Promise((resolve,reject)=>{w.addEventListener('statechange',()=>{if(w.state==='activated')resolve();if(w.state==='redundant')reject(Error('安装失败'))});if(w.state==='activated')resolve()}),new Promise((_,reject)=>setTimeout(()=>reject(Error('离线准备超时')),15000))]);const cache=await caches.open('chundai-unified-live-shell-v2');const shell=await cache.match(new URL('./index.html',location.href).href);if(!shell)throw Error('页面未缓存');button.textContent='离线页面已准备';toast('离线页面已准备；断网后用记住本机授权码的口令解锁')}catch{toast('离线页面准备失败，请保持联网',true)}finally{button.disabled=false}
+ try{const reg=await navigator.serviceWorker.register('./sw.js',{scope:'./'});const w=reg.installing||reg.waiting||reg.active;if(!w)throw Error('未安装离线页面');if(w.state!=='activated')await Promise.race([new Promise((resolve,reject)=>{w.addEventListener('statechange',()=>{if(w.state==='activated')resolve();if(w.state==='redundant')reject(Error('安装失败'))});if(w.state==='activated')resolve()}),new Promise((_,reject)=>setTimeout(()=>reject(Error('离线准备超时')),15000))]);const cache=await caches.open('chundai-unified-live-shell-v3');const shell=await cache.match(new URL('./index.html',location.href).href);if(!shell)throw Error('页面未缓存');button.textContent='离线页面已准备';toast('离线页面已准备；可信设备可自动恢复本机授权')}catch{toast('离线页面准备失败，请保持联网',true)}finally{button.disabled=false}
 }
+async function restoreRememberedDevice(){
+ if(!RememberedDevice.available)return;
+ let saved;try{saved=await RememberedDevice.load()}catch{try{await RememberedDevice.clear()}catch{}return}
+ const input=document.getElementById('testCode');if(saved&&!loginBusy&&!STAGE.unlocked&&!input.value){document.getElementById('testRemember').checked=true;await unlockTest(saved)}
+}
+async function forgetOnRevoked(e){if([401,403,404].includes(e?.status)){try{await RememberedDevice.clear()}catch{}localStorage.removeItem(OFFLINE_TRUST)}}
 function syncBoot(){
  document.getElementById('unifiedLogin').addEventListener('submit',e=>{e.preventDefault();unlockTest()});
  STAGE.ready=false;STAGE.unlocked=false;exportAuthorized=false;
- document.getElementById('testUnlock').onclick=unlockTest;document.getElementById('prodPendingExport').onclick=exportPending;
+ document.getElementById('testUnlock').onclick=()=>unlockTest();document.getElementById('prodPendingExport').onclick=exportPending;
  document.getElementById('stageSync').onclick=()=>stageFlush(true);document.getElementById('offlineEnable').onclick=demoInstall;document.getElementById('stageLogin').onclick=()=>{dpOpen(false);stageLogin()};
- document.getElementById('prodLogout').onclick=()=>{if(stagePending().length)return toast('仍有待传账务，先同步或导出',true);syncSession=null;reconnectCredentials=null;localStorage.removeItem(DEVICE_KEY);localStorage.removeItem(OFFLINE_TRUST);localStorage.removeItem(STAGE.cache);localStorage.removeItem(STAGE.local);location.reload()};
+ document.getElementById('prodLogout').onclick=async()=>{if(STAGE.busy||loginBusy||stagePending().length)return toast('同步中或仍有待传账务，先完成同步再退出',true);try{await RememberedDevice.clear()}catch{return toast('无法清除本机记忆授权，请稍后重试',true)}syncSession=null;reconnectCredentials=null;exportAuthorized=false;localStorage.removeItem(DEVICE_KEY);localStorage.removeItem(OFFLINE_TRUST);localStorage.removeItem(STAGE.cache);localStorage.removeItem(STAGE.local);location.reload()};
  window.addEventListener('online',()=>stageFlush());window.addEventListener('offline',()=>{STAGE.ready=false;STAGE.err='离线经营';syncRefreshLine()});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&STAGE.unlocked)stageFlush()});
- setInterval(()=>{if(!document.hidden&&STAGE.unlocked)stageFlush()},120000);syncRefreshLine()
+ setInterval(()=>{if(!document.hidden&&STAGE.unlocked)stageFlush()},120000);syncRefreshLine();restoreRememberedDevice()
 }
 /* ===== 每日自动备份（16:45；iPad 上改成点一下导出） ===== */
 const AUTO_BK_HM='16:45';
@@ -3202,29 +3256,42 @@ function navPrefs(){let raw=stageJSON('chundai_unified_live_v1_nav_v1',[]);if(!A
 function renderNav(){const nav=$('#nav');nav.innerHTML=navPrefs().filter(x=>x.visible||x.id===navActive()).map(x=>'<button data-view="'+x.id+'" class="'+(x.id===navActive()?'on':'')+'" aria-current="'+(x.id===navActive()?'page':'false')+'">'+esc(x.label)+'</button>').join('')+'<button type="button" data-nav-settings="1">⚙ 自定义</button>'}
 /* ================= 本机显示缩放 ================= */
 const DISPLAY_DENSITY_KEY='chundai_unified_live_v1_display_density_v1';
-const DISPLAY_DENSITY_MODES=['compact','standard','comfortable'];
+const DISPLAY_DENSITY_OLD={compact:90,standard:100,comfortable:110};
+function normalizeDisplayDensity(value){
+ if(Object.prototype.hasOwnProperty.call(DISPLAY_DENSITY_OLD,value))return DISPLAY_DENSITY_OLD[value];
+ if(typeof value!=='number'&&(typeof value!=='string'||!/^\d{2,3}$/.test(value)))return null;
+ const n=Number(value);return Number.isInteger(n)&&n>=70&&n<=120?n:null;
+}
 function displayDensity(){
  let value;try{value=localStorage.getItem(DISPLAY_DENSITY_KEY)}catch{}
- return DISPLAY_DENSITY_MODES.includes(value)?value:(window.innerWidth<=760?'compact':'standard');
+ return normalizeDisplayDensity(value)??(window.innerWidth<=760?85:100);
 }
-function applyDisplayDensity(){document.body.setAttribute('data-display-density',displayDensity())}
+function applyDisplayDensity(value=displayDensity()){
+ const n=normalizeDisplayDensity(value)??displayDensity();
+ document.body.setAttribute('data-display-density',String(n));
+ document.body.style?.setProperty?.('--density-ratio',String(n/100));
+}
 function setDisplayDensity(value){
- if(!DISPLAY_DENSITY_MODES.includes(value))return false;
- try{localStorage.setItem(DISPLAY_DENSITY_KEY,value)}catch{toast('本机显示设置未能保存',true);return false}
- applyDisplayDensity();return true;
+ const n=normalizeDisplayDensity(value);if(n===null)return false;
+ try{localStorage.setItem(DISPLAY_DENSITY_KEY,String(n))}catch{toast('本机显示设置未能保存',true);return false}
+ applyDisplayDensity(n);return true;
 }
 function openDisplayDensity(){
- const modal=overlay('<div class="sheet-head"><h3>显示缩放</h3><button type="button" class="linkbtn" id="densityClose">关闭</button></div><p class="density-preview">根据手机或电脑屏幕调整内容密度。确认下单、输入框等关键操作保持易点击；不会修改任何营业账。仅此设备有效。</p><div class="density-options"><button type="button" class="density-option" data-density-choice="compact"><span><b>紧凑 · 约90%</b><small>减少卡片和表格留白，适合手机开单</small></span><strong>›</strong></button><button type="button" class="density-option" data-density-choice="standard"><span><b>标准 · 100%</b><small>保留原来的界面间距</small></span><strong>›</strong></button><button type="button" class="density-option" data-density-choice="comfortable"><span><b>舒适 · 约110%</b><small>适当放大数据与行距，便于阅读</small></span><strong>›</strong></button></div><button type="button" class="btn btn-wide" id="densityReset">恢复设备默认</button>');
- const draw=()=>{const current=displayDensity();modal.querySelectorAll('[data-density-choice]').forEach(el=>{const selected=el.getAttribute('data-density-choice')===current;el.setAttribute('aria-pressed',String(selected));el.querySelector('strong').textContent=selected?'✓':'›'})};
- modal.querySelector('#densityClose').onclick=()=>{modal.remove();openSettingsCenter()};modal.querySelector('#densityReset').onclick=()=>{try{localStorage.removeItem(DISPLAY_DENSITY_KEY);applyDisplayDensity();draw();toast('已恢复设备默认')}catch{toast('未能恢复设置',true)}};
- modal.addEventListener('click',e=>{const choice=e.target.closest('[data-density-choice]');if(choice&&setDisplayDensity(choice.getAttribute('data-density-choice')))draw()});
+ const modal=overlay('<div class="sheet-head"><h3>显示缩放</h3><button type="button" class="linkbtn" id="densityClose">关闭</button></div><p class="density-preview">拖动滑块调整内容和卡片密度，范围 70%–120%。咖啡豆库存会随屏幕宽度自动安排更多列。下单与关键操作保持易点击，设置仅保存在当前设备，不改变任何营业账。</p><div class="density-slider-row"><label for="densitySlider">内容缩放</label><output id="densityValue" for="densitySlider">100%</output></div><input id="densitySlider" type="range" min="70" max="120" step="1" value="100" aria-label="内容缩放百分比"><div class="density-hint"><span>70% · 更多内容</span><span>120% · 大字阅读</span></div><div class="density-presets"><button type="button" class="btn" data-density-choice="70">70%</button><button type="button" class="btn" data-density-choice="85">85%</button><button type="button" class="btn" data-density-choice="100">100%</button><button type="button" class="btn" data-density-choice="120">120%</button></div><button type="button" class="btn btn-wide" id="densityReset">恢复设备默认</button>');
+ const slider=modal.querySelector('#densitySlider'),output=modal.querySelector('#densityValue');
+ const draw=(n=displayDensity())=>{slider.value=String(n);slider.setAttribute('aria-valuetext',n+'%');output.textContent=n+'%';modal.querySelectorAll('[data-density-choice]').forEach(el=>el.setAttribute('aria-pressed',String(Number(el.getAttribute('data-density-choice'))===n)))};
+ slider.oninput=()=>{const n=normalizeDisplayDensity(slider.value);if(n!==null){draw(n);applyDisplayDensity(n)}};
+ slider.onchange=()=>{if(!setDisplayDensity(slider.value))applyDisplayDensity();draw()};
+ modal.querySelector('#densityClose').onclick=()=>{applyDisplayDensity();modal.remove();openSettingsCenter()};
+ modal.querySelector('#densityReset').onclick=()=>{try{localStorage.removeItem(DISPLAY_DENSITY_KEY);applyDisplayDensity();draw();toast('已恢复设备默认')}catch{toast('未能恢复设置',true)}};
+ modal.addEventListener('click',e=>{if(e.target===modal){applyDisplayDensity();return;}const choice=e.target.closest('[data-density-choice]');if(choice&&setDisplayDensity(choice.getAttribute('data-density-choice')))draw()});
  draw();
 }
 
 /* ================= 自定义中心 ================= */
 const SETTINGS_HUB_GROUPS=[
  {title:'01 · 页面与显示',items:[
-  {id:'density',title:'显示缩放',desc:'紧凑、标准、舒适三档，仅本设备',kind:'设置',run:()=>openDisplayDensity()},
+  {id:'density',title:'显示缩放',desc:'70%–120% 连续缩放，仅本设备',kind:'设置',run:()=>openDisplayDensity()},
   {id:'nav',title:'导航名称和顺序',desc:'模块名称、顺序、常驻显示，仅本设备',kind:'设置',run:()=>openNavSettings()},
   {id:'dash',title:'看板统计口径',desc:'按期间查看营业额，调整图表时间粒度',kind:'页面',run:()=>setView('dash')},
   {id:'gear-view',title:'器具分类显示',desc:'显示名称与排序，不改变核算类别',kind:'设置',run:()=>settingsHubOpen('goods','gearViewSettings')}
