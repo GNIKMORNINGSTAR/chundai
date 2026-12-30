@@ -56,5 +56,5 @@ one("document.getElementById('offlineEnable').onclick=demoInstall;","document.ge
 # Status text only appears when necessary.
 one("pilotGate('请使用门店同步码重新解锁');syncSession=null;","pilotGate('');document.getElementById('prodLockText').textContent='';syncSession=null;")
 # Keep the delayed backup feature disabled; remove confusing claims about automatic local downloads.
-s=s.replace('chundai-unified-live-shell-v3','chundai-unified-live-shell-v4')
+s=s.replace('chundai-unified-live-shell-v3','chundai-unified-live-shell-v5')
 p.write_text(s)

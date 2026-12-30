@@ -1,5 +1,5 @@
 // This worker serves only the independent virtual test under its own path.
-const CACHE='chundai-unified-live-shell-v4';
+const CACHE='chundai-unified-live-shell-v5';
 const HOME=new URL('./',self.location.href),SHELL=new URL('./index.html',self.location.href);
 self.addEventListener('install',e=>e.waitUntil((async()=>{const r=await fetch(SHELL.href,{cache:'no-store'});if(!r.ok||r.redirected)throw Error('demo shell unavailable');await (await caches.open(CACHE)).put(SHELL.href,r);await self.skipWaiting()})()));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));

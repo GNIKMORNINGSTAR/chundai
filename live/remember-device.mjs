@@ -28,9 +28,9 @@ export function createRememberedDeviceStore(backend,webcrypto){
   },
   async load(){
    if(!backend||!webcrypto?.subtle)return null;
-   const r=await backend.get();if(!r)return null;if(r.v!==1||!r.key||r.key.extractable!==false||r.key.algorithm?.name!=='AES-GCM'||Object.prototype.toString.call(r.iv)!=='[object Uint8Array]'||r.iv.length!==12||!r.ciphertext)throw Error('设备授权资料无效');
+   const r=await backend.get();if(!r)return null;try{if(r.v!==1||!r.key||r.key.extractable!==false||r.key.algorithm?.name!=='AES-GCM'||Object.prototype.toString.call(r.iv)!=='[object Uint8Array]'||r.iv.length!==12||!r.ciphertext)throw Error('设备授权资料无效');
    const bytes=await webcrypto.subtle.decrypt({name:'AES-GCM',iv:r.iv,additionalData:aad,tagLength:128},r.key,r.ciphertext);
-   const data=JSON.parse(rememberDecoder.decode(bytes));if(!rememberedValid(data))throw Error('设备授权资料无效');return data;
+   const data=JSON.parse(rememberDecoder.decode(bytes));if(!rememberedValid(data))throw Error('设备授权资料无效');return data;}catch(e){throw Object.assign(Error('设备授权资料无效'),{invalidRemembered:true,cause:e})}
   },
   async clear(){if(backend)await backend.clear()}
  };

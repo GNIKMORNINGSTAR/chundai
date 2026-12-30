@@ -7,7 +7,7 @@ const REPO='GNIKMORNINGSTAR/chundai-live-data',PATH='ledger.enc.json',BRANCH='ma
 const asObj=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 const keyRE=/^[A-Za-z0-9_-]{12,90}$/;
 function verifyDoc(doc){if(!asObj(doc)||doc.schema!==MODE||!Number.isSafeInteger(doc.rev)||doc.rev<1||!asObj(doc.wire)||!asObj(doc.receipts)||Object.keys(doc.wire).some(k=>!validKey(k))||Object.entries(doc.receipts).some(([k,v])=>!keyRE.test(k)||!asObj(v)||!/^[a-f0-9]{64}$/.test(v.hash)||!Number.isSafeInteger(v.rev)||v.rev<2||v.rev>doc.rev))throw Error('账务结构不符合试验版本，停止同步');return doc}
-const error=(status,msg)=>Object.assign(Error(msg),{status});
+const error=(status,msg,detail='')=>Object.assign(Error(msg),{status,retryable:status===408||status===425||status===429||status>=500||status===403&&/rate.limit|secondary.rate|abuse.detection|try again later/i.test(detail)});
 export function githubAdapter(token,fetcher=fetch){
  if(typeof token!=='string'||token.length<20||token.length>512)throw Error('请通过安全输入框提供此私有仓库的授权码');
  const url='https://api.github.com/repos/'+REPO;let checked=false;
@@ -15,9 +15,9 @@ export function githubAdapter(token,fetcher=fetch){
    const c=new AbortController(),tm=setTimeout(()=>c.abort(),10000);
    try{const res=await fetcher(url+path,{...opt,signal:c.signal,cache:'no-store',redirect:'error',credentials:'omit',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+token,...(opt.body?{'Content-Type':'application/json'}:{})}});let j;try{j=await res.json()}catch{j={}}return {status:res.status,ok:res.ok,j}}finally{clearTimeout(tm)}
  }
- async function check(){const r=await req('');if(!r.ok)throw error(r.status,'无法访问专属私有数据仓库');if(r.j.private!==true||String(r.j.full_name||'').toLowerCase()!==REPO.toLowerCase())throw Error('数据仓库不是指定私有仓库，已阻止');checked=true;return true}
- async function read(){if(!checked)await check();const r=await req('/contents/'+PATH+'?ref='+BRANCH);if(r.status===404)return null;if(!r.ok)throw error(r.status,'读取账务文件失败（'+r.status+'）');if(!r.j.content||r.j.encoding!=='base64'||typeof r.j.sha!=='string'||r.j.size>800000)throw Error('账务文件异常或超出读取容量');return {sha:r.j.sha,raw:base64ToText(r.j.content)}}
- async function write(raw,sha){if(!checked)await check();const data={message:sha?'Sync encrypted shop ledger operations':'Initialize encrypted shop ledger',content:textToBase64(raw),branch:BRANCH,...(sha?{sha}:{})};const r=await req('/contents/'+PATH,{method:'PUT',body:JSON.stringify(data)});if(r.status===409||(!sha&&r.status===422))return {conflict:true};if(!r.ok)throw error(r.status,'同步写入未确认（'+r.status+'），保留待传');return {conflict:false,sha:r.j.content?.sha}}
+ async function check(){const r=await req('');if(!r.ok)throw error(r.status,'无法访问专属私有数据仓库',r.j?.message);if(r.j.private!==true||String(r.j.full_name||'').toLowerCase()!==REPO.toLowerCase())throw Error('数据仓库不是指定私有仓库，已阻止');checked=true;return true}
+ async function read(){if(!checked)await check();const r=await req('/contents/'+PATH+'?ref='+BRANCH);if(r.status===404)return null;if(!r.ok)throw error(r.status,'读取账务文件失败（'+r.status+'）',r.j?.message);if(!r.j.content||r.j.encoding!=='base64'||typeof r.j.sha!=='string'||r.j.size>800000)throw Error('账务文件异常或超出读取容量');return {sha:r.j.sha,raw:base64ToText(r.j.content)}}
+ async function write(raw,sha){if(!checked)await check();const data={message:sha?'Sync encrypted shop ledger operations':'Initialize encrypted shop ledger',content:textToBase64(raw),branch:BRANCH,...(sha?{sha}:{})};const r=await req('/contents/'+PATH,{method:'PUT',body:JSON.stringify(data)});if(r.status===409||(!sha&&r.status===422))return {conflict:true};if(!r.ok)throw error(r.status,'同步写入未确认（'+r.status+'），保留待传',r.j?.message);return {conflict:false,sha:r.j.content?.sha}}
  return {check,read,write}
 }
 export async function openRepository(adapter,password,{initialWire=null,allowSyntheticInit=false}={}){
@@ -55,7 +55,7 @@ export async function openRepository(adapter,password,{initialWire=null,allowSyn
    const after=await pull();if(accepted.some(x=>after.doc.receipts[x.id]?.hash!==x.hash))throw Error('远端回读未确认，待传保留');
    return {rev:after.doc.rev,wire:after.doc.wire,ack:accepted.map(x=>x.id),conflict}
   }
-  throw Error('其他设备正在写入，请稍后自动重试；待传保留')
+  throw Object.assign(Error('其他设备正在写入，请稍后自动重试；待传保留'),{retryable:true})
  }
  return {pull,flush,initial:{rev:state.rev,wire:state.wire},vault}
 }

@@ -1515,7 +1515,7 @@ const REPO='GNIKMORNINGSTAR/chundai-live-data',PATH='ledger.enc.json',BRANCH='ma
 const asObj=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 const keyRE=/^[A-Za-z0-9_-]{12,90}$/;
 function verifyDoc(doc){if(!asObj(doc)||doc.schema!==MODE||!Number.isSafeInteger(doc.rev)||doc.rev<1||!asObj(doc.wire)||!asObj(doc.receipts)||Object.keys(doc.wire).some(k=>!validKey(k))||Object.entries(doc.receipts).some(([k,v])=>!keyRE.test(k)||!asObj(v)||!/^[a-f0-9]{64}$/.test(v.hash)||!Number.isSafeInteger(v.rev)||v.rev<2||v.rev>doc.rev))throw Error('账务结构不符合试验版本，停止同步');return doc}
-const error=(status,msg)=>Object.assign(Error(msg),{status});
+const error=(status,msg,detail='')=>Object.assign(Error(msg),{status,retryable:status===408||status===425||status===429||status>=500||status===403&&/rate.limit|secondary.rate|abuse.detection|try again later/i.test(detail)});
 function githubAdapter(token,fetcher=fetch){
  if(typeof token!=='string'||token.length<20||token.length>512)throw Error('请通过安全输入框提供此私有仓库的授权码');
  const url='https://api.github.com/repos/'+REPO;let checked=false;
@@ -1523,9 +1523,9 @@ function githubAdapter(token,fetcher=fetch){
    const c=new AbortController(),tm=setTimeout(()=>c.abort(),10000);
    try{const res=await fetcher(url+path,{...opt,signal:c.signal,cache:'no-store',redirect:'error',credentials:'omit',headers:{Accept:'application/vnd.github+json',Authorization:'Bearer '+token,...(opt.body?{'Content-Type':'application/json'}:{})}});let j;try{j=await res.json()}catch{j={}}return {status:res.status,ok:res.ok,j}}finally{clearTimeout(tm)}
  }
- async function check(){const r=await req('');if(!r.ok)throw error(r.status,'无法访问专属私有数据仓库');if(r.j.private!==true||String(r.j.full_name||'').toLowerCase()!==REPO.toLowerCase())throw Error('数据仓库不是指定私有仓库，已阻止');checked=true;return true}
- async function read(){if(!checked)await check();const r=await req('/contents/'+PATH+'?ref='+BRANCH);if(r.status===404)return null;if(!r.ok)throw error(r.status,'读取账务文件失败（'+r.status+'）');if(!r.j.content||r.j.encoding!=='base64'||typeof r.j.sha!=='string'||r.j.size>800000)throw Error('账务文件异常或超出读取容量');return {sha:r.j.sha,raw:base64ToText(r.j.content)}}
- async function write(raw,sha){if(!checked)await check();const data={message:sha?'Sync encrypted shop ledger operations':'Initialize encrypted shop ledger',content:textToBase64(raw),branch:BRANCH,...(sha?{sha}:{})};const r=await req('/contents/'+PATH,{method:'PUT',body:JSON.stringify(data)});if(r.status===409||(!sha&&r.status===422))return {conflict:true};if(!r.ok)throw error(r.status,'同步写入未确认（'+r.status+'），保留待传');return {conflict:false,sha:r.j.content?.sha}}
+ async function check(){const r=await req('');if(!r.ok)throw error(r.status,'无法访问专属私有数据仓库',r.j?.message);if(r.j.private!==true||String(r.j.full_name||'').toLowerCase()!==REPO.toLowerCase())throw Error('数据仓库不是指定私有仓库，已阻止');checked=true;return true}
+ async function read(){if(!checked)await check();const r=await req('/contents/'+PATH+'?ref='+BRANCH);if(r.status===404)return null;if(!r.ok)throw error(r.status,'读取账务文件失败（'+r.status+'）',r.j?.message);if(!r.j.content||r.j.encoding!=='base64'||typeof r.j.sha!=='string'||r.j.size>800000)throw Error('账务文件异常或超出读取容量');return {sha:r.j.sha,raw:base64ToText(r.j.content)}}
+ async function write(raw,sha){if(!checked)await check();const data={message:sha?'Sync encrypted shop ledger operations':'Initialize encrypted shop ledger',content:textToBase64(raw),branch:BRANCH,...(sha?{sha}:{})};const r=await req('/contents/'+PATH,{method:'PUT',body:JSON.stringify(data)});if(r.status===409||(!sha&&r.status===422))return {conflict:true};if(!r.ok)throw error(r.status,'同步写入未确认（'+r.status+'），保留待传',r.j?.message);return {conflict:false,sha:r.j.content?.sha}}
  return {check,read,write}
 }
 async function openRepository(adapter,password,{initialWire=null,allowSyntheticInit=false}={}){
@@ -1563,7 +1563,7 @@ async function openRepository(adapter,password,{initialWire=null,allowSyntheticI
    const after=await pull();if(accepted.some(x=>after.doc.receipts[x.id]?.hash!==x.hash))throw Error('远端回读未确认，待传保留');
    return {rev:after.doc.rev,wire:after.doc.wire,ack:accepted.map(x=>x.id),conflict}
   }
-  throw Error('其他设备正在写入，请稍后自动重试；待传保留')
+  throw Object.assign(Error('其他设备正在写入，请稍后自动重试；待传保留'),{retryable:true})
  }
  return {pull,flush,initial:{rev:state.rev,wire:state.wire},vault}
 }
@@ -1619,9 +1619,9 @@ function createRememberedDeviceStore(backend,webcrypto){
   },
   async load(){
    if(!backend||!webcrypto?.subtle)return null;
-   const r=await backend.get();if(!r)return null;if(r.v!==1||!r.key||r.key.extractable!==false||r.key.algorithm?.name!=='AES-GCM'||Object.prototype.toString.call(r.iv)!=='[object Uint8Array]'||r.iv.length!==12||!r.ciphertext)throw Error('设备授权资料无效');
+   const r=await backend.get();if(!r)return null;try{if(r.v!==1||!r.key||r.key.extractable!==false||r.key.algorithm?.name!=='AES-GCM'||Object.prototype.toString.call(r.iv)!=='[object Uint8Array]'||r.iv.length!==12||!r.ciphertext)throw Error('设备授权资料无效');
    const bytes=await webcrypto.subtle.decrypt({name:'AES-GCM',iv:r.iv,additionalData:aad,tagLength:128},r.key,r.ciphertext);
-   const data=JSON.parse(rememberDecoder.decode(bytes));if(!rememberedValid(data))throw Error('设备授权资料无效');return data;
+   const data=JSON.parse(rememberDecoder.decode(bytes));if(!rememberedValid(data))throw Error('设备授权资料无效');return data;}catch(e){throw Object.assign(Error('设备授权资料无效'),{invalidRemembered:true,cause:e})}
   },
   async clear(){if(backend)await backend.clear()}
  };
@@ -1642,7 +1642,11 @@ async function stageLogin(){if(STAGE.busy||loginBusy)return toast('同步正在�
 function lock(reason){pilotGate(reason);document.getElementById('prodLockText').textContent=reason;syncRefreshLine()}
 function refreshLocal(){state=stageRebuild();renderAll();syncRefreshLine()}
 function markChecked(){localStorage.setItem(OFFLINE_TRUST,JSON.stringify({enabled:true,checkedAt:Date.now()}))}
-function transient(e){return !navigator.onLine||e?.name==='TypeError'||e?.name==='AbortError'}
+function transient(e){return !navigator.onLine||e?.name==='TypeError'||e?.name==='AbortError'||e?.retryable===true||e?.status===408||e?.status===429||e?.status>=500}
+function authorizationDenied(e){return !transient(e)&&[401,403,404].includes(e?.status)}
+function requestDurableStorage(){try{navigator.storage?.persist?.().catch(()=>{})}catch{}}
+function loginRestoring(show){const form=document.getElementById('unifiedLogin'),btn=document.getElementById('testUnlock');form.style.display=show?'none':'';btn.style.display=show?'none':'';if(show)document.getElementById('prodLockText').textContent='正在恢复本机登录…'}
+
 function decodeUnifiedCode(s){if(typeof s!=='string'||!/^CDU2\.[A-Za-z0-9_-]+$/.test(s)||s.length>1200)throw Error('同步码格式错误');let c;try{c=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s.slice(5).replace(/-/g,'+').replace(/_/g,'/')),x=>x.charCodeAt(0))))}catch{throw Error('同步码格式错误')}if(c.v!==1||typeof c.token!=='string'||c.token.length<20||c.token.length>512||typeof c.password!=='string'||c.password.length<16||c.password.length>512)throw Error('同步码格式错误');return c;}
 async function unlockTest(remembered=null){
  if(loginBusy||STAGE.unlocked)return;loginBusy=true;
@@ -1653,17 +1657,24 @@ async function unlockTest(remembered=null){
   if(password.length<16)throw Error('同步码格式错误');
   const saved=localStorage.getItem(DEVICE_KEY);if(saved){try{const d=await GithubSync.unlockVault(password,DEVICE_CONTEXT,GithubSync.envelopeHeader(saved).salt),auth=await d.open(saved);priorProof=auth.token===token;if(priorProof)exportAuthorized=true}catch{if(!token)throw Error('本机口令不正确，请重新输入或重新登录')}}
   if(!token)throw Error('本设备尚未配置授权码');
+  // Previously verified trusted browser: open the local ledger immediately.
+  // Network refresh runs independently; confirmed revocation or ledger conflict still locks.
+  if(remembered&&priorProof&&pilotTrusted()){
+    reconnectCredentials={token,password};STAGE.ready=false;STAGE.err='正在连接云端';refreshLocal();
+    if(pilotUnlock()){syncRefreshLine();await stageFlush();if('serviceWorker' in navigator&&STAGE.unlocked)demoInstall(true);return}
+    reconnectCredentials=null;
+  }
   try{
     if(!navigator.onLine)throw TypeError('设备当前离线');
     syncSession=await GithubSync.openRepository(GithubSync.githubAdapter(token),password);
     stageCache(syncSession.initial);STAGE.ready=true;exportAuthorized=true;markChecked();STAGE.err='';
-    if(R.checked||remembered){const d=await GithubSync.unlockVault(password,DEVICE_CONTEXT);localStorage.setItem(DEVICE_KEY,await d.seal({token}));if(!remembered&&RememberedDevice.available){try{await RememberedDevice.remember({token,password})}catch{toast('已登录，但本机记住授权失败，下次需重新输入',true)}}}else{localStorage.removeItem(DEVICE_KEY);try{await RememberedDevice.clear()}catch{toast('旧本机记忆授权未能清除，请退出登录后再试',true)}}
+    if(R.checked||remembered){const d=await GithubSync.unlockVault(password,DEVICE_CONTEXT);localStorage.setItem(DEVICE_KEY,await d.seal({token}));if(!remembered&&RememberedDevice.available){try{await RememberedDevice.remember({token,password});requestDurableStorage()}catch{toast('已登录，但浏览器未保存本机授权，请检查存储设置',true)}}}else{localStorage.removeItem(DEVICE_KEY);try{await RememberedDevice.clear()}catch{toast('旧本机记忆授权未能清除，请退出登录后再试',true)}}
     refreshLocal();if(STAGE.conflict||stageJSON(OFFLINE_CONFLICT,false)){lock('待传存在冲突，请联网核对原记录。');await stageFlush(true)}else{pilotUnlock();await stageFlush();if('serviceWorker' in navigator)demoInstall(true)}
   }catch(e){
     if(priorProof&&pilotTrusted()&&transient(e)){syncSession=null;reconnectCredentials={token,password};STAGE.ready=false;STAGE.err='离线经营';refreshLocal();pilotUnlock();if(!remembered&&R.checked&&RememberedDevice.available){try{await RememberedDevice.remember({token,password})}catch{}}toast('已用本机加密授权离线解锁，联网后自动补传')}
     else throw e
   }
- }catch(e){STAGE.ready=false;syncSession=null;if(remembered&&[401,403,404].includes(e.status)){try{await RememberedDevice.clear()}catch{}localStorage.removeItem(OFFLINE_TRUST)}lock(e.message||'解锁失败，请检查授权码和口令')}
+ }catch(e){STAGE.ready=false;syncSession=null;if(remembered&&transient(e))restoreRetry=true;if(remembered&&authorizationDenied(e)){try{await RememberedDevice.clear()}catch{}localStorage.removeItem(OFFLINE_TRUST)}lock(e.message||'解锁失败，请检查授权码和口令')}
  finally{P.value='';T.value='';code.value='';password='';token='';I.checked=false;B.disabled=false;loginBusy=false}
 }
 async function stageFlush(manual=false){
@@ -1677,28 +1688,40 @@ async function stageFlush(manual=false){
   localStorage.removeItem(OFFLINE_CONFLICT);STAGE.conflict=false;STAGE.err='';
   const editing=document.activeElement&&['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName),modal=document.querySelector('.mask.on,dialog[open],.overlay');
   if(!editing&&!modal)refreshLocal();pilotUnlock();if(manual)toast('账务同步成功，云端版本 '+out.rev)
- }catch(e){STAGE.ready=false;if([401,403,404].includes(e.status)||!transient(e)){localStorage.removeItem(OFFLINE_TRUST);await forgetOnRevoked(e);syncSession=null;lock(e.message||'同步失败，待传保留')}else if(pilotTrusted()){STAGE.err='网络异常 · 待传保留';pilotUnlock()}else{lock('暂时无法同步，请重新联网授权')}if(manual)toast(STAGE.err,true)}
+ }catch(e){STAGE.ready=false;if(authorizationDenied(e)||!transient(e)){localStorage.removeItem(OFFLINE_TRUST);await forgetOnRevoked(e);syncSession=null;lock(e.message||'同步失败，待传保留')}else if(pilotTrusted()){STAGE.err='网络异常 · 待传保留';pilotUnlock()}else{lock('暂时无法同步，请重新联网授权')}if(manual)toast(STAGE.err,true)}
  finally{STAGE.busy=false;syncRefreshLine()}
 }
 async function demoInstall(silent=false){
  if(!('serviceWorker' in navigator)){if(!silent)toast('浏览器不支持离线页面缓存',true);return}
  const button=document.getElementById('offlineEnable');button.disabled=true;
- try{const reg=await navigator.serviceWorker.register('./sw.js',{scope:'./'});const w=reg.installing||reg.waiting||reg.active;if(!w)throw Error('未安装离线页面');if(w.state!=='activated')await Promise.race([new Promise((resolve,reject)=>{w.addEventListener('statechange',()=>{if(w.state==='activated')resolve();if(w.state==='redundant')reject(Error('安装失败'))});if(w.state==='activated')resolve()}),new Promise((_,reject)=>setTimeout(()=>reject(Error('离线准备超时')),15000))]);const cache=await caches.open('chundai-unified-live-shell-v4');const shell=await cache.match(new URL('./index.html',location.href).href);if(!shell)throw Error('页面未缓存');button.textContent='离线页面已准备';button.hidden=true;if(!silent)toast('离线页面已准备')}catch{button.hidden=false;if(!silent)toast('离线页面准备失败，请保持联网',true)}finally{button.disabled=false}
+ try{const reg=await navigator.serviceWorker.register('./sw.js',{scope:'./'});const w=reg.installing||reg.waiting||reg.active;if(!w)throw Error('未安装离线页面');if(w.state!=='activated')await Promise.race([new Promise((resolve,reject)=>{w.addEventListener('statechange',()=>{if(w.state==='activated')resolve();if(w.state==='redundant')reject(Error('安装失败'))});if(w.state==='activated')resolve()}),new Promise((_,reject)=>setTimeout(()=>reject(Error('离线准备超时')),15000))]);const cache=await caches.open('chundai-unified-live-shell-v5');const shell=await cache.match(new URL('./index.html',location.href).href);if(!shell)throw Error('页面未缓存');button.textContent='离线页面已准备';button.hidden=true;if(!silent)toast('离线页面已准备')}catch{button.hidden=false;if(!silent)toast('离线页面准备失败，请保持联网',true)}finally{button.disabled=false}
 }
+let restoreBusy=false,restoreRetry=false;
 async function restoreRememberedDevice(){
- if(!RememberedDevice.available)return;
- let saved;try{saved=await RememberedDevice.load()}catch{try{await RememberedDevice.clear()}catch{}return}
- const input=document.getElementById('testCode');if(saved&&!loginBusy&&!STAGE.unlocked&&!input.value){document.getElementById('testRemember').checked=true;await unlockTest(saved)}
+ if(!RememberedDevice.available||restoreBusy||loginBusy||STAGE.unlocked||document.getElementById('testCode').value)return;
+ restoreBusy=true;restoreRetry=false;loginRestoring(true);
+ let saved=null;
+ try{
+   try{saved=await RememberedDevice.load()}catch(e){
+      if(e.invalidRemembered){try{await RememberedDevice.clear()}catch{}document.getElementById('prodLockText').textContent='本机授权已损坏，请重新登录'}
+      else{restoreRetry=true;document.getElementById('prodLockText').textContent='暂时无法读取本机授权，稍后自动重试';}
+      return;
+   }
+   const input=document.getElementById('testCode');
+   if(saved&&!loginBusy&&!STAGE.unlocked&&!input.value){
+     document.getElementById('testRemember').checked=true;await unlockTest(saved);
+   }else if(!saved){document.getElementById('prodLockText').textContent=''}
+ }finally{restoreBusy=false;loginRestoring(false)}
 }
-async function forgetOnRevoked(e){if([401,403,404].includes(e?.status)){try{await RememberedDevice.clear()}catch{}localStorage.removeItem(OFFLINE_TRUST)}}
+async function forgetOnRevoked(e){if(authorizationDenied(e)){try{await RememberedDevice.clear()}catch{}localStorage.removeItem(OFFLINE_TRUST)}}
 function syncBoot(){
  document.getElementById('unifiedLogin').addEventListener('submit',e=>{e.preventDefault();unlockTest()});
  STAGE.ready=false;STAGE.unlocked=false;exportAuthorized=false;
  document.getElementById('testUnlock').onclick=()=>unlockTest();document.getElementById('prodPendingExport').onclick=exportPending;
  document.getElementById('stageSync').onclick=()=>stageFlush(true);document.getElementById('offlineEnable').onclick=()=>demoInstall();document.getElementById('stageLogin').onclick=()=>{dpOpen(false);stageLogin()};
  document.getElementById('prodLogout').onclick=async()=>{if(STAGE.busy||loginBusy||stagePending().length)return toast('同步中或仍有待传账务，先完成同步再退出',true);try{await RememberedDevice.clear()}catch{return toast('无法清除本机记忆授权，请稍后重试',true)}syncSession=null;reconnectCredentials=null;exportAuthorized=false;localStorage.removeItem(DEVICE_KEY);localStorage.removeItem(OFFLINE_TRUST);localStorage.removeItem(STAGE.cache);localStorage.removeItem(STAGE.local);location.reload()};
- window.addEventListener('online',()=>stageFlush());window.addEventListener('offline',()=>{STAGE.ready=false;STAGE.err='离线经营';syncRefreshLine()});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&STAGE.unlocked)stageFlush()});
- setInterval(()=>{if(!document.hidden&&STAGE.unlocked)stageFlush()},120000);syncRefreshLine();restoreRememberedDevice()
+ window.addEventListener('online',()=>{if(STAGE.unlocked||reconnectCredentials)stageFlush();else restoreRememberedDevice()});window.addEventListener('offline',()=>{STAGE.ready=false;STAGE.err='离线经营';syncRefreshLine()});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&STAGE.unlocked)stageFlush()});
+ setInterval(()=>{if(!document.hidden){if(STAGE.unlocked)stageFlush();else if(restoreRetry&&navigator.onLine)restoreRememberedDevice()}},120000);syncRefreshLine();restoreRememberedDevice()
 }
 /* ===== 每日自动备份（16:45；iPad 上改成点一下导出） ===== */
 const AUTO_BK_HM='16:45';
