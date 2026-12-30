@@ -1,6 +1,6 @@
 // Pure GitHub isolated terminal pilot. Only virtual data. No embedded passwords.
-export const OWNER='GNIKMORNINGSTAR',ADMIN=OWNER+'/chundai-admin-pilot',TERMS=[OWNER+'/chundai-term-pilot-a',OWNER+'/chundai-term-pilot-b'];
-const SERVER='https://api.github.com',PATH='pilot/virtual-role.enc.json',BRANCH='main';
+export const OWNER='GNIKMORNINGSTAR',ADMIN=OWNER+'/chundai-admin-pilot',OPS=OWNER+'/chundai-term-pilot-a',TERMS=[OPS],UNUSED=OWNER+'/chundai-term-pilot-b';
+const SERVER='https://api.github.com',PATH='pilot/shared-role.enc.json',BRANCH='main';
 const E=new TextEncoder(),D=new TextDecoder('utf-8',{fatal:true}),plain=x=>x!==null&&typeof x==='object'&&!Array.isArray(x);
 const need=(ok,msg)=>{if(!ok)throw Error(msg)};
 export const rand=()=>crypto.getRandomValues(new Uint8Array(32));
@@ -14,14 +14,14 @@ const uuid=x=>typeof x==='string'&&/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab]
 const int=(x,min,max)=>Number.isSafeInteger(x)&&x>=min&&x<=max;
 const tokenOK=s=>typeof s==='string'&&/^github_pat_[A-Za-z0-9_]{40,450}$/.test(s);
 const eqRepo=(a,b)=>String(a).toLowerCase()===String(b).toLowerCase();
-const validRepo=r=>eqRepo(r,ADMIN)||TERMS.some(x=>eqRepo(x,r));
-function codeShape(c){need(plain(c)&&c.v===1&&['admin','staff'].includes(c.role)&&tokenOK(c.token)&&typeof c.key==='string'&&unb64(c.key).length===32,'终端码无效');if(c.role==='admin')need(c.repo===ADMIN,'管理员仓库不匹配');else need(TERMS.includes(c.repo)&&uuid(c.deviceId)&&plain(c.publicKey)&&c.publicKey.kty==='EC'&&c.publicKey.crv==='P-256'&&!c.publicKey.d,'营业设备终端码无效');return c}
-export function encodeCode(c){return 'CDT1.'+b64(E.encode(JSON.stringify(codeShape(c))))}
-export function decodeCode(s){need(typeof s==='string'&&s.startsWith('CDT1.')&&s.length<5000,'请输入有效终端码');return codeShape(JSON.parse(D.decode(unb64(s.slice(5).trim()))))}
-export function newAdminCode(token){return encodeCode({v:1,role:'admin',repo:ADMIN,key:b64(rand()),token:token.trim()})}
+const validRepo=r=>eqRepo(r,ADMIN)||eqRepo(r,OPS)||eqRepo(r,UNUSED);
+function codeShape(c){need(plain(c)&&[1,2].includes(c.v)&&['admin','staff'].includes(c.role)&&tokenOK(c.token)&&typeof c.key==='string'&&unb64(c.key).length===32,'终端码无效');if(c.role==='admin')need(c.repo===ADMIN,'管理员仓库不匹配');else need(c.v===2&&c.repo===OPS&&uuid(c.deviceId)&&plain(c.publicKey)&&c.publicKey.kty==='EC'&&c.publicKey.crv==='P-256'&&!c.publicKey.d&&plain(c.signPrivate)&&typeof c.signPrivate.d==='string','共享营业设备码无效');return c}
+export function encodeCode(c){return 'CDS2.'+b64(E.encode(JSON.stringify(codeShape(c))))}
+export function decodeCode(s){need(typeof s==='string'&&/^(CDS2|CDT1)\./.test(s)&&s.length<8000,'终端码格式无效');const c=codeShape(JSON.parse(D.decode(unb64(s.slice(5).trim()))));need(s.startsWith('CDS2.')||c.role==='admin','旧版单独营业码不能访问共享账，请管理员重新签发');return c}
+export function newAdminCode(token){return encodeCode({v:2,role:'admin',repo:ADMIN,key:b64(rand()),token:token.trim()})}
 export async function vault(key,context){
  const raw=unb64(key);need(raw.length===32,'加密密钥不正确');
- const k=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt']);const aad=E.encode('chundai-terminal-virtual-v1:'+context);
+ const k=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt']);const aad=E.encode('chundai-shared-terminal-v2:'+context);
  return {async seal(doc){const data=E.encode(JSON.stringify(doc));need(data.length<=400000,'虚拟账已到容量上限，停止写入');const iv=crypto.getRandomValues(new Uint8Array(12));const c=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:aad},k,data);return JSON.stringify({v:1,alg:'A256GCM',iv:b64(iv),ct:b64(new Uint8Array(c))})},async open(raw){const x=JSON.parse(raw);need(x.v===1&&x.alg==='A256GCM'&&typeof x.ct==='string'&&x.ct.length<600000,'密文格式错误');const iv=unb64(x.iv);need(iv.length===12,'密文格式错误');return JSON.parse(D.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv,additionalData:aad},k,unb64(x.ct))))}};
 }
 export function api(token,fetcher=fetch){
@@ -36,75 +36,72 @@ async function makePair(){const p=await crypto.subtle.generateKey({name:'ECDSA',
 async function signed(value,jwk){const k=await crypto.subtle.importKey('jwk',jwk,{name:'ECDSA',namedCurve:'P-256'},false,['sign']);return {value,signature:b64(new Uint8Array(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},k,E.encode(canonical(value))))) }}
 async function verify(s,jwk){need(plain(s)&&plain(s.value)&&typeof s.signature==='string','签名格式无效');const k=await crypto.subtle.importKey('jwk',jwk,{name:'ECDSA',namedCurve:'P-256'},false,['verify']);need(await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'},k,unb64(s.signature),E.encode(canonical(s.value))),'管理员签名核验失败');return s.value}
 const productOK=p=>plain(p)&&typeof p.id==='string'&&typeof p.name==='string'&&p.name.length<=80&&int(p.priceCents,0,1000000)&&int(p.stock,0,100000);
-const orderOK=o=>plain(o)&&Object.keys(o).every(x=>['id','createdAt','items'].includes(x))&&uuid(o.id)&&typeof o.createdAt==='string'&&o.createdAt.length<=40&&Array.isArray(o.items)&&o.items.length>0&&o.items.length<=30&&new Set(o.items.map(x=>x.productId)).size===o.items.length&&o.items.every(i=>plain(i)&&Object.keys(i).every(x=>['productId','qty','expectedPriceCents'].includes(x))&&typeof i.productId==='string'&&int(i.qty,1,100)&&int(i.expectedPriceCents,0,1000000));
-function central(d){need(d?.schema==='terminal-central-virtual-v1'&&int(d.rev,1,100000000)&&Array.isArray(d.devices)&&Array.isArray(d.receipts)&&Array.isArray(d.orders)&&Array.isArray(d.audit)&&Array.isArray(d.products)&&d.products.every(productOK)&&plain(d.signing?.privateKey)&&plain(d.signing?.publicKey),'中央试用账格式异常');return d}
-function terminal(d,id){need(d?.schema==='terminal-device-virtual-v1'&&d.deviceId===id&&Array.isArray(d.orders)&&d.orders.length<=500&&d.orders.every(orderOK)&&new Set(d.orders.map(o=>o.id)).size===d.orders.length&&plain(d.catalog)&&plain(d.ack),'营业设备账格式异常');return d}
-async function transact(store,validate,action){for(let i=0;i<7;i++){const x=await store.read();need(x,'虚拟账未初始化');const doc=validate(structuredClone(x.doc)),result=await action(doc);if(result?.noWrite)return result.value;if(await store.write(doc,x.sha))return result?.value}throw Error('云端并发冲突，保留原记录重试')}
+const draftOK=o=>plain(o)&&Object.keys(o).every(x=>['id','createdAt','items'].includes(x))&&uuid(o.id)&&typeof o.createdAt==='string'&&o.createdAt.length<=40&&Array.isArray(o.items)&&o.items.length>0&&o.items.length<=30&&new Set(o.items.map(x=>x.productId)).size===o.items.length&&o.items.every(i=>plain(i)&&Object.keys(i).every(x=>['productId','qty','expectedPriceCents'].includes(x))&&typeof i.productId==='string'&&int(i.qty,1,100)&&int(i.expectedPriceCents,0,1000000));
+const orderOK=o=>plain(o)&&uuid(o.deviceId)&&draftOK(Object.fromEntries(Object.entries(o).filter(([k])=>k!=='deviceId')))&&Object.keys(o).length===4;
+const receiptKey=o=>o.deviceId+'/'+o.id;
+function central(d){need(d?.schema==='terminal-central-shared-virtual-v2'&&int(d.rev,1,1e8)&&Array.isArray(d.devices)&&Array.isArray(d.receipts)&&Array.isArray(d.orders)&&Array.isArray(d.audit)&&Array.isArray(d.products)&&d.products.every(productOK)&&plain(d.signing?.privateKey)&&plain(d.signing?.publicKey)&&typeof d.opsKey==='string'&&unb64(d.opsKey).length===32,'管理员虚拟总账结构错误');return d}
+function ops(d){need(d?.schema==='terminal-ops-shared-virtual-v2'&&Array.isArray(d.orders)&&d.orders.length<=500&&plain(d.snapshot),'共享营业账格式异常');return d}
+async function transact(store,validate,action){for(let i=0;i<7;i++){const x=await store.read();need(x,'尚未初始化试用账');const doc=validate(structuredClone(x.doc)),result=await action(doc);if(result?.noWrite)return result.value;if(await store.write(doc,x.sha))return result?.value}throw Error('并发冲突，待传保留，请稍后重试')}
 const audit=(d,event,details)=>d.audit.push({at:new Date().toISOString(),event,details});
-const menu=d=>d.products.map(p=>({id:p.id,name:p.name,priceCents:p.priceCents,available:p.stock>0}));
-async function signedViews(d,dev){return {catalog:await signed({deviceId:dev.id,rev:d.rev,products:menu(d)},d.signing.privateKey),ack:await signed({deviceId:dev.id,rev:d.rev,active:dev.active,receipts:d.receipts.filter(x=>x.deviceId===dev.id).map(({id,status,amountCents,reason,orderHash})=>({id,status,amountCents,reason,orderHash}))},d.signing.privateKey)}}
+async function snapshot(d){return signed({rev:d.rev,products:d.products.map(p=>({id:p.id,name:p.name,priceCents:p.priceCents,stock:p.stock})),devices:d.devices.map(x=>({id:x.id,label:x.label,active:x.active,publicKey:x.signing.publicKey})),receipts:d.receipts.map(({id,deviceId,status,amountCents,reason,orderHash})=>({id,deviceId,status,amountCents,reason,orderHash})),confirmed:d.orders.map(({id,deviceId,items,amountCents,confirmedAt})=>({id,deviceId,items,amountCents,confirmedAt}))},d.signing.privateKey)}
+async function checkedView(doc,publicKey){
+ ops(doc);const snap=await verify(doc.snapshot,publicKey);need(int(snap.rev,1,1e8)&&Array.isArray(snap.products)&&snap.products.every(productOK)&&Array.isArray(snap.devices)&&Array.isArray(snap.receipts)&&Array.isArray(snap.confirmed),'签名营业快照格式异常');
+ const orders=[],seen=new Set(),receiptMap=new Map(snap.receipts.map(r=>[receiptKey(r),r]));const remaining=new Map(snap.products.map(p=>[p.id,p.stock]));
+ for(const s of doc.orders){const val=s?.value,dev=snap.devices.find(x=>x.id===val?.deviceId);need(dev,'发现未授权设备订单');const o=await verify(s,dev.publicKey);need(orderOK(o)&&!seen.has(receiptKey(o)),'订单格式错误或重复编号');seen.add(receiptKey(o));const h=await hash(o),rec=receiptMap.get(receiptKey(o));need(!rec||rec.orderHash===h,'已汇总订单内容被改动，停止共享写入');orders.push({...o,orderHash:h,label:dev.label,status:rec?.status||'waiting',reason:rec?.reason||null});
+ if(!rec&&dev.active){for(const x of o.items){if(remaining.has(x.productId))remaining.set(x.productId,remaining.get(x.productId)-x.qty)}}}
+ const missing=snap.receipts.filter(r=>!seen.has(receiptKey(r)));need(!missing.length,'共享仓库缺失已确认订单，停止同步，请核对备份');
+ const products=snap.products.map(p=>({...p,stock:Math.max(0,remaining.get(p.id)),available:remaining.get(p.id)>0}));
+ return {catalog:{rev:snap.rev,products},ack:{rev:snap.rev,receipts:snap.receipts},orders,snapshot:doc.snapshot,signedOrders:doc.orders,confirmed:snap.confirmed,devices:snap.devices};
+}
 export async function openAdmin(c,{fetcher=fetch,init=false}={}){
- c=typeof c==='string'?decodeCode(c):codeShape(c);need(c.role==='admin','需要管理员终端码');
- const gh=api(c.token,fetcher),s=await gh.store(ADMIN,c.key);let existing=await s.read();
- if(!existing){need(init,'管理员账尚未初始化，请明确初始化虚拟账');const d={schema:'terminal-central-virtual-v1',rev:1,signing:await makePair(),devices:[],orders:[],receipts:[],audit:[],products:[{id:'virtual-americano',name:'虚拟美式',priceCents:1800,stock:20},{id:'virtual-latte',name:'虚拟拿铁',priceCents:2800,stock:20},{id:'virtual-tea',name:'虚拟茶饮',priceCents:1600,stock:15}]};await s.write(d,null);existing=await s.read();need(existing,'初始化未确认')}
- central(existing.doc);
- async function read(){return central((await s.read()).doc)}
- async function safeView(){const d=await read();return {rev:d.rev,products:d.products,devices:d.devices.map(({key,...v})=>v),orders:d.orders,receipts:d.receipts,audit:d.audit,amountCents:d.orders.reduce((a,b)=>a+b.amountCents,0)}}
- async function checkStaff(repo,token){const t=api(token,fetcher);await t.access(repo);need(await t.denied(ADMIN),'营业授权码能够访问管理员仓库，禁止签发！');for(const other of TERMS.filter(x=>x!==repo))need(await t.denied(other),'营业授权码可访问其他设备，禁止签发！');return t}
- async function issue({repo,label,staffToken}){
-  need(TERMS.includes(repo)&&typeof label==='string'&&label.trim().length>0&&label.trim().length<=60,'设备信息无效');await checkStaff(repo,staffToken);await gh.access(repo);
-  const current=await read();let dev=current.devices.find(x=>x.repo===repo);
-  if(!dev){const id=crypto.randomUUID(),key=b64(rand());await transact(s,central,d=>{need(!d.devices.some(x=>x.repo===repo),'设备已并发创建，请重试');d.devices.push({id,repo,label:label.trim(),key,active:true,issuedAt:new Date().toISOString()});d.rev++;audit(d,'issue_device',{id,repo});return {value:id}});dev=(await read()).devices.find(x=>x.repo===repo)}
-  need(dev.active,'设备已停用，请先由管理员重新签发流程');
-  const latest=await read(),v=await signedViews(latest,dev),t=await gh.store(repo,dev.key);let file=await t.read();
-  if(!file){await t.write({schema:'terminal-device-virtual-v1',deviceId:dev.id,orders:[],...v},null);file=await t.read()}
-  need(file,'设备账初始化未确认');terminal(file.doc,dev.id);await verify(file.doc.catalog,latest.signing.publicKey);await verify(file.doc.ack,latest.signing.publicKey);
-  // No staff token or code is stored in the admin data; the device secret is returned only to the owner.
-  return encodeCode({v:1,role:'staff',repo,deviceId:dev.id,key:dev.key,token:staffToken,publicKey:latest.signing.publicKey})
+ c=typeof c==='string'?decodeCode(c):codeShape(c);need(c.role==='admin','需要管理员终端码');const gh=api(c.token,fetcher),adminStore=await gh.store(ADMIN,c.key);let file=await adminStore.read();
+ if(!file){need(init,'中央虚拟账尚未初始化，请明确勾选首次初始化');await gh.access(OPS);const d={schema:'terminal-central-shared-virtual-v2',rev:1,opsKey:b64(rand()),signing:await makePair(),devices:[],orders:[],receipts:[],audit:[],products:[{id:'virtual-americano',name:'虚拟美式',priceCents:1800,stock:20},{id:'virtual-latte',name:'虚拟拿铁',priceCents:2800,stock:20},{id:'virtual-tea',name:'虚拟茶饮',priceCents:1600,stock:15}]};await adminStore.write(d,null);file=await adminStore.read();need(file,'初始化未确认')}
+ const initDoc=central(file.doc),sharedStore=await gh.store(OPS,initDoc.opsKey);let shared=await sharedStore.read();
+ if(!shared){need(init,'共享虚拟营业账未初始化；请使用同一管理员码勾选初始化');need(!initDoc.orders.length&&!initDoc.receipts.length,'共享账已缺失，拒绝重新初始化');await sharedStore.write({schema:'terminal-ops-shared-virtual-v2',snapshot:await snapshot(initDoc),orders:[]},null);shared=await sharedStore.read();need(shared,'共享账初始化未确认')}
+ await checkedView(shared.doc,initDoc.signing.publicKey);
+ async function read(){return central((await adminStore.read()).doc)}
+ async function view(){const d=await read();return {rev:d.rev,products:d.products,devices:d.devices.map(({signing,...x})=>x),orders:d.orders,receipts:d.receipts,audit:d.audit,amountCents:d.orders.reduce((a,b)=>a+b.amountCents,0)}}
+ async function publish(){return transact(sharedStore,ops,async doc=>{const d=await read();await checkedView(doc,d.signing.publicKey);doc.snapshot=await snapshot(d);await checkedView(doc,d.signing.publicKey);return {value:true}})}
+ async function issue({label,staffToken}){
+  need(typeof label==='string'&&label.trim().length>0&&label.trim().length<=60,'请输入设备名称');const staff=api(staffToken,fetcher);await staff.access(OPS);need(await staff.denied(ADMIN),'营业授权可以读取管理员总账，拒绝签发');need(await staff.denied(UNUSED),'营业授权范围过大，拒绝签发');
+  let current=await read(),dev=current.devices.find(x=>x.label===label.trim());
+  if(!dev){const signing=await makePair(),id=crypto.randomUUID();await transact(adminStore,central,d=>{need(!d.devices.some(x=>x.label===label.trim()),'设备名已存在');d.devices.push({id,label:label.trim(),active:true,issuedAt:new Date().toISOString(),signing});d.rev++;audit(d,'device_issue',{id,label:label.trim()});return {value:true}});current=await read();dev=current.devices.find(x=>x.id===id)}
+  need(dev?.active,'已停用的设备不可重签发；请使用新的设备名称');await publish();return encodeCode({v:2,role:'staff',repo:OPS,deviceId:dev.id,key:current.opsKey,token:staffToken,publicKey:current.signing.publicKey,signPrivate:dev.signing.privateKey})
  }
- async function publish(repo){const before=await read(),dev=before.devices.find(x=>x.repo===repo);need(dev,'设备不存在');const t=await gh.store(repo,dev.key);
-  await transact(t,d=>terminal(d,dev.id),async d=>{const latest=await read(),updated=latest.devices.find(x=>x.id===dev.id);need(updated,'设备不存在');const v=await signedViews(latest,updated);d.catalog=v.catalog;d.ack=v.ack;return {}});
- }
- async function sync(repo){const before=await read(),dev=before.devices.find(x=>x.repo===repo);need(dev?.active,'设备不存在或已停用');const t=await gh.store(repo,dev.key);const file=await t.read();need(file,'设备账不存在');const source=terminal(file.doc,dev.id);
-  const result=await transact(s,central,async d=>{
-   const cur=d.devices.find(x=>x.id===dev.id);need(cur?.active,'设备已停用，不接收新增流水');let accepted=0,rejected=0,changed=false;const alerts=[];
-   const previous=d.receipts.filter(x=>x.deviceId===dev.id),sourceIds=new Set(source.orders.map(o=>o.id));
-   for(const x of previous)if(!sourceIds.has(x.id))alerts.push('设备源记录已移除：'+x.id);
-   for(const o of source.orders){const orderHash=await hash(o),prior=d.receipts.find(x=>x.deviceId===dev.id&&x.id===o.id);
-    if(prior){if(prior.orderHash!==orderHash)alerts.push('设备源记录被修改：'+o.id);continue}
-    const items=[];let reason='';for(const x of o.items){const p=d.products.find(p=>p.id===x.productId);if(!p){reason='商品不存在';break}if(p.priceCents!==x.expectedPriceCents){reason='管理员价格不同';break}if(p.stock<x.qty){reason='中央库存不足';break}items.push({productId:p.id,name:p.name,qty:x.qty,priceCents:p.priceCents})}
-    if(reason){d.receipts.push({deviceId:dev.id,id:o.id,orderHash,status:'review',reason,amountCents:null});audit(d,'order_review',{deviceId:dev.id,id:o.id,reason});rejected++;changed=true;continue}
-    const amountCents=items.reduce((sum,x)=>sum+x.qty*x.priceCents,0);for(const x of items)d.products.find(p=>p.id===x.productId).stock-=x.qty;
-    d.orders.push({deviceId:dev.id,id:o.id,confirmedAt:new Date().toISOString(),items,amountCents,orderHash});d.receipts.push({deviceId:dev.id,id:o.id,orderHash,status:'confirmed',amountCents,reason:null});audit(d,'confirm_sale',{deviceId:dev.id,id:o.id,amountCents});accepted++;changed=true;
+ async function sync(){
+  const d0=await read(),x=await sharedStore.read();need(x,'共享营业账丢失');const sharedView=await checkedView(x.doc,d0.signing.publicKey);
+  const result=await transact(adminStore,central,async d=>{
+   const alerts=[];let accepted=0,rejected=0,changed=false;
+   for(const r of d.receipts)if(!sharedView.orders.some(o=>receiptKey(o)===receiptKey(r)))alerts.push('共享记录已缺失：'+r.id);
+   for(const s of x.doc.orders){const raw=s.value,dev=d.devices.find(x=>x.id===raw.deviceId);need(dev,'未知设备订单');const o=await verify(s,dev.signing.publicKey);need(orderOK(o),'订单格式异常');const h=await hash(o),prior=d.receipts.find(r=>receiptKey(r)===receiptKey(o));
+    if(prior){if(prior.orderHash!==h)alerts.push('历史订单被修改：'+o.id);continue}
+    let reason=dev.active?'':'设备已停用，待人工复核',items=[];if(!reason)for(const line of o.items){const p=d.products.find(p=>p.id===line.productId);if(!p||p.priceCents!==line.expectedPriceCents){reason='商品或价格变化';break}if(p.stock<line.qty){reason='中央库存不足';break}items.push({productId:p.id,name:p.name,qty:line.qty,priceCents:p.priceCents})}
+    if(reason){d.receipts.push({id:o.id,deviceId:o.deviceId,orderHash:h,status:'review',amountCents:null,reason});audit(d,'review_order',{id:o.id,deviceId:o.deviceId,reason});rejected++;changed=true;continue}
+    const amountCents=items.reduce((a,b)=>a+b.qty*b.priceCents,0);for(const i of items)d.products.find(x=>x.id===i.productId).stock-=i.qty;
+    d.orders.push({id:o.id,deviceId:o.deviceId,items,amountCents,orderHash:h,confirmedAt:new Date().toISOString()});d.receipts.push({id:o.id,deviceId:o.deviceId,orderHash:h,status:'confirmed',amountCents,reason:null});audit(d,'confirm_order',{id:o.id,deviceId:o.deviceId,amountCents});accepted++;changed=true
    }
-   if(!changed)return {noWrite:true,value:{accepted,rejected,alerts}};
-   d.rev++;return {value:{accepted,rejected,alerts}}
+   if(alerts.length)throw Error('中央已有的历史记录发生缺失或变更，请先核对；中央账不覆盖');
+   if(!changed)return {noWrite:true,value:{accepted,rejected,alerts}};d.rev++;return {value:{accepted,rejected,alerts}}
   });
-  // Re-read central ledger before emitting authenticated device receipts. If publishing fails, prior central records persist.
-  await publish(repo);return result;
+  await publish();return result
  }
- async function revoke(repo){await transact(s,central,d=>{const dev=d.devices.find(x=>x.repo===repo);need(dev,'设备不存在');if(!dev.active)return {noWrite:true,value:true};dev.active=false;d.rev++;audit(d,'block_device',{id:dev.id,repo});return {value:true}});await publish(repo)}
- async function adjust({id,name,priceCents,delta,reason}){need(typeof name==='string'&&name.trim().length>0&&name.trim().length<=80&&int(priceCents,0,1000000)&&int(delta,-10000,10000)&&typeof reason==='string'&&reason.trim().length>0&&reason.length<=120,'商品设置不正确');return transact(s,central,d=>{const p=d.products.find(x=>x.id===id);need(p&&int(p.stock+delta,0,100000),'库存调整不合法');const from=structuredClone(p);p.name=name.trim();p.priceCents=priceCents;p.stock+=delta;audit(d,'adjust_product',{from,to:structuredClone(p),reason:reason.trim()});d.rev++;return {value:true}})}
- return {view:safeView,issue,sync,publish,revoke,adjust,backup:async()=>{const r=await s.read();central(r.doc);return r.raw}};
+ async function revoke(id){await transact(adminStore,central,d=>{const dev=d.devices.find(x=>x.id===id);need(dev,'设备不存在');if(!dev.active)return {noWrite:true,value:true};dev.active=false;d.rev++;audit(d,'device_block',{id});return {value:true}});await publish()}
+ async function adjust({id,name,priceCents,delta,reason}){need(typeof name==='string'&&name.trim().length>0&&name.trim().length<=80&&int(priceCents,0,1000000)&&int(delta,-10000,10000)&&typeof reason==='string'&&reason.trim().length>0&&reason.length<=120,'商品设置不正确');await transact(adminStore,central,d=>{const p=d.products.find(p=>p.id===id);need(p&&int(p.stock+delta,0,100000),'库存调整不合法');const before=structuredClone(p);p.name=name.trim();p.priceCents=priceCents;p.stock+=delta;d.rev++;audit(d,'adjust_product',{before,to:structuredClone(p),reason:reason.trim()});return {value:true}});await publish()}
+ return {view,issue,sync,publish,revoke,adjust,backup:async()=>{const r=await adminStore.read();central(r.doc);return r.raw},sharedView:async()=>checkedView((await sharedStore.read()).doc,(await read()).signing.publicKey)};
 }
+export async function verifyCached(c,view){c=typeof c==='string'?decodeCode(c):codeShape(c);need(c.role==='staff','营业码错误');const v=await checkedView({schema:'terminal-ops-shared-virtual-v2',snapshot:view.snapshot,orders:view.signedOrders},c.publicKey);need(v.devices.find(d=>d.id===c.deviceId)?.active,'设备被停用');return {...v,ack:{...v.ack,active:true}}}
+export async function statusFor(o,view){return view.orders.find(x=>receiptKey(x)===receiptKey(o)&&x.orderHash===o.orderHash)?.status||'waiting'}
 export async function openStaff(c,{fetcher=fetch}={}){
- c=typeof c==='string'?decodeCode(c):codeShape(c);need(c.role==='staff','需要营业终端码');
- const gh=api(c.token,fetcher);need(await gh.denied(ADMIN),'该营业授权范围过大，拒绝打开');for(const repo of TERMS.filter(x=>x!==c.repo))need(await gh.denied(repo),'该营业授权范围过大，拒绝打开');const s=await gh.store(c.repo,c.key);
- async function check(d){terminal(d,c.deviceId);const catalog=await verify(d.catalog,c.publicKey),ack=await verify(d.ack,c.publicKey);need(catalog.deviceId===c.deviceId&&ack.deviceId===c.deviceId&&catalog.rev===ack.rev&&Array.isArray(catalog.products)&&Array.isArray(ack.receipts),'签名与设备不匹配');return {catalog,ack,orders:d.orders,signedCatalog:d.catalog,signedAck:d.ack}}
- async function read(){const r=await s.read();need(r,'设备未初始化');return check(r.doc)}
- const initial=await read();need(initial.ack.active===true,'设备已被管理员停用');
- async function put(o){need(orderOK(o),'订单格式无效');const orderHash=await hash(o);
-  await transact(s,d=>terminal(d,c.deviceId),async d=>{const x=await check(d);need(x.ack.active===true,'设备已被停用');const prior=d.orders.find(x=>x.id===o.id);
-   if(prior){need(await hash(prior)===orderHash,'订单编号内容冲突');return {noWrite:true,value:true}}
-   for(const x of o.items){const p=d.catalog.value.products.find(p=>p.id===x.productId);need(p&&p.available&&p.priceCents===x.expectedPriceCents,'菜单已改变，请保留待传由管理员核对')}
-   d.orders.push(o);return {value:true}
+ c=typeof c==='string'?decodeCode(c):codeShape(c);need(c.role==='staff','需要普通营业终端码');const gh=api(c.token,fetcher);need(await gh.denied(ADMIN),'营业码授权范围过大，拒绝访问');need(await gh.denied(UNUSED),'营业码授权范围过大，拒绝访问');const store=await gh.store(OPS,c.key);
+ async function checked(doc){const v=await checkedView(doc,c.publicKey),dev=v.devices.find(d=>d.id===c.deviceId);need(dev?.active,'设备被管理员停用');need(dev.publicKey.x===c.signPrivate.x&&dev.publicKey.y===c.signPrivate.y,'签名密钥与设备不符');return {...v,ack:{...v.ack,active:true}}}
+ async function read(){const r=await store.read();need(r,'共享营业账未初始化');return checked(r.doc)}
+ const initial=await read();
+ async function put(draft){need(draftOK(draft),'订单格式异常');const o={...draft,deviceId:c.deviceId},h=await hash(o),sign=await signed(o,c.signPrivate);
+  await transact(store,ops,async doc=>{const v=await checked(doc),same=v.orders.find(x=>receiptKey(x)===receiptKey(o));if(same){need(same.orderHash===h,'订单编号内容冲突');return {noWrite:true,value:true}}
+   for(const i of o.items){const p=v.catalog.products.find(p=>p.id===i.productId);need(p&&p.stock>=i.qty,'共享库库存不足或商品不存在');need(p.priceCents===i.expectedPriceCents,'管理员已更新菜单价格，请核对待传')}
+   doc.orders.push(sign);return {value:true}
   });
-  const after=await read(),prior=after.orders.find(x=>x.id===o.id);need(prior&&await hash(prior)===orderHash,'设备账写入未确认');return after
+  const after=await read();need(after.orders.some(x=>receiptKey(x)===receiptKey(o)&&x.orderHash===h),'共享仓库回执未确认');return after
  }
- async function verifiedStatus(o,view){return statusFor(o,view)}
- return {read,put,initial,verifiedStatus,deviceId:c.deviceId,key:c.key};
+ return {read,put,initial,deviceId:c.deviceId,key:c.key}
 }
-
-export async function verifyCached(c,view){c=typeof c==='string'?decodeCode(c):codeShape(c);need(c.role==='staff','需要营业码');const catalog=await verify(view.signedCatalog,c.publicKey),ack=await verify(view.signedAck,c.publicKey);need(catalog.deviceId===c.deviceId&&ack.deviceId===c.deviceId&&catalog.rev===ack.rev&&ack.active===true&&Array.isArray(view.orders)&&view.orders.every(orderOK),'本机缓存不符合该设备授权');return {catalog,ack,orders:view.orders,signedCatalog:view.signedCatalog,signedAck:view.signedAck}}
-
-export async function statusFor(o,view){const rec=view.ack.receipts.find(x=>x.id===o.id);return rec?(rec.orderHash===await hash(o)?rec.status:'mismatch'):'waiting'}
