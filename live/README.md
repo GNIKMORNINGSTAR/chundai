@@ -5,3 +5,8 @@
 - 使用共享门店码意味着任何持码人员可以读写此唯一专用仓，所有设备必须可信且有设备锁，浏览器本机缓存不是独立保密边界。勿将授权码放入源码或公开记录；人员变化、设备遗失时撤销或轮换授权。
 - 加密大账务自动 gzip，容量预警；仍有明确容量上限，归档前必须核对营收和库存并保留历史账，不可删除本机待传。
 - 验收：node github-store.test.mjs && node ui.test.mjs && node capacity.test.mjs。全部使用虚拟账和模拟传输，不会触及正式数据。生产仓只读核验及多设备真实使用需在迁移后完成。
+
+## Mobile and settings polish
+Build the three UI transforms in build_demo.py. Mobile checkout mirrors the existing single submit handler and uses bottom safe-area padding; no changes to the business data schema, sync API or ledger encryption. Data panel holds sync/relogin/offline controls with a compact warning dot on its header entry. The new settings hub offers 16 grouped links to existing editors and pages. Regression checks: `node mobile-checkout-ui.test.mjs`, `node settings-center.test.mjs index.html`, plus previous tests. New service worker shell cache version; previous cache becomes unused (no ledger data in shell).
+
+Display density is device-local, defaults to compact on phones, and has standard/comfortable modes and reset. It only changes selective layout/font sizing and keeps checkout targets accessible. See `node display-density.test.mjs`.

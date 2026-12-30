@@ -1,0 +1,11 @@
+import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';
+const html=fs.readFileSync('index.html','utf8');const start=html.indexOf('/* ================= 本机显示缩放 ================= */'),end=html.indexOf('/* ================= 自定义中心 ================= */',start);assert.ok(start>=0&&end>start);
+const script=html.slice(start,end),map=new Map(),body={attrs:{},setAttribute(k,v){this.attrs[k]=v}};const window={innerWidth:390};
+const ctx=vm.createContext({window,document:{body},localStorage:{getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v),removeItem:k=>map.delete(k)},toast(){},save(){throw Error('ledger write must not happen')},fetch(){throw Error('network must not happen')}});
+vm.runInContext(script,ctx);const run=s=>vm.runInContext(s,ctx);
+assert.equal(run('displayDensity()'),'compact');run('applyDisplayDensity()');assert.equal(body.attrs['data-display-density'],'compact');
+assert.equal(run("setDisplayDensity('comfortable')"),true);assert.equal(body.attrs['data-display-density'],'comfortable');assert.equal(map.size,1);
+window.innerWidth=1440;assert.equal(run('displayDensity()'),'comfortable');assert.equal(run("setDisplayDensity('standard')"),true);assert.equal(body.attrs['data-display-density'],'standard');
+assert.equal(run("setDisplayDensity('garbage')"),false);assert.equal(map.size,1);map.clear();assert.equal(run('displayDensity()'),'standard');
+assert.ok(html.includes('body[data-display-density] #mobileCheckoutSubmit'));assert.ok(html.includes('function openDisplayDensity()'));
+console.log('PASS: device-local density default on mobile/desktop, 3 valid modes, persisted preference, invalid mode rejected, no ledger writes');
