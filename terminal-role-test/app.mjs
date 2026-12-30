@@ -1,4 +1,4 @@
-import {ADMIN,TERMS,newAdminCode,decodeCode,openAdmin,openStaff,vault,verifyCached,statusFor} from './core.mjs';
+import {ADMIN,TERMS,newAdminCode,decodeCode,openAdmin,openStaff,vault,verifyCached,statusFor} from './core.mjs?v=shared2';
 const $=id=>document.getElementById(id),status=s=>{$('status').textContent=s};
 const node=(tag,t,c)=>{const n=document.createElement(tag);if(t!=null)n.textContent=String(t);if(c)n.className=c;return n};
 const btn=(t,f)=>{const b=node('button',t);b.type='button';b.addEventListener('click',f);return b};
