@@ -90,7 +90,7 @@ s=s.replace('STAGE.unlocked=true;STAGE.ready=true;\nbind();','STAGE.unlocked=fal
 s=s.replace("GitHub Pages 离线试用 · 仅虚拟账，不连接正式数据库。","GitHub 私有仓库加密同步 · 只用虚拟账。")
 s=s.replace('本机虚拟试用','虚拟同步试用').replace('虚拟账 · 不上传','虚拟账 · 未连接').replace('仅虚拟数据 · 加密同步至专属私有仓库的测试路径 · 不得录入真实营业资料','仅虚拟试用 · 不得录入正式营业资料')
 
-s=s.replace('chundai_unified_test_v1_', 'chundai_unified_live_v1_').replace('chundai-unified-test-shell-v2','chundai-unified-live-shell-v3').replace('chundai-unified-test-device-auth-v1','chundai-unified-live-device-auth-v1')
+s=s.replace('chundai_unified_test_v1_', 'chundai_unified_live_v1_').replace('chundai-unified-test-shell-v2','chundai-unified-live-shell-v4').replace('chundai-unified-test-device-auth-v1','chundai-unified-live-device-auth-v1')
 s=s.replace('CDU1','CDU2')
 s=s.replace('春岱 · 统一营业试用（虚拟账）','春岱 · 门店经营').replace('春岱 · 门店经营试用','春岱 · 门店经营').replace('春岱 · 统一营业试用','春岱 · 门店经营').replace('请使用门店同步码登录。仅虚拟账，不能录入正式数据。','请使用门店同步码登录。各设备共用营业账。').replace('虚拟账 · 未连接','账务 · 未连接').replace('仅同步虚拟账','立即同步').replace('仅虚拟试用 · 不得录入正式营业资料','仅供门店可信设备使用').replace('导出本机待传（虚拟记录）','导出本机待传记录').replace('GitHub 私有库 · 仅虚拟测试 · 待传','GitHub 私有库 · 待传').replace('导出虚拟试用记录','导出待传记录').replace('春岱-虚拟待传-','春岱-待传-').replace('unified-virtual-test-only','unified-live-recovery').replace('此试用仅连接指定的 GitHub 私有仓库','此入口仅连接指定的 GitHub 私有仓库').replace('本设备授权码和测试账务口令','门店同步码').replace('虚拟账同步成功','账务同步成功').replace('仍有待传虚拟账','仍有待传账务').replace('GitHub 私有仓库加密同步 · 只用虚拟账。','GitHub 私有仓库加密同步。').replace('当前独立入口下单只记录本机虚拟账务。','正式订单先本机保存，确认云端同步后其他设备可见。')
 s=s.replace('试用版不导入真实数据','首次迁移由维护人员核对').replace('虚拟试用禁止导入真实账务','正式账禁止整库覆盖，请联系维护人员核对恢复')
@@ -110,9 +110,9 @@ Path('index.html').write_text(s)
 
 sw=(base/'sw.js').read_text().replace('chundai-github-demo-shell-v1','chundai-unified-test-shell-v2')
 sw=sw.replace("return await fetch(r,{signal:ctl.signal})","const res=await fetch(r,{signal:ctl.signal});if(!res.ok)throw Error('shell unavailable');return res")
-Path('sw.js').write_text(sw.replace('chundai-unified-test-shell-v2','chundai-unified-live-shell-v3'))
+Path('sw.js').write_text(sw.replace('chundai-unified-test-shell-v2','chundai-unified-live-shell-v4'))
 
 # Reproducible UI-only update transforms. Existing GitHub ledger format and local storage keys remain unchanged.
 import subprocess,sys
-for transform in ('sync-menu-transform.py','mobile-checkout-transform.py','settings-center-transform.py','display-density-transform.py','extended-density-transform.py','remember-device-transform.py'):
+for transform in ('sync-menu-transform.py','mobile-checkout-transform.py','settings-center-transform.py','display-density-transform.py','extended-density-transform.py','remember-device-transform.py','clean-ui-transform.py'):
  subprocess.run([sys.executable,transform,'index.html'],check=True)

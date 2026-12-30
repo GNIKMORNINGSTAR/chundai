@@ -824,8 +824,15 @@ body[data-display-density] #beanGrid .empty{grid-column:1/-1}
 .density-presets button{min-height:44px;padding:6px 3px;font-size:13px}
 .density-presets button[aria-pressed="true"]{background:#eaf0ff;border-color:#8297cc;color:#2c4695}
 .density-hint{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin:0 0 8px}
+</style><style>
+#prodLockText:empty,#syncLine:empty{display:none!important}#prodPendingExport[hidden],#offlineEnable[hidden],#normNames[hidden]{display:none!important}
+#prodPendingExport{width:100%;margin-top:12px;background:#fff6e7;color:#8a541b;border-color:#ead3ab}
+#prodLock input[type="checkbox"]{accent-color:#323487}
+#stageBanner .sync-actions{grid-template-columns:1fr 1fr;margin-top:6px}
+#stageBanner>.sync-actions{grid-template-columns:1fr}
+.device-more{margin-top:11px;padding-top:8px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}.device-more summary{padding:7px 0;cursor:pointer}
 </style></head>
-<body><div id="prodLock" style="position:fixed;inset:0;z-index:10000;background:#f4f4fa;display:grid;place-items:center;padding:16px;overflow:auto"><section style="width:min(100%,440px);padding:24px;background:white;border-radius:18px;box-shadow:0 8px 32px #23244918"><h2 style="font-size:22px;color:#323487;margin-bottom:9px">春岱 · 门店经营</h2><p class="sig">请使用门店同步码登录。各设备共用营业账。</p><form id="unifiedLogin" autocomplete="on"><div class="field" style="margin-top:12px"><label for="testCode">门店同步码</label><input id="testCode" name="password" type="password" autocomplete="current-password" placeholder="请输入门店同步码"></div><div style="display:none"><input id="testToken" type="password"><input id="testPass" type="password"><input id="testInit" type="checkbox"></div><label style="display:flex;align-items:center;gap:8px;margin:12px 0;color:var(--ink);font-size:13px"><input type="checkbox" id="testRemember" checked style="width:18px;height:18px">记住此设备（仅可信设备）</label><p style="font-size:11px;color:var(--muted);line-height:1.5">刷新后自动恢复登录。共用或公共电脑请取消勾选。</p></form><p id="prodLockText" role="status" style="font-size:13px;color:#99472b;margin-bottom:10px">请输入同步码登录。</p><button class="btn btn-primary btn-wide" id="testUnlock" type="button">登录</button><button class="btn btn-sm" id="prodPendingExport" style="margin-top:10px">导出本机待传记录</button></section></div><div id="previewPanel" style="display:none;padding:12px 16px;background:#ececf8;border-bottom:1px solid #cacbe2;color:#40438a"><b>本机数据预览（不联网、不入库）</b><div id="previewInfo" style="margin:6px 0;font-size:12px">请选择旧站导出的完整 JSON 备份。预览内的操作不保存，关闭或刷新即清除。</div><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><button type="button" class="btn btn-primary btn-sm" id="previewChoose">导入数据</button><input id="previewFile" type="file" accept=".json,application/json" hidden><span id="previewFileName" aria-live="polite" style="font-size:12px;overflow-wrap:anywhere">尚未选择文件</span></div></div><header class="topbar">
+<body><div id="prodLock" style="position:fixed;inset:0;z-index:10000;background:#f4f4fa;display:grid;place-items:center;padding:16px;overflow:auto"><section style="width:min(100%,440px);padding:24px;background:white;border-radius:18px;box-shadow:0 8px 32px #23244918"><h2 style="font-size:22px;color:#323487;margin-bottom:9px">春岱 · 门店经营</h2><form id="unifiedLogin" autocomplete="on"><div class="field" style="margin-top:12px"><label for="testCode">门店同步码</label><input id="testCode" name="password" type="password" autocomplete="current-password" placeholder="请输入门店同步码"></div><div style="display:none"><input id="testToken" type="password"><input id="testPass" type="password"><input id="testInit" type="checkbox"></div><label style="display:flex;align-items:center;gap:8px;margin:12px 0;color:var(--ink);font-size:13px"><input type="checkbox" id="testRemember" checked style="width:18px;height:18px">记住此设备（仅可信设备）</label></form><p id="prodLockText" role="status" aria-live="polite" style="font-size:13px;color:#99472b;margin-bottom:10px"></p><button class="btn btn-primary btn-wide" id="testUnlock" type="button">登录</button><button class="btn btn-sm" id="prodPendingExport" hidden style="margin-top:10px">导出未同步备份</button></section></div><div id="previewPanel" style="display:none;padding:12px 16px;background:#ececf8;border-bottom:1px solid #cacbe2;color:#40438a"><b>本机数据预览（不联网、不入库）</b><div id="previewInfo" style="margin:6px 0;font-size:12px">请选择旧站导出的完整 JSON 备份。预览内的操作不保存，关闭或刷新即清除。</div><div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap"><button type="button" class="btn btn-primary btn-sm" id="previewChoose">导入数据</button><input id="previewFile" type="file" accept=".json,application/json" hidden><span id="previewFileName" aria-live="polite" style="font-size:12px;overflow-wrap:anywhere">尚未选择文件</span></div></div><header class="topbar">
   <div class="bar-top">
     <div class="brand">
       <span class="brand-logo" role="img" aria-label="春岱 · VANDA COFFEE LAB"></span>
@@ -858,10 +865,10 @@ body[data-display-density] #beanGrid .empty{grid-column:1/-1}
     </div>
   </div>
 
-  <div class="panel" id="backWarn" style="padding: 11px 13px; border-color: rgba(185, 143, 82, 0.45);">
+  <div class="panel" id="backWarn" style="display:none;padding: 11px 13px; border-color: rgba(185, 143, 82, 0.45);">
     <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
-      <div style="font-size:12.5px;line-height:1.65" id="backWarnTxt">还没导出过备份。手机浏览器清缓存会把记账一起清掉，先导一份存到微信或网盘。</div>
-      <button class="btn btn-sm" data-goto="data" style="flex:none">去备份</button>
+      <div style="font-size:12.5px;line-height:1.65" id="backWarnTxt">当前设备有未同步账务，请勿清除浏览器数据。</div>
+      <button class="btn btn-sm" data-goto="data" style="flex:none">查看同步</button>
     </div>
   </div>
 
@@ -1161,16 +1168,15 @@ body[data-display-density] #beanGrid .empty{grid-column:1/-1}
     <div class="sync-head"><b id="stageTitle">同步与设备</b><span id="stageBadge" class="sync-pill" role="status">账务 · 未连接</span></div>
     <div class="sync-actions">
       <button class="btn btn-primary btn-sm" id="stageSync" title="立即同步">立即同步</button>
+    </div>
+    <details class="device-more"><summary>设备维护</summary><div class="sync-actions">
       <button class="btn btn-sm" id="offlineEnable">准备离线页面</button>
       <button class="btn btn-sm" id="stageLogin">重新登录</button>
       <button class="btn btn-sm" id="prodLogout">退出登录</button>
-      <button class="btn btn-sm" id="demoReset" style="display:none">重置（不启用）</button>
-    </div><div class="mini" style="margin-top:8px;color:var(--muted)">仅在可信设备使用。联网时自动同步，未同步账务保留在本机。</div>
+      <button class="btn btn-sm" id="demoReset" hidden style="display:none">重置（不启用）</button>
+    </div></details>
   </section>
-  <div class="dp-foot">
-    <span class="mini">本机缓存 · 私有云账仓同步</span>
-    <button class="btn btn-sm" id="normNames">统一 SKU 名</button>
-  </div>
+  <button type="button" id="normNames" hidden style="display:none">统一商品名称</button>
 </div>
 
 <!-- ===== 浮层：豆库明细 ===== -->
@@ -1626,12 +1632,13 @@ let loginBusy=false;
 let syncSession=null,reconnectCredentials=null,exportAuthorized=false;
 
 const DEVICE_KEY='chundai_unified_live_v1_encrypted_device_auth',DEVICE_CONTEXT='chundai-unified-live-device-auth-v1';
-function syncLineHtml(){const bytes=new TextEncoder().encode(JSON.stringify(STAGE.last||{})).byteLength;return 'GitHub 私有库 · 待传 '+stagePending().length+' 笔。'+(bytes>1200000?'账务已达安全容量预警，请尽早联系维护人员归档。':'')+' <button class="linkbtn" id="stageBackupBtn">导出待传记录</button>'}
-function syncRefreshLine(){const pending=stagePending().length,failed=!!STAGE.err&&!STAGE.busy,attention=STAGE.unlocked&&(failed||!STAGE.ready||pending>0);const status=(STAGE.err|| (STAGE.ready?'私有库已连接':'离线 / 未授权'))+' · 待传 '+pending;const badge=document.getElementById('stageBadge');if(badge){badge.textContent=status;badge.setAttribute('data-health',attention?'warn':STAGE.unlocked?'ok':'idle')}const dataBtn=document.getElementById('btnData');if(dataBtn){dataBtn.setAttribute('data-sync-alert',attention?'true':'false');dataBtn.setAttribute('title',status)}const el=document.getElementById('syncLine');if(el){el.innerHTML=syncLineHtml();const btn=document.getElementById('stageBackupBtn');if(btn)btn.onclick=exportPending}}
+function syncLineHtml(){const bytes=new TextEncoder().encode(JSON.stringify(STAGE.last||{})).byteLength,pending=stagePending().length;let html='';if(bytes>1200000)html+='<div>账务容量接近上限，请联系维护人员归档。</div>';if(pending)html+='<div>有 '+pending+' 笔待同步记录。请勿清除浏览器数据。 <button class="linkbtn" id="stageBackupBtn">导出恢复备份</button></div>';return html;}
+function updatePendingWarning(){const el=document.getElementById('backWarn'),text=document.getElementById('backWarnTxt'),n=stagePending().length;if(!el||!text)return;const show=STAGE.unlocked&&n>0&&(!STAGE.ready||!!STAGE.err||STAGE.conflict);el.style.display=show?'':'none';if(show)text.textContent='有 '+n+' 笔账务尚未同步。暂勿清除浏览器数据。'}
+function syncRefreshLine(){const pending=stagePending().length,failed=!!STAGE.err&&!STAGE.busy,attention=STAGE.unlocked&&(failed||!STAGE.ready||pending>0);const status=STAGE.err?(STAGE.err+(pending?' · 待同步 '+pending+' 笔':'')):STAGE.busy?'正在同步…':STAGE.ready?(pending?'待同步 '+pending+' 笔':'同步正常'):'未连接';const badge=document.getElementById('stageBadge');if(badge){badge.textContent=status;badge.setAttribute('data-health',attention?'warn':STAGE.unlocked?'ok':'idle')}const dataBtn=document.getElementById('btnData');if(dataBtn){dataBtn.setAttribute('data-sync-alert',attention?'true':'false');dataBtn.setAttribute('title',status)}const el=document.getElementById('syncLine');if(el){el.innerHTML=syncLineHtml();const btn=document.getElementById('stageBackupBtn');if(btn)btn.onclick=exportPending}const rescue=document.getElementById('prodPendingExport');if(rescue)rescue.hidden=pending===0;updatePendingWarning()}
 function exportPending(){if(!STAGE.unlocked&&!exportAuthorized)return toast('请先用本机口令解锁再导出',true);dl('春岱-待传-'+TODAY+'.json',JSON.stringify({mode:'unified-live-recovery',pending:stagePending(),local:state},null,2),false)}
 function syncTouch(){clearTimeout(STAGE.tm);STAGE.tm=setTimeout(()=>stageFlush(),900);syncRefreshLine()}
 async function stageApi(){throw Error('此入口仅连接指定的 GitHub 私有仓库')}
-async function stageLogin(){if(STAGE.busy||loginBusy)return toast('同步正在进行，请稍后重试',true);try{await RememberedDevice.clear()}catch{return toast('无法清除本机记忆授权，请稍后重试',true)}pilotGate('请使用门店同步码重新解锁');syncSession=null;reconnectCredentials=null;STAGE.ready=false;exportAuthorized=false;syncRefreshLine()}
+async function stageLogin(){if(STAGE.busy||loginBusy)return toast('同步正在进行，请稍后重试',true);try{await RememberedDevice.clear()}catch{return toast('无法清除本机记忆授权，请稍后重试',true)}pilotGate('');document.getElementById('prodLockText').textContent='';syncSession=null;reconnectCredentials=null;STAGE.ready=false;exportAuthorized=false;syncRefreshLine()}
 function lock(reason){pilotGate(reason);document.getElementById('prodLockText').textContent=reason;syncRefreshLine()}
 function refreshLocal(){state=stageRebuild();renderAll();syncRefreshLine()}
 function markChecked(){localStorage.setItem(OFFLINE_TRUST,JSON.stringify({enabled:true,checkedAt:Date.now()}))}
@@ -1651,7 +1658,7 @@ async function unlockTest(remembered=null){
     syncSession=await GithubSync.openRepository(GithubSync.githubAdapter(token),password);
     stageCache(syncSession.initial);STAGE.ready=true;exportAuthorized=true;markChecked();STAGE.err='';
     if(R.checked||remembered){const d=await GithubSync.unlockVault(password,DEVICE_CONTEXT);localStorage.setItem(DEVICE_KEY,await d.seal({token}));if(!remembered&&RememberedDevice.available){try{await RememberedDevice.remember({token,password})}catch{toast('已登录，但本机记住授权失败，下次需重新输入',true)}}}else{localStorage.removeItem(DEVICE_KEY);try{await RememberedDevice.clear()}catch{toast('旧本机记忆授权未能清除，请退出登录后再试',true)}}
-    refreshLocal();if(STAGE.conflict||stageJSON(OFFLINE_CONFLICT,false)){lock('待传存在冲突，请联网核对原记录。');await stageFlush(true)}else{pilotUnlock();await stageFlush();if('serviceWorker' in navigator)demoInstall()}
+    refreshLocal();if(STAGE.conflict||stageJSON(OFFLINE_CONFLICT,false)){lock('待传存在冲突，请联网核对原记录。');await stageFlush(true)}else{pilotUnlock();await stageFlush();if('serviceWorker' in navigator)demoInstall(true)}
   }catch(e){
     if(priorProof&&pilotTrusted()&&transient(e)){syncSession=null;reconnectCredentials={token,password};STAGE.ready=false;STAGE.err='离线经营';refreshLocal();pilotUnlock();if(!remembered&&R.checked&&RememberedDevice.available){try{await RememberedDevice.remember({token,password})}catch{}}toast('已用本机加密授权离线解锁，联网后自动补传')}
     else throw e
@@ -1673,10 +1680,10 @@ async function stageFlush(manual=false){
  }catch(e){STAGE.ready=false;if([401,403,404].includes(e.status)||!transient(e)){localStorage.removeItem(OFFLINE_TRUST);await forgetOnRevoked(e);syncSession=null;lock(e.message||'同步失败，待传保留')}else if(pilotTrusted()){STAGE.err='网络异常 · 待传保留';pilotUnlock()}else{lock('暂时无法同步，请重新联网授权')}if(manual)toast(STAGE.err,true)}
  finally{STAGE.busy=false;syncRefreshLine()}
 }
-async function demoInstall(){
- if(!('serviceWorker' in navigator))return toast('浏览器不支持离线页面缓存',true);
+async function demoInstall(silent=false){
+ if(!('serviceWorker' in navigator)){if(!silent)toast('浏览器不支持离线页面缓存',true);return}
  const button=document.getElementById('offlineEnable');button.disabled=true;
- try{const reg=await navigator.serviceWorker.register('./sw.js',{scope:'./'});const w=reg.installing||reg.waiting||reg.active;if(!w)throw Error('未安装离线页面');if(w.state!=='activated')await Promise.race([new Promise((resolve,reject)=>{w.addEventListener('statechange',()=>{if(w.state==='activated')resolve();if(w.state==='redundant')reject(Error('安装失败'))});if(w.state==='activated')resolve()}),new Promise((_,reject)=>setTimeout(()=>reject(Error('离线准备超时')),15000))]);const cache=await caches.open('chundai-unified-live-shell-v3');const shell=await cache.match(new URL('./index.html',location.href).href);if(!shell)throw Error('页面未缓存');button.textContent='离线页面已准备';toast('离线页面已准备；可信设备可自动恢复本机授权')}catch{toast('离线页面准备失败，请保持联网',true)}finally{button.disabled=false}
+ try{const reg=await navigator.serviceWorker.register('./sw.js',{scope:'./'});const w=reg.installing||reg.waiting||reg.active;if(!w)throw Error('未安装离线页面');if(w.state!=='activated')await Promise.race([new Promise((resolve,reject)=>{w.addEventListener('statechange',()=>{if(w.state==='activated')resolve();if(w.state==='redundant')reject(Error('安装失败'))});if(w.state==='activated')resolve()}),new Promise((_,reject)=>setTimeout(()=>reject(Error('离线准备超时')),15000))]);const cache=await caches.open('chundai-unified-live-shell-v4');const shell=await cache.match(new URL('./index.html',location.href).href);if(!shell)throw Error('页面未缓存');button.textContent='离线页面已准备';button.hidden=true;if(!silent)toast('离线页面已准备')}catch{button.hidden=false;if(!silent)toast('离线页面准备失败，请保持联网',true)}finally{button.disabled=false}
 }
 async function restoreRememberedDevice(){
  if(!RememberedDevice.available)return;
@@ -1688,7 +1695,7 @@ function syncBoot(){
  document.getElementById('unifiedLogin').addEventListener('submit',e=>{e.preventDefault();unlockTest()});
  STAGE.ready=false;STAGE.unlocked=false;exportAuthorized=false;
  document.getElementById('testUnlock').onclick=()=>unlockTest();document.getElementById('prodPendingExport').onclick=exportPending;
- document.getElementById('stageSync').onclick=()=>stageFlush(true);document.getElementById('offlineEnable').onclick=demoInstall;document.getElementById('stageLogin').onclick=()=>{dpOpen(false);stageLogin()};
+ document.getElementById('stageSync').onclick=()=>stageFlush(true);document.getElementById('offlineEnable').onclick=()=>demoInstall();document.getElementById('stageLogin').onclick=()=>{dpOpen(false);stageLogin()};
  document.getElementById('prodLogout').onclick=async()=>{if(STAGE.busy||loginBusy||stagePending().length)return toast('同步中或仍有待传账务，先完成同步再退出',true);try{await RememberedDevice.clear()}catch{return toast('无法清除本机记忆授权，请稍后重试',true)}syncSession=null;reconnectCredentials=null;exportAuthorized=false;localStorage.removeItem(DEVICE_KEY);localStorage.removeItem(OFFLINE_TRUST);localStorage.removeItem(STAGE.cache);localStorage.removeItem(STAGE.local);location.reload()};
  window.addEventListener('online',()=>stageFlush());window.addEventListener('offline',()=>{STAGE.ready=false;STAGE.err='离线经营';syncRefreshLine()});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&STAGE.unlocked)stageFlush()});
  setInterval(()=>{if(!document.hidden&&STAGE.unlocked)stageFlush()},120000);syncRefreshLine();restoreRememberedDevice()
@@ -1942,15 +1949,7 @@ function renderDash(){
   renderReceipt();
   const barDateEl=$('#barDate');
   if(barDateEl) barDateEl.textContent=dLabel(TODAY)+' 周'+'日一二三四五六'[new Date(TODAY+'T00:00:00').getDay()];
-  const backWarnEl=$('#backWarn');
-  if(backWarnEl){
-    const bk=state.settings&&state.settings.lastBackupAt?new Date(state.settings.lastBackupAt):null;
-    const days=bk?Math.floor((Date.now()-bk.getTime())/86400000):null;
-    if(!PREVIEW&&state.revenue.length>2&&(days===null||days>=7)){
-      backWarnEl.style.display='';
-      $('#backWarnTxt').innerHTML=bk?('已经 '+days+' 天没导出备份了。手机浏览器清缓存会连数据一起清掉，建议现在导一份存微信。'):'还没导出过备份。手机浏览器清缓存会把记账一起清掉，先导一份存到微信或网盘。';
-    }else backWarnEl.style.display='none';
-  }
+  updatePendingWarning();
   const pref=TODAY.slice(0,7);
 
   renderTrend();
@@ -3228,19 +3227,9 @@ function renderData(){
   $('#stMov').textContent=state.ledger.length;
   $('#stAmt').textContent=money(sumArr(state.revenue,recAmount));
   $('#stGoods').textContent=state.consumables.length;
-  const saved=state.savedAt?new Date(state.savedAt):null;
-  const kb=Math.round(JSON.stringify(state).length/1024);
   const bk=state.settings&&state.settings.lastBackupAt?new Date(state.settings.lastBackupAt):null;
-  const bkDays=bk?Math.floor((Date.now()-bk.getTime())/86400000):null;
-  const bkTxt=bk?('上次导出备份：'+(bkDays===0?'今天':(bkDays+' 天前'))+(bkDays>=7?'（该再导一次了）':'')):'还没导出过备份';
-  const ab=state.settings&&state.settings.autoBkAt?new Date(state.settings.autoBkAt):null;
-  const abToday=ab&&ab.toDateString()===new Date().toDateString();
-  const pad2=n=>String(n).padStart(2,'0');
-  const saveTxt=saved?(saved.toDateString()===new Date().toDateString()?(pad2(saved.getHours())+':'+pad2(saved.getMinutes())):(String(saved.getMonth()+1)+'/'+saved.getDate())):'';
-  const abTxt=abToday?('（已存 '+pad2(ab.getHours())+':'+pad2(ab.getMinutes())+'）'):'（待导）';
-  $('#storeInfo').innerHTML='<div>数据量约 '+kb+' KB'+(saveTxt?(' · 上次保存 '+saveTxt):'')+'</div>'+
-    '<div style="margin-top:3px">'+bkTxt+' · '+AUTO_BK_HM+' 自动备份'+abTxt+'</div>'+
-    '<div id="syncLine" style="margin-top:4px;padding-top:4px;border-top:1px dashed var(--line2)">'+syncLineHtml()+'</div>';
+  const bkTxt=bk?('上次导出备份：'+bk.toLocaleDateString('zh-CN')):'尚未导出完整备份';
+  $('#storeInfo').innerHTML='<div>'+bkTxt+'</div><div id="syncLine" style="margin-top:5px">'+syncLineHtml()+'</div>';
   syncRefreshLine();
 }
 
