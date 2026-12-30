@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {unlockVault,envelopeHeader} from './vault.mjs';
+const vault=await unlockVault('synthetic-release-test-password','test');
+const small={test:'old content'};
+const old=await vault.seal(small);assert.equal(envelopeHeader(old).v,1);assert.deepEqual(await vault.open(old),small);
+const revenue=Array.from({length:3000},(_,i)=>({id:'order-'+i,product:'虚拟测试饮料',date:'2026-12-30',qty:2,amount:30,pid:'synthetic-drink',note:'虚拟模拟开单测试'}));
+const receipts=Object.fromEntries(revenue.map((r,i)=>[r.id,{rev:i+2,hash:'a'.repeat(64)}]));
+const data={revenue,receipts};const expanded=Buffer.byteLength(JSON.stringify(data));assert.ok(expanded>500000&&expanded<2000000);
+const encrypted=await vault.seal(data);assert.equal(envelopeHeader(encrypted).v,2);assert.ok(encrypted.length<800000);assert.deepEqual(await vault.open(encrypted),data);
+let tampered=JSON.parse(encrypted);tampered.v=1;delete tampered.codec;await assert.rejects(vault.open(JSON.stringify(tampered)),/无法解密/);
+await assert.rejects(vault.seal({test:'x'.repeat(2000001)}),/安全容量/);console.log(JSON.stringify({legacy:true,syntheticOrders:revenue.length,expandedBytes:expanded,encryptedBytes:encrypted.length,roundTrip:true,formatTamperRejected:true,oversizeRejected:true}));
