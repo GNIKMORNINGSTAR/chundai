@@ -19,6 +19,7 @@ function codeShape(c){need(plain(c)&&[1,2].includes(c.v)&&['admin','staff'].incl
 export function encodeCode(c){return 'CDS2.'+b64(E.encode(JSON.stringify(codeShape(c))))}
 export function decodeCode(s){need(typeof s==='string'&&/^(CDS2|CDT1)\./.test(s)&&s.length<8000,'终端码格式无效');const c=codeShape(JSON.parse(D.decode(unb64(s.slice(5).trim()))));need(s.startsWith('CDS2.')||c.role==='admin','旧版单独营业码不能访问共享账，请管理员重新签发');return c}
 export function newAdminCode(token){return encodeCode({v:2,role:'admin',repo:ADMIN,key:b64(rand()),token:token.trim()})}
+export function renewAdminCode(existing,token){const c=decodeCode(existing.trim());need(c.role==='admin','需要旧管理员码才能保留加密密钥');return encodeCode({...c,v:2,token:token.trim()})}
 export async function vault(key,context){
  const raw=unb64(key);need(raw.length===32,'加密密钥不正确');
  const k=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt']);const aad=E.encode('chundai-shared-terminal-v2:'+context);
@@ -64,8 +65,8 @@ export async function openAdmin(c,{fetcher=fetch,init=false}={}){
  async function publish(){return transact(sharedStore,ops,async doc=>{const d=await read();await checkedView(doc,d.signing.publicKey);doc.snapshot=await snapshot(d);await checkedView(doc,d.signing.publicKey);return {value:true}})}
  async function issue({label,staffToken}){
   need(typeof label==='string'&&label.trim().length>0&&label.trim().length<=60,'请输入设备名称');const staff=api(staffToken,fetcher);await staff.access(OPS);need(await staff.denied(ADMIN),'营业授权可以读取管理员总账，拒绝签发');need(await staff.denied(UNUSED),'营业授权范围过大，拒绝签发');
-  let current=await read(),dev=current.devices.find(x=>x.label===label.trim());
-  if(!dev){const signing=await makePair(),id=crypto.randomUUID();await transact(adminStore,central,d=>{need(!d.devices.some(x=>x.label===label.trim()),'设备名已存在');d.devices.push({id,label:label.trim(),active:true,issuedAt:new Date().toISOString(),signing});d.rev++;audit(d,'device_issue',{id,label:label.trim()});return {value:true}});current=await read();dev=current.devices.find(x=>x.id===id)}
+  let current=await read(),dev=current.devices.find(x=>x.active&&x.label===label.trim());
+  if(!dev){const signing=await makePair(),id=crypto.randomUUID();await transact(adminStore,central,d=>{need(!d.devices.some(x=>x.active&&x.label===label.trim()),'设备名已存在');d.devices.push({id,label:label.trim(),active:true,issuedAt:new Date().toISOString(),signing});d.rev++;audit(d,'device_issue',{id,label:label.trim()});return {value:true}});current=await read();dev=current.devices.find(x=>x.id===id)}
   need(dev?.active,'已停用的设备不可重签发；请使用新的设备名称');await publish();return encodeCode({v:2,role:'staff',repo:OPS,deviceId:dev.id,key:current.opsKey,token:staffToken,publicKey:current.signing.publicKey,signPrivate:dev.signing.privateKey})
  }
  async function sync(){
@@ -87,7 +88,7 @@ export async function openAdmin(c,{fetcher=fetch,init=false}={}){
  }
  async function revoke(id){await transact(adminStore,central,d=>{const dev=d.devices.find(x=>x.id===id);need(dev,'设备不存在');if(!dev.active)return {noWrite:true,value:true};dev.active=false;d.rev++;audit(d,'device_block',{id});return {value:true}});await publish()}
  async function adjust({id,name,priceCents,delta,reason}){need(typeof name==='string'&&name.trim().length>0&&name.trim().length<=80&&int(priceCents,0,1000000)&&int(delta,-10000,10000)&&typeof reason==='string'&&reason.trim().length>0&&reason.length<=120,'商品设置不正确');await transact(adminStore,central,d=>{const p=d.products.find(p=>p.id===id);need(p&&int(p.stock+delta,0,100000),'库存调整不合法');const before=structuredClone(p);p.name=name.trim();p.priceCents=priceCents;p.stock+=delta;d.rev++;audit(d,'adjust_product',{before,to:structuredClone(p),reason:reason.trim()});return {value:true}});await publish()}
- return {view,issue,sync,publish,revoke,adjust,backup:async()=>{const r=await adminStore.read();central(r.doc);return r.raw},sharedView:async()=>checkedView((await sharedStore.read()).doc,(await read()).signing.publicKey)};
+ return {view,issue,issueShop:staffToken=>issue({label:'全店普通端',staffToken}),sync,publish,revoke,adjust,backup:async()=>{const r=await adminStore.read();central(r.doc);return r.raw},sharedView:async()=>checkedView((await sharedStore.read()).doc,(await read()).signing.publicKey)};
 }
 export async function verifyCached(c,view){c=typeof c==='string'?decodeCode(c):codeShape(c);need(c.role==='staff','营业码错误');const v=await checkedView({schema:'terminal-ops-shared-virtual-v2',snapshot:view.snapshot,orders:view.signedOrders},c.publicKey);need(v.devices.find(d=>d.id===c.deviceId)?.active,'设备被停用');return {...v,ack:{...v.ack,active:true}}}
 export async function statusFor(o,view){return view.orders.find(x=>receiptKey(x)===receiptKey(o)&&x.orderHash===o.orderHash)?.status||'waiting'}

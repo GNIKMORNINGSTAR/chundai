@@ -25,3 +25,12 @@ const store=await api(tokenA,gh).store(OPS,c.key),original=await store.read();co
 const dev=(await a.view()).devices.find(d=>d.label==='Windows');await a.revoke(dev.id);await assert.rejects(()=>s1.read(),/停用/);assert.equal((await s2.read()).orders.length,3);
 perms.delete(tokenA);await assert.rejects(()=>openStaff(ca,{fetcher:gh}));const backup=await a.backup();assert(!backup.includes('virtual-americano'));assert.equal((await vault(decodeCode(ac).key,ADMIN+'/pilot/shared-role.enc.json').then(v=>v.open(backup))).orders.length,3);
 console.log('PASS shared terminal: common data and stock, two concurrent devices, CAS conflict and lost response, same-ID retry, admin privilege isolation, signed menu, deletion detection, device block and encrypted backup');
+// Simplified user's selected mode: one ordinary code across two physical browser sessions.
+const shopCode=await a.issueShop(tokenB),shopCodeAgain=await a.issueShop(tokenB);
+assert.equal(decodeCode(shopCode).deviceId,decodeCode(shopCodeAgain).deviceId);
+const shopPhone=await openStaff(shopCode,{fetcher:gh}),shopTablet=await openStaff(shopCode,{fetcher:gh});
+await Promise.all([shopPhone.put(o(1,crypto.randomUUID(),1900)),shopTablet.put(o(1,crypto.randomUUID(),1900))]);
+assert.equal((await shopPhone.read()).orders.length,5);assert.equal((await shopTablet.read()).orders.length,5);
+assert.equal((await a.sync()).accepted,2);assert.equal((await a.view()).amountCents,27200);
+const {renewAdminCode}=await import('./core.mjs');const renewed=renewAdminCode(ac,adminToken);assert.equal(decodeCode(renewed).key,decodeCode(ac).key);assert.equal((await (await openAdmin(renewed,{fetcher:gh})).view()).orders.length,5);
+console.log('PASS two-code mode: same ordinary code, two concurrent sessions, shared order view, admin renewal preserves decryption key');

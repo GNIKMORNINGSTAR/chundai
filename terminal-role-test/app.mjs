@@ -1,20 +1,20 @@
-import {ADMIN,TERMS,newAdminCode,decodeCode,openAdmin,openStaff,vault,verifyCached,statusFor} from './core.mjs?v=shared2';
+import {ADMIN,TERMS,newAdminCode,renewAdminCode,decodeCode,openAdmin,openStaff,vault,verifyCached,statusFor} from './core.mjs?v=two-codes';
 const $=id=>document.getElementById(id),status=s=>{$('status').textContent=s};
 const node=(tag,t,c)=>{const n=document.createElement(tag);if(t!=null)n.textContent=String(t);if(c)n.className=c;return n};
 const btn=(t,f)=>{const b=node('button',t);b.type='button';b.addEventListener('click',f);return b};
 const money=c=>'¥'+(Number(c)/100).toFixed(2);
 const sorted=x=>JSON.stringify(x,(_k,v)=>v&&typeof v==='object'&&!Array.isArray(v)?Object.fromEntries(Object.keys(v).sort().map(k=>[k,v[k]])):v);
 let active=null,busy=false,setupCode='',staffCode='',cart=new Map();
-function clear(){active=null;setupCode='';staffCode='';cart.clear();$('code').value='';$('adminPat').value='';$('staffPat').value='';$('init').checked=false;$('admin').hidden=true;$('staff').hidden=true;$('gate').hidden=false;$('setupHint').hidden=true;$('issued').hidden=true;$('copySetup').disabled=true;$('useSetup').disabled=true;for(const id of ['metrics','devices','products','orders','sharedOrders','reviews','audit','staffMetrics','menu','cart','staffOrders'])$(id).replaceChildren();$('alerts').textContent='';status('已锁定，终端码未保存在网页')}
+function clear(){active=null;setupCode='';staffCode='';cart.clear();$('code').value='';$('adminPat').value='';$('previousCode').value='';$('staffPat').value='';$('admin').hidden=true;$('staff').hidden=true;$('gate').hidden=false;$('setupHint').hidden=true;$('issued').hidden=true;$('copySetup').disabled=true;$('useSetup').disabled=true;for(const id of ['metrics','devices','products','orders','sharedOrders','reviews','audit','staffMetrics','menu','cart','staffOrders'])$(id).replaceChildren();$('alerts').textContent='';status('已锁定，终端码未保存在网页')}
 async function run(f){if(busy)return;busy=true;try{await f()}catch(e){status(e?.message||'操作未确认，保留原记录重试')}finally{busy=false;paintCart()}}
 const copy=async value=>{if(!value)throw Error('尚无终端码');await navigator.clipboard.writeText(value);status('已复制，请仅安全保存或交给对应设备，勿发送到聊天')};
-$('makeCode').onclick=()=>run(async()=>{const pat=$('adminPat').value.trim();$('adminPat').value='';setupCode=newAdminCode(pat);$('setupHint').hidden=false;$('copySetup').disabled=false;$('useSetup').disabled=false;status('管理员码已生成，尚未写入仓库；请先复制安全保存')});
-$('copySetup').onclick=()=>run(()=>copy(setupCode));$('useSetup').onclick=()=>{$('code').value=setupCode;$('init').checked=true;status('请确认已安全保存管理员码，再点击进入')};
+$('makeCode').onclick=()=>run(async()=>{const pat=$('adminPat').value.trim(),old=$('previousCode').value.trim();$('adminPat').value='';$('previousCode').value='';setupCode=old?renewAdminCode(old,pat):newAdminCode(pat);$('setupHint').hidden=false;$('copySetup').disabled=false;$('useSetup').disabled=false;status('管理员码已生成，尚未写入仓库；请先复制安全保存')});
+$('copySetup').onclick=()=>run(async()=>{await copy(setupCode);const code=decodeCode(setupCode);setupCode='';$('copySetup').disabled=true;$('useSetup').disabled=true;$('setupHint').hidden=true;await enter(code)});$('useSetup').onclick=()=>{$('code').value=setupCode;status('请确认已安全保存管理员码，再点击登录')};
 $('copyStaff').onclick=()=>run(()=>copy(staffCode));$('clearStaff').onclick=()=>{staffCode='';$('issued').hidden=true;status('已清除终端码显示')};
-for(const r of TERMS){const o=node('option',r.split('/')[1]);o.value=r;$('repo').append(o)}
+
 const cardMetric=(l,v)=>{const n=node('div',null,'tile metric');n.append(node('span',l),node('strong',v));return n};
 async function paintAdmin(){const d=await active.api.view();$('metrics').replaceChildren(cardMetric('中央营业额',money(d.amountCents)),cardMetric('确认订单',d.orders.length),cardMetric('营业设备',d.devices.filter(x=>x.active).length),cardMetric('账务版本',d.rev));
- $('devices').replaceChildren(...d.devices.map(x=>{const n=node('div',null,'card');n.append(node('h3',x.label),node('p','设备 '+x.id.slice(0,8)),node('p',x.active?'允许管理员入账':'已停用入账'));if(x.active)n.append(btn('停用设备',()=>{if(confirm('停用 '+x.label+'？还需在 GitHub 撤销对应 PAT。'))run(async()=>{await active.api.revoke(x.id);await paintAdmin();status('设备已停用，记得在 GitHub 撤销该设备 PAT')})}));return n}));
+ $('devices').replaceChildren(...d.devices.map(x=>{const n=node('div',null,'card');n.append(node('h3',x.label),node('p','全店共用授权'),node('p',x.active?'允许管理员入账':'已停用入账'));if(x.active)n.append(btn('停用普通码',()=>{if(confirm('停用普通码将影响全店所有普通终端。确定？仍需在 GitHub 撤销 PAT。'))run(async()=>{await active.api.revoke(x.id);await paintAdmin();status('设备已停用，记得在 GitHub 撤销该设备 PAT')})}));return n}));
  $('products').replaceChildren(...d.products.map(p=>{const c=node('div',null,'card');c.append(node('strong',p.name),node('p',money(p.priceCents)+' · 结存 '+p.stock));const name=node('input'),price=node('input'),delta=node('input'),reason=node('input');name.value=p.name;price.type='number';price.step='0.01';price.min='0';price.value=(p.priceCents/100).toFixed(2);delta.type='number';delta.value='0';reason.placeholder='调整原因';for(const [l,input] of [['名称',name],['价格（元）',price],['库存增减',delta],['原因',reason]]){const x=node('label',l);x.append(input);c.append(x)}c.append(btn('保存设置',()=>run(async()=>{await active.api.adjust({id:p.id,name:name.value,priceCents:Math.round(Number(price.value)*100),delta:Number(delta.value),reason:reason.value});await paintAdmin();status('管理员已更新中央账；汇总设备时发布菜单')})));return c}));
  $('orders').replaceChildren(...d.orders.slice().reverse().map(o=>node('div',money(o.amountCents)+' · '+o.items.map(x=>x.name+' × '+x.qty).join('、')+' · '+o.confirmedAt+' · '+o.id,'row')));
  $('reviews').replaceChildren(...d.receipts.filter(x=>x.status==='review').map(r=>node('div',r.id+' · '+r.reason,'row')));
@@ -22,7 +22,7 @@ async function paintAdmin(){const d=await active.api.view();$('metrics').replace
  const sv=await active.api.sharedView();$('sharedOrders').replaceChildren(...sv.orders.filter(o=>o.status==='waiting').map(o=>node('div',o.label+' · '+o.items.map(i=>i.productId+' × '+i.qty).join('、')+' · '+o.id,'row')));return d;
 }
 $('reloadAdmin').onclick=()=>run(async()=>{await paintAdmin();status('中央虚拟账已刷新')});
-$('issue').onsubmit=e=>{e.preventDefault();run(async()=>{const pat=$('staffPat').value.trim();$('staffPat').value='';staffCode=await active.api.issue({label:$('label').value,staffToken:pat});$('issued').hidden=false;await paintAdmin();status('共享营业库的独立设备码已生成，请复制给对应设备')})};
+$('issue').onsubmit=e=>{e.preventDefault();run(async()=>{const pat=$('staffPat').value.trim();$('staffPat').value='';staffCode=await active.api.issueShop(pat);$('issued').hidden=false;await paintAdmin();status('全店普通码已生成，请复制给所有可信营业设备')})};
 $('syncAll').onclick=()=>run(async()=>{const r=await active.api.sync();await paintAdmin();$('alerts').textContent=r.alerts.join('；');status('共享账已核验；确认 '+r.accepted+' 笔、待复核 '+r.rejected+' 笔')});
 function download(raw,name){const u=URL.createObjectURL(new Blob([raw],{type:'application/json'}));const a=node('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
 $('backup').onclick=()=>run(async()=>download(await active.api.backup(),'春岱-中央虚拟账-密文.enc.json'));
@@ -44,13 +44,14 @@ async function flush(s){await lock(s.code.deviceId,async()=>{const d=await loadL
 })}
 $('syncStaff').onclick=()=>run(()=>flush(active));$('submit').onclick=()=>run(async()=>{const s=active;if(!cart.size)return;await lock(s.code.deviceId,async()=>{const d=await loadLocal(s);if(d.queue.length>=100)throw Error('待传上限，请先同步');if(d.view.ack.active!==true)throw Error('已被停用');const items=[...cart.values()].map(({productId,qty,expectedPriceCents})=>({productId,qty,expectedPriceCents}));d.queue.push({id:crypto.randomUUID(),createdAt:new Date().toISOString(),items});await saveLocal(s,d);cart.clear();await paintStaff(d);status('已加密保存本机待上传订单')});await flush(s)});
 $('exportLocal').onclick=()=>run(async()=>{const r=localStorage.getItem(locKey(active.code.deviceId));if(r)download(r,'春岱-本机虚拟待传-密文.enc.json')});
-$('login').onsubmit=e=>{e.preventDefault();run(async()=>{
- const code=decodeCode($('code').value.trim()),init=$('init').checked;$('code').value='';$('init').checked=false;setupCode='';$('copySetup').disabled=true;$('useSetup').disabled=true;$('setupHint').hidden=true;
- if(code.role==='admin'){const api=await openAdmin(code,{init});active={role:'admin',api};$('gate').hidden=true;$('admin').hidden=false;await paintAdmin();status('管理员身份及中央账密钥已验证');return}
+async function enter(code){
+ $('code').value='';setupCode='';$('copySetup').disabled=true;$('useSetup').disabled=true;$('setupHint').hidden=true;
+ if(code.role==='admin'){const api=await openAdmin(code,{init:true});active={role:'admin',api};$('gate').hidden=true;$('admin').hidden=false;await paintAdmin();status('管理员身份及中央账密钥已验证');return}
  const s={role:'staff',code,api:null,cache:await vault(code.key,'local:'+code.deviceId)};let online=false;
  await lock(code.deviceId,async()=>{let local=await loadLocal(s);try{const api=await openStaff(code);s.api=api;online=true;local={queue:local?.queue||[],view:mergeView(local?.view,api.initial)}}catch(e){if(!local||!(e instanceof TypeError||e.name==='AbortError'||e.name==='TimeoutError'))throw e;local.view=await verifyCached(code,local.view)}await saveLocal(s,local);active=s;$('gate').hidden=true;$('staff').hidden=false;await paintStaff(local)});
  if(online)await flush(s);else status('离线解锁：可记本机虚拟待传，不代表中央已确认')
-})};
+}
+$('login').onsubmit=e=>{e.preventDefault();run(()=>enter(decodeCode($('code').value.trim())))};
 setInterval(()=>{if(active?.role==='staff'&&!busy&&navigator.onLine&&document.visibilityState==='visible')run(()=>flush(active))},15000);
 window.addEventListener('online',()=>{if(active?.role==='staff')run(()=>flush(active))});window.addEventListener('pagehide',clear);
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(()=>status('离线页面未缓存，需要联网访问'));
