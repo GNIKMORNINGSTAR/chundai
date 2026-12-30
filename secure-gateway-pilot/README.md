@@ -5,3 +5,6 @@
 - 明确负责人批准后，在新专用私库中运行 `CONFIRM_VIRTUAL_INIT=CREATE-VIRTUAL-ONLY node init.mjs` 仅初始化虚拟文件，存在时拒绝覆盖。再运行 `node server.mjs`。禁止将真实数据认作该虚拟 schema 导入。
 - `/admin/` 管理后台与 `/pos/` 营业台。只通过网关操作；GitHub API 仅服务器连接。服务器只提供固定页面与 API 路径；源码/初始化程序和 Secret 不暴露给客户端。
 - 数据容量：当前虚拟账加密前安全限制450 KB；API 限额和 Git 历史使 GitHub 不适合作为无限增长的业务数据库。正式需容量预警、归档策略、独立恢复流程与实际合规评估。
+
+## 免费托管网络探针
+`node probe.mjs` 仅提供无密码、无账务的公网连通性测试；可作为免费托管的首个启动命令。健康检查 `/healthz`，`/github-status` 只检测公开 GitHub API，30秒缓存。大陆电脑与手机均能打开后，才配置服务端密钥、初始化独立虚拟账、改启动命令为 `node server.mjs`。托管平台的 TLS 受信反代模式需显式配置 `GATEWAY_BIND=0.0.0.0`、`PLATFORM_TLS_TERMINATED=yes`，以及精确 HTTPS origin（Render 可使用平台注入的 RENDER_EXTERNAL_URL）；其余 Secret 必须独立填入。网络探针本身不是营业后台。

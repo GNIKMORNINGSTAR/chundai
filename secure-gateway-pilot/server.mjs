@@ -16,6 +16,7 @@ export function createServer({store,adminHash,origin,secure=true}){
   try{
    const path=req.url;
    if(typeof path!=='string'||!path.startsWith('/')||path.startsWith('//')||path.length>1024){res.writeHead(400,hardHeaders);res.end();return}
+   if(path==='/healthz'&&req.method==='GET'){res.writeHead(200,{...hardHeaders,'content-type':'text/plain; charset=utf-8'});res.end('gateway process ready');return}
    if(path.startsWith('/api/')){
     const chunks=[];let length=0;
     if(!['GET','POST'].includes(req.method)){res.writeHead(405,hardHeaders);res.end();return}
@@ -34,11 +35,13 @@ export function createServer({store,adminHash,origin,secure=true}){
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  // Never use a memory or default password fallback in real service.
- const origin=process.env.ORIGIN;
+ const origin=process.env.ORIGIN||process.env.RENDER_EXTERNAL_URL;
  if(!origin||!origin.startsWith('https://'))throw Error('Configure exact HTTPS ORIGIN behind trusted TLS reverse proxy');
  const crypt=vault(keyFromEnv(process.env.DATA_KEY));
  const store=githubStore(process.env.GITHUB_SERVER_TOKEN,crypt);
  const server=createServer({store,adminHash:process.env.ADMIN_PASSWORD_HASH,origin,secure:true});
  const port=Number(process.env.PORT||8787);if(!Number.isInteger(port)||port<1||port>65535)throw Error('Invalid port');
- server.listen(port,'127.0.0.1',()=>console.log('Virtual gateway listening behind HTTPS reverse proxy'));
+ const bind=process.env.GATEWAY_BIND||'127.0.0.1';
+ if(!['127.0.0.1','0.0.0.0'].includes(bind)||bind==='0.0.0.0'&&process.env.PLATFORM_TLS_TERMINATED!=='yes')throw Error('External binding requires explicit managed TLS termination');
+ server.listen(port,bind,()=>console.log('Virtual gateway listening behind HTTPS reverse proxy'));
 }
